@@ -1,0 +1,80 @@
+"""News categories and Google News RSS query configuration."""
+
+from urllib.parse import quote
+
+CATEGORIES = [
+    {
+        "id": "world",
+        "name": "全球最新事件",
+        "queries": ["world latest news", "international breaking news", "外交 国际 新闻"],
+        "hl": "en-US", "gl": "US", "ceid": "US:en",
+    },
+    {
+        "id": "economy",
+        "name": "全球主要国家经济",
+        "queries": ["world economy news", "US China France Europe economy", "央行 通胀 经济"],
+        "hl": "en-US", "gl": "US", "ceid": "US:en",
+    },
+    {
+        "id": "markets",
+        "name": "股票与大宗商品",
+        "queries": ["CAC 40 Nasdaq S&P 500 stock market", "gold oil commodities market", "股市 黄金 原油"],
+        "hl": "en-US", "gl": "US", "ceid": "US:en",
+    },
+    {
+        "id": "entertainment",
+        "name": "娱乐综艺",
+        "queries": ["entertainment television reality show news", "actualité célébrités télévision divertissement"],
+        "hl": "fr-FR", "gl": "FR", "ceid": "FR:fr",
+    },
+    {
+        "id": "travel",
+        "name": "旅游景点",
+        "queries": ["travel destinations tourism news", "actualité tourisme destinations voyages"],
+        "hl": "en-US", "gl": "US", "ceid": "US:en",
+    },
+    {
+        "id": "cinema",
+        "name": "电影电视剧",
+        "queries": ["movies films television series news", "actualité cinéma séries films"],
+        "hl": "en-US", "gl": "US", "ceid": "US:en",
+    },
+    {
+        "id": "music",
+        "name": "歌曲与音乐",
+        "queries": ["new music releases album charts music news", "nouveaux albums classement musique actualité", "新歌 新专辑 音乐榜单"],
+        "hl": "en-US", "gl": "US", "ceid": "US:en",
+    },
+    {
+        "id": "sports",
+        "name": "体育",
+        "queries": ["sports latest news football tennis basketball F1", "actualité sportive football tennis"],
+        "hl": "en-US", "gl": "US", "ceid": "US:en",
+    },
+    {
+        "id": "fun",
+        "name": "有趣与搞笑",
+        "queries": ["funny unusual uplifting viral news", "insolite drôle actualité"],
+        "hl": "en-US", "gl": "US", "ceid": "US:en",
+    },
+    {
+        "id": "local",
+        "name": "Alpes-Maritimes 滨海阿尔卑斯省",
+        "queries": ["Nice Alpes-Maritimes actualité", "Cannes Antibes Menton Grasse actualité", "Côte d'Azur news"],
+        "hl": "fr-FR", "gl": "FR", "ceid": "FR:fr",
+    },
+    {
+        "id": "europe",
+        "name": "欧洲主要城市",
+        "queries": ["Paris London Berlin Madrid Rome Amsterdam Brussels news", "actualité grandes villes européennes"],
+        "hl": "en-US", "gl": "GB", "ceid": "GB:en",
+    },
+]
+
+
+def rss_url(query: str, hl: str, gl: str, ceid: str) -> str:
+    return (
+        "https://news.google.com/rss/search?q="
+        + quote(query)
+        + f"&hl={quote(hl)}&gl={quote(gl)}&ceid={quote(ceid)}"
+    )
