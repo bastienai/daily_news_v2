@@ -1,325 +1,254 @@
+import datetime
 import hashlib
 import json
 import os
 import re
-from datetime import datetime, timezone
-from email.utils import parsedate_to_datetime
-from pathlib import Path
-from urllib.parse import quote
-
+import time
+import urllib.parse
 import feedparser
-from langdetect import LangDetectException, detect
+import requests
 
-from config import MAX_ITEMS_PER_QUERY, MAX_ITEMS_PER_TOPIC, OUTPUT_FILE, TOPICS
-
-try:
-    from openai import OpenAI
-except ImportError:
-    OpenAI = None
-
-ALLOWED_LANGS = {"zh", "en", "fr"}
-CUSTOM_SOURCES_FILE = Path("data/custom_sources.json")
+ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
+SOURCES_PATH = os.path.join(ROOT_DIR, "config", "sources.json")
+DATA_DIR = os.path.join(ROOT_DIR, "docs", "data")
+HISTORY_DIR = os.path.join(DATA_DIR, "history")
+CITIES_DIR = os.path.join(DATA_DIR, "cities")
 
 
-def clean_text(value: str) -> str:
-    value = re.sub(r"<[^>]+>", " ", value or "")
-    return re.sub(r"\s+", " ", value).strip()
+def now_utc() -> datetime.datetime:
+    return datetime.datetime.now(datetime.timezone.utc)
 
 
-def normalize_lang(code: str) -> str:
-    if not code:
-        return "unknown"
-    code = code.lower()
-    if code.startswith("zh"):
-        return "zh"
-    if code.startswith("en"):
-        return "en"
-    if code.startswith("fr"):
-        return "fr"
-    return code
+def is_source_active(src: dict, today_str: str) -> bool:
+    if src.get("enabled") is False:
+        return False
+    snooze_until = src.get("snooze_until")
+    if snooze_until and str(snooze_until) >= today_str:
+        return False
+    return True
 
 
-def detect_language(text: str) -> str:
-    try:
-        return normalize_lang(detect(text[:400])) if text else "unknown"
-    except LangDetectException:
-        return "unknown"
+def clean_html(text: str) -> str:
+    text = re.sub(r"<[^>]+>", " ", text or "")
+    text = text.replace("&nbsp;", " ")
+    return re.sub(r"\s+", " ", text).strip()
 
 
-def parse_published_ts(published: str) -> float:
-    if not published:
-        return 0.0
-    try:
-        dt = parsedate_to_datetime(published)
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
-        return dt.timestamp()
-    except Exception:
-        return 0.0
+def make_id(url: str, title: str) -> str:
+    raw = (url or title or "").strip().encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()[:16]
 
 
-def build_client():
-    api_key = (
-        os.getenv("LLM_API_KEY")
-        or os.getenv("OPENAI_API_KEY")
-        or ""
-    ).strip()
-    base_url = (
-        os.getenv("LLM_BASE_URL")
-        or os.getenv("OPENAI_BASE_URL")
-        or ""
-    ).strip()
-
-    if not api_key or not OpenAI:
-        return None
-
-    kwargs = {"api_key": api_key}
-    if base_url:
-        kwargs["base_url"] = base_url
-    return OpenAI(**kwargs)
-
-
-def process_text(title: str, raw_summary: str, lang: str, client, model: str) -> dict:
-    need_fr = lang not in ALLOWED_LANGS
-    fallback_summary = (raw_summary or title)[:400]
-
-    if not client:
-        return {
-            "title": title,
-            "summary": fallback_summary,
-            "translated": False,
-        }
-
-    if need_fr:
-        system_prompt = (
-            "You are a news editor. The source is NOT in Chinese, English, or French. "
-            "Translate BOTH the title and a 2-sentence core summary into French. "
-            'Return ONLY valid JSON: {"title": "...", "summary": "..."}'
-        )
-    else:
-        lang_label = {"zh": "Chinese", "en": "English", "fr": "French"}[lang]
-        system_prompt = (
-            f"You are a news editor. Keep the output strictly in {lang_label}. "
-            "Keep the title concise and extract a 2-sentence core summary without translating to another language. "
-            'Return ONLY valid JSON: {"title": "...", "summary": "..."}'
-        )
-
-    try:
-        response = client.chat.completions.create(
-            model=model,
-            temperature=0.2,
-            max_tokens=260,
-            response_format={"type": "json_object"},
-            messages=[
-                {"role": "system", "content": system_prompt},
-                {
-                    "role": "user",
-                    "content": f"Title: {title}\nSummary: {(raw_summary or title)[:2000]}",
-                },
-            ],
-        )
-        content = (response.choices[0].message.content or "").strip()
-        parsed = json.loads(content)
-        return {
-            "title": clean_text(parsed.get("title") or title),
-            "summary": clean_text(parsed.get("summary") or fallback_summary),
-            "translated": need_fr,
-        }
-    except Exception as error:
-        print(f"AI processing failed ({lang}): {error}")
-        return {
-            "title": title,
-            "summary": fallback_summary,
-            "translated": False,
-        }
-
-
-def fetch_topic(topic: str, query: str, client, model: str, registry: dict):
-    rss_url = (
-        "https://news.google.com/rss/search?q="
-        + quote(query)
-        + "&hl=fr&gl=FR&ceid=FR:fr"
-    )
-    feed = feedparser.parse(rss_url)
-    added = 0
-
-    for entry in feed.entries[:MAX_ITEMS_PER_QUERY]:
-        if added >= MAX_ITEMS_PER_TOPIC:
-            break
-
-        url = (entry.get("link") or "").strip()
-        raw_title = clean_text(entry.get("title", ""))
-        if not url or not raw_title:
-            continue
-
-        item_id = hashlib.sha256(url.encode("utf-8")).hexdigest()[:16]
-        if item_id in registry:
-            if topic not in registry[item_id]["topics"]:
-                registry[item_id]["topics"].append(topic)
-            continue
-
-        raw_summary = clean_text(
-            entry.get("summary") or entry.get("description") or raw_title
-        )
-        source = ""
-        if isinstance(entry.get("source"), dict):
-            source = clean_text(entry["source"].get("title", ""))
-        if not source and " - " in raw_title:
-            title_part, source_part = raw_title.rsplit(" - ", 1)
-            raw_title, source = clean_text(title_part), clean_text(source_part)
-        source = source or "Google Actualités"
-
-        language = detect_language(f"{raw_title} {raw_summary}")
-        processed = process_text(raw_title, raw_summary, language, client, model)
-
-        published = entry.get("published", "")
-        registry[item_id] = {
-            "id": item_id,
-            "title": processed["title"],
-            "summary": processed["summary"],
-            "url": url,
-            "source": source,
-            "language": language,
-            "translated": processed["translated"],
-            "published": published,
-            "published_ts": parse_published_ts(published),
-            "topic": topic,
-            "topics": [topic],
-        }
-        added += 1
-
-    return added
-
-
-def load_custom_sources() -> list:
-    if not CUSTOM_SOURCES_FILE.exists():
+def load_sources() -> list[dict]:
+    if not os.path.exists(SOURCES_PATH):
         return []
-    try:
-        return json.loads(CUSTOM_SOURCES_FILE.read_text(encoding="utf-8"))
-    except Exception as error:
-        print(f"Failed to load custom_sources.json: {error}")
+    with open(SOURCES_PATH, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    return data.get("sources", [])
+
+
+def build_dynamic_city_sources(city_query: str) -> list[dict]:
+    city = (city_query or "").strip()
+    if not city:
         return []
-
-
-def fetch_custom_source(src: dict, client, model: str, registry: dict) -> int:
-    name = src.get("name", "Custom Source")
-    topic = src.get("topic", "World")
-    raw_url = (src.get("url") or "").strip()
-    src_type = src.get("type", "rss").lower()
-    if not raw_url:
-        return 0
-
-    if src_type == "site":
-        domain = raw_url.replace("https://", "").replace("http://", "").split("/")[0]
-        rss_url = (
-            "https://news.google.com/rss/search?q="
-            + quote(f"site:{domain}")
-            + "&hl=fr&gl=FR&ceid=FR:fr"
-        )
-    else:
-        rss_url = raw_url
-
-    feed = feedparser.parse(rss_url)
-    added = 0
-    for entry in feed.entries[:MAX_ITEMS_PER_TOPIC]:
-        url = (entry.get("link") or "").strip()
-        raw_title = clean_text(entry.get("title", ""))
-        if not url or not raw_title:
-            continue
-
-        item_id = hashlib.sha256(url.encode("utf-8")).hexdigest()[:16]
-        if item_id in registry:
-            if topic not in registry[item_id]["topics"]:
-                registry[item_id]["topics"].append(topic)
-            continue
-
-        raw_summary = clean_text(
-            entry.get("summary") or entry.get("description") or raw_title
-        )
-        language = detect_language(f"{raw_title} {raw_summary}")
-        processed = process_text(raw_title, raw_summary, language, client, model)
-        published = entry.get("published", "")
-
-        registry[item_id] = {
-            "id": item_id,
-            "title": processed["title"],
-            "summary": processed["summary"],
-            "url": url,
-            "source": name,
-            "language": language,
-            "translated": processed["translated"],
-            "published": published,
-            "published_ts": parse_published_ts(published),
-            "topic": topic,
-            "topics": [topic],
-            "is_custom": True,
+    q = urllib.parse.quote_plus(f"{city} news")
+    return [
+        {
+            "id": f"gnews-city-{hashlib.md5(city.lower().encode()).hexdigest()[:8]}",
+            "name": f"Google News ({city})",
+            "type": "web",
+            "country": "LOCAL",
+            "region": "Local",
+            "city": city,
+            "language": "en",
+            "topic": "World",
+            "url": f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en",
+            "enabled": True,
+            "snooze_until": None,
         }
-        added += 1
-    return added
+    ]
 
 
-def main():
-    client = build_client()
-    model = (os.getenv("LLM_MODEL") or "gpt-4o-mini").strip()
+def summarize_with_mistral(title: str, summary: str, lang: str) -> tuple[str, bool]:
+    api_key = os.getenv("LLM_API_KEY", "").strip()
+    base_url = os.getenv("LLM_BASE_URL", "https://api.mistral.ai/v1").rstrip("/")
+    model = os.getenv("LLM_MODEL", "mistral-small-latest").strip()
 
-    registry = {}
-    for topic, query in TOPICS.items():
-        print(f"Fetching: {topic}")
+    if not api_key or lang in ("en", "fr"):
+        return summary, False
+
+    try:
+        resp = requests.post(
+            f"{base_url}/chat/completions",
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "model": model,
+                "temperature": 0.2,
+                "messages": [
+                    {
+                        "role": "system",
+                        "content": "Translate the news summary into concise, natural French. Return only the French text.",
+                    },
+                    {
+                        "role": "user",
+                        "content": f"Title: {title}\nSummary: {summary}",
+                    },
+                ],
+            },
+            timeout=25,
+        )
+        resp.raise_for_status()
+        content = resp.json()["choices"][0]["message"]["content"].strip()
+        if content:
+            return content, True
+    except Exception as exc:
+        print(f"[WARN] Mistral translation failed: {exc}")
+    return summary, False
+
+
+def fetch_feed(src: dict, max_items: int = 20) -> list[dict]:
+    parsed = feedparser.parse(src["url"])
+    items = []
+    for entry in parsed.entries[:max_items]:
+        title = clean_html(entry.get("title", ""))
+        link = (entry.get("link") or "").strip()
+        summary = clean_html(entry.get("summary") or entry.get("description") or "")
+        if not title or not link:
+            continue
+
+        published = entry.get("published") or entry.get("updated") or ""
+        published_ts = time.time()
+        if getattr(entry, "published_parsed", None):
+            published_ts = time.mktime(entry.published_parsed)
+
+        lang = (src.get("language") or "en").lower()
+        translated = False
+        if os.getenv("ENABLE_TRANSLATION", "true").lower() == "true" and lang not in ("en", "fr"):
+            summary, translated = summarize_with_mistral(title, summary, lang)
+
+        topic = src.get("topic") or "World"
+        items.append(
+            {
+                "id": make_id(link, title),
+                "title": title,
+                "summary": summary,
+                "url": link,
+                "source": src.get("name", src["id"]),
+                "source_id": src["id"],
+                "source_type": src.get("type", "web"),
+                "country": src.get("country", "GLOBAL"),
+                "region": src.get("region", "Global"),
+                "city": src.get("city", ""),
+                "language": lang,
+                "translated": translated,
+                "published": published,
+                "published_ts": published_ts,
+                "topic": topic,
+                "topics": [topic],
+            }
+        )
+    return items
+
+
+def main() -> None:
+    os.makedirs(DATA_DIR, exist_ok=True)
+    os.makedirs(HISTORY_DIR, exist_ok=True)
+    os.makedirs(CITIES_DIR, exist_ok=True)
+
+    now = now_utc()
+    today_str = now.strftime("%Y-%m-%d")
+
+    sources = load_sources()
+    sources.extend(build_dynamic_city_sources(os.getenv("LOCAL_CITY_QUERY", "")))
+
+    active_sources = [s for s in sources if is_source_active(s, today_str)]
+    seen_ids = set()
+    all_items = []
+
+    for src in active_sources:
         try:
-            count = fetch_topic(topic, query, client, model, registry)
-            print(f"Added {count} items for {topic}")
-        except Exception as error:
-            print(f"Error fetching {topic}: {error}")
+            fetched = fetch_feed(src)
+            for item in fetched:
+                if item["id"] not in seen_ids:
+                    seen_ids.add(item["id"])
+                    all_items.append(item)
+        except Exception as exc:
+            print(f"[WARN] Source {src.get('id')} failed: {exc}")
 
-    for src in load_custom_sources():
-        print(f"Fetching custom source: {src.get('name')}")
-        try:
-            count = fetch_custom_source(src, client, model, registry)
-            print(f"Added {count} items from {src.get('name')}")
-        except Exception as error:
-            print(f"Error fetching {src.get('name')}: {error}")
+    all_items.sort(key=lambda x: x.get("published_ts", 0), reverse=True)
 
-    all_items = sorted(
-        registry.values(),
-        key=lambda item: item.get("published_ts", 0.0),
-        reverse=True,
-    )
+    topics = sorted({t for item in all_items for t in item.get("topics", [])})
+    regions = sorted({item["region"] for item in all_items if item.get("region")})
+    cities = sorted({item["city"] for item in all_items if item.get("city")})
 
-    now_utc = datetime.now(timezone.utc)
-    date_str = now_utc.strftime("%Y-%m-%d")
-
-    output = {
-        "updated_at": now_utc.isoformat(),
-        "date": date_str,
+    payload = {
+        "updated_at": now.isoformat(),
+        "date": today_str,
         "total": len(all_items),
-        "topics": list(TOPICS.keys()),
+        "topics": topics,
+        "regions": regions,
+        "cities": cities,
+        "sources_meta": [
+            {
+                "id": s["id"],
+                "name": s["name"],
+                "type": s.get("type", "web"),
+                "country": s.get("country", "GLOBAL"),
+                "region": s.get("region", "Global"),
+                "city": s.get("city", ""),
+                "active": is_source_active(s, today_str),
+            }
+            for s in sources
+        ],
         "items": all_items,
     }
 
-    out_path = Path(OUTPUT_FILE)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(
-        json.dumps(output, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    latest_path = os.path.join(DATA_DIR, "latest.json")
+    history_path = os.path.join(HISTORY_DIR, f"{today_str}.json")
+    index_path = os.path.join(HISTORY_DIR, "index.json")
 
-    history_dir = out_path.parent / "history"
-    history_dir.mkdir(parents=True, exist_ok=True)
-    (history_dir / f"{date_str}.json").write_text(
-        json.dumps(output, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    with open(latest_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
 
-    dates = sorted(
-        {p.stem for p in history_dir.glob("*.json") if p.stem != "index"},
-        reverse=True,
-    )[:30]
-    (history_dir / "index.json").write_text(
-        json.dumps({"dates": dates}, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    with open(history_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
 
-    print(f"Saved {len(all_items)} items to {out_path} and history/{date_str}.json")
+    history_dates = []
+    if os.path.exists(index_path):
+        with open(index_path, "r", encoding="utf-8") as f:
+            history_dates = json.load(f)
+    if today_str not in history_dates:
+        history_dates.insert(0, today_str)
+    history_dates = sorted(set(history_dates), reverse=True)
+    with open(index_path, "w", encoding="utf-8") as f:
+        json.dump(history_dates, f, ensure_ascii=False, indent=2)
+
+    # 按城市导出分片文件，方便前端按 IP 城市快速加载
+    by_city: dict[str, list[dict]] = {}
+    for item in all_items:
+        city = item.get("city")
+        if city:
+            by_city.setdefault(city, []).append(item)
+
+    for city, c_items in by_city.items():
+        slug = re.sub(r"[^a-z0-9]+", "-", city.lower()).strip("-")
+        if not slug:
+            continue
+        with open(os.path.join(CITIES_DIR, f"{slug}.json"), "w", encoding="utf-8") as f:
+            json.dump(
+                {
+                    "updated_at": now.isoformat(),
+                    "city": city,
+                    "total": len(c_items),
+                    "items": c_items,
+                },
+                f,
+                ensure_ascii=False,
+                indent=2,
+            )
 
 
 if __name__ == "__main__":
