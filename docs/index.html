@@ -131,6 +131,15 @@ article h2 {
   margin: 0;
 }
 
+article h2 a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+article h2 a:hover {
+  text-decoration: underline;
+}
+
 .fav-btn {
   background: none;
   border: none;
@@ -145,3 +154,119 @@ article p {
   margin: 0;
   line-height: 1.55;
   color: var(--body);
+  font-size: 14px;
+}
+
+.tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.tag {
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+}
+
+.tag.fr {
+  background: var(--fr-bg);
+  color: var(--fr-text);
+}
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 40px 16px;
+  grid-column: 1 / -1;
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Daily News Dashboard</h1>
+      <p class="subtitle" id="status">Loading latest news…</p>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn" id="favFilterBtn" type="button">☆ Favorites</button>
+      <button class="btn" id="themeBtn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <section class="controls">
+    <input type="search" id="search" placeholder="Search title, summary, or source…">
+    <select id="topicSelect">
+      <option value="ALL">All topics</option>
+    </select>
+    <select id="langSelect">
+      <option value="ALL">All languages</option>
+    </select>
+    <select id="dateSelect" title="Archive date">
+      <option value="latest">Latest</option>
+    </select>
+  </section>
+
+  <section id="news"></section>
+</main>
+
+<script>
+const statusEl = document.getElementById('status');
+const newsEl = document.getElementById('news');
+const searchEl = document.getElementById('search');
+const topicEl = document.getElementById('topicSelect');
+const langEl = document.getElementById('langSelect');
+const dateEl = document.getElementById('dateSelect');
+const themeBtn = document.getElementById('themeBtn');
+const favFilterBtn = document.getElementById('favFilterBtn');
+
+let allItems = [];
+let showFavOnly = false;
+let favorites = new Set(JSON.parse(localStorage.getItem('news_favorites') || '[]'));
+
+// 暗黑模式
+if (localStorage.getItem('news_theme') === 'dark') {
+  document.documentElement.setAttribute('data-theme', 'dark');
+  themeBtn.textContent = '☀️ Light';
+}
+themeBtn.addEventListener('click', () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (isDark) {
+    document.documentElement.removeAttribute('data-theme');
+    localStorage.setItem('news_theme', 'light');
+    themeBtn.textContent = '🌙 Dark';
+  } else {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    localStorage.setItem('news_theme', 'dark');
+    themeBtn.textContent = '☀️ Light';
+  }
+});
+
+favFilterBtn.addEventListener('click', () => {
+  showFavOnly = !showFavOnly;
+  favFilterBtn.textContent = showFavOnly ? '★ Favorites' : '☆ Favorites';
+  render();
+});
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, s => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[s]));
+}
+
+function cleanText(str) {
+  return String(str || '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function populateFilters(data) {
+  const currentTopic = topicEl.value;
+  const topics = data.topics || [...new Set((data.items || []).flatMap(i => i.topics || (i.topic ? [i.topic] : [])))].sort();
+  topicEl.innerHTML = '<option value="ALL">All topics</option>' +
+    topics.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+  if ([...topicEl.options].some(o => o.value === currentTopic)) topicEl.value = currentTopic;
+
+  const currentLang = langEl.value;
