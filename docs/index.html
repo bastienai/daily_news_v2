@@ -18,6 +18,7 @@
   --tag-text: #334155;
   --fr-bg: #e6f7ed;
   --fr-text: #0f6b3d;
+  --accent: #2563eb;
 }
 
 [data-theme="dark"] {
@@ -33,43 +34,35 @@
   --tag-text: #e2e8f0;
   --fr-bg: #064e3b;
   --fr-text: #6ee7b7;
+  --accent: #3b82f6;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  padding: 24px 16px 48px;
+  padding: 24px 16px 56px;
   font-family: system-ui, -apple-system, Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
   transition: background 0.2s, color 0.2s;
 }
 
-main {
-  max-width: 1050px;
-  margin: auto;
-}
+main { max-width: 1120px; margin: auto; }
 
 header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   flex-wrap: wrap;
 }
 
-h1 {
-  margin: 0 0 6px;
-  font-size: 24px;
-}
+h1 { margin: 0 0 6px; font-size: 24px; }
+.subtitle, .meta { color: var(--muted); margin: 4px 0; font-size: 14px; }
 
-.subtitle, .meta {
-  color: var(--muted);
-  margin: 4px 0;
-  font-size: 14px;
-}
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
 button.btn {
   padding: 8px 12px;
@@ -81,11 +74,17 @@ button.btn {
   font-size: 14px;
 }
 
+button.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
 .controls {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
-  margin: 16px 0;
+  margin: 14px 0;
 }
 
 input, select {
@@ -97,10 +96,7 @@ input, select {
   font-size: 14px;
 }
 
-input[type="search"] {
-  flex: 1;
-  min-width: 210px;
-}
+input[type="search"] { flex: 1; min-width: 210px; }
 
 #news {
   display: grid;
@@ -125,20 +121,9 @@ article {
   gap: 8px;
 }
 
-article h2 {
-  font-size: 16px;
-  line-height: 1.4;
-  margin: 0;
-}
-
-article h2 a {
-  color: var(--link);
-  text-decoration: none;
-}
-
-article h2 a:hover {
-  text-decoration: underline;
-}
+article h2 { font-size: 16px; line-height: 1.4; margin: 0; }
+article h2 a { color: var(--link); text-decoration: none; }
+article h2 a:hover { text-decoration: underline; }
 
 .fav-btn {
   background: none;
@@ -150,20 +135,9 @@ article h2 a:hover {
   color: #f59e0b;
 }
 
-article p {
-  margin: 0;
-  line-height: 1.55;
-  color: var(--body);
-  font-size: 14px;
-}
+article p { margin: 0; line-height: 1.55; color: var(--body); font-size: 14px; }
 
-.tags {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-top: auto;
-}
-
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
 .tag {
   font-size: 12px;
   padding: 3px 8px;
@@ -171,11 +145,7 @@ article p {
   background: var(--tag-bg);
   color: var(--tag-text);
 }
-
-.tag.fr {
-  background: var(--fr-bg);
-  color: var(--fr-text);
-}
+.tag.fr { background: var(--fr-bg); color: var(--fr-text); }
 
 .empty {
   color: var(--muted);
@@ -183,6 +153,54 @@ article p {
   padding: 40px 16px;
   grid-column: 1 / -1;
 }
+
+/* 源管理抽屉 */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 680px;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.modal-head {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-body {
+  padding: 14px 18px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.source-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.source-row.muted-src { opacity: 0.55; }
 </style>
 </head>
 <body>
@@ -191,8 +209,12 @@ article p {
     <div>
       <h1>Daily News Dashboard</h1>
       <p class="subtitle" id="status">Loading latest news…</p>
+      <p class="meta" id="localInfo">Detecting IP location…</p>
     </div>
-    <div style="display:flex; gap:8px;">
+    <div class="actions">
+      <button class="btn primary" id="updateBtn" type="button">↻ Update Now</button>
+      <button class="btn" id="localBtn" type="button">📍 Local News</button>
+      <button class="btn" id="sourcesBtn" type="button">Sources</button>
       <button class="btn" id="favFilterBtn" type="button">☆ Favorites</button>
       <button class="btn" id="themeBtn" type="button">🌙 Dark</button>
     </div>
@@ -200,33 +222,55 @@ article p {
 
   <section class="controls">
     <input type="search" id="search" placeholder="Search title, summary, or source…">
-    <select id="topicSelect">
-      <option value="ALL">All topics</option>
-    </select>
-    <select id="langSelect">
-      <option value="ALL">All languages</option>
-    </select>
-    <select id="dateSelect" title="Archive date">
-      <option value="latest">Latest</option>
-    </select>
+    <select id="regionSelect"><option value="ALL">All regions</option></select>
+    <select id="citySelect"><option value="ALL">All cities</option></select>
+    <select id="topicSelect"><option value="ALL">All topics</option></select>
+    <select id="langSelect"><option value="ALL">All languages</option></select>
+    <select id="dateSelect" title="Archive date"><option value="latest">Latest</option></select>
   </section>
 
   <section id="news"></section>
 </main>
 
+<div class="modal-backdrop" id="sourcesModal" aria-hidden="true">
+  <div class="modal">
+    <div class="modal-head">
+      <strong>News Sources (Web & App) — Rest / Resume</strong>
+      <button class="btn" id="closeSourcesBtn" type="button">✕</button>
+    </div>
+    <div class="modal-body" id="sourcesList"></div>
+  </div>
+</div>
+
 <script>
+// 可选：填入你的 Cloudflare Worker / 后端 Webhook 地址以远程触发 workflow_dispatch
+const TRIGGER_WEBHOOK_URL = '';
+
 const statusEl = document.getElementById('status');
+const localInfoEl = document.getElementById('localInfo');
 const newsEl = document.getElementById('news');
 const searchEl = document.getElementById('search');
+const regionEl = document.getElementById('regionSelect');
+const cityEl = document.getElementById('citySelect');
 const topicEl = document.getElementById('topicSelect');
 const langEl = document.getElementById('langSelect');
 const dateEl = document.getElementById('dateSelect');
-const themeBtn = document.getElementById('themeBtn');
+
+const updateBtn = document.getElementById('updateBtn');
+const localBtn = document.getElementById('localBtn');
+const sourcesBtn = document.getElementById('sourcesBtn');
+const closeSourcesBtn = document.getElementById('closeSourcesBtn');
+const sourcesModal = document.getElementById('sourcesModal');
+const sourcesListEl = document.getElementById('sourcesList');
 const favFilterBtn = document.getElementById('favFilterBtn');
+const themeBtn = document.getElementById('themeBtn');
 
 let allItems = [];
+let sourcesMeta = [];
+let ipLocation = null;
 let showFavOnly = false;
 let favorites = new Set(JSON.parse(localStorage.getItem('news_favorites') || '[]'));
+let restingSources = new Set(JSON.parse(localStorage.getItem('news_resting_sources') || '[]'));
 
 if (localStorage.getItem('news_theme') === 'dark') {
   document.documentElement.setAttribute('data-theme', 'dark');
@@ -234,14 +278,15 @@ if (localStorage.getItem('news_theme') === 'dark') {
 }
 themeBtn.addEventListener('click', () => {
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  if (isDark) {
-    document.documentElement.removeAttribute('data-theme');
-    localStorage.setItem('news_theme', 'light');
-    themeBtn.textContent = '🌙 Dark';
-  } else {
+  document.documentElement.toggleAttribute('data-theme', !isDark);
+  if (!isDark) {
     document.documentElement.setAttribute('data-theme', 'dark');
     localStorage.setItem('news_theme', 'dark');
     themeBtn.textContent = '☀️ Light';
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    localStorage.setItem('news_theme', 'light');
+    themeBtn.textContent = '🌙 Dark';
   }
 });
 
@@ -249,6 +294,55 @@ favFilterBtn.addEventListener('click', () => {
   showFavOnly = !showFavOnly;
   favFilterBtn.textContent = showFavOnly ? '★ Favorites' : '☆ Favorites';
   render();
+});
+
+sourcesBtn.addEventListener('click', () => {
+  renderSourcesModal();
+  sourcesModal.classList.add('open');
+});
+closeSourcesBtn.addEventListener('click', () => sourcesModal.classList.remove('open'));
+sourcesModal.addEventListener('click', e => {
+  if (e.target === sourcesModal) sourcesModal.classList.remove('open');
+});
+
+localBtn.addEventListener('click', async () => {
+  if (!ipLocation?.city) await detectIpLocation();
+  if (ipLocation?.city) {
+    const matched = [...cityEl.options].find(o => o.value.toLowerCase() === ipLocation.city.toLowerCase());
+    if (matched) {
+      cityEl.value = matched.value;
+      render();
+    } else {
+      searchEl.value = ipLocation.city;
+      render();
+    }
+  }
+});
+
+updateBtn.addEventListener('click', async () => {
+  updateBtn.disabled = true;
+  const prevUpdated = statusEl.textContent;
+  try {
+    if (TRIGGER_WEBHOOK_URL) {
+      statusEl.textContent = 'Triggering remote workflow…';
+      await fetch(TRIGGER_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ city: ipLocation?.city || '' })
+      });
+      statusEl.textContent = 'Workflow triggered. Polling for new data…';
+      for (let i = 0; i < 12; i++) {
+        await new Promise(r => setTimeout(r, 15000));
+        await loadData('./data/latest.json', true);
+        if (statusEl.textContent !== prevUpdated) break;
+      }
+    } else {
+      statusEl.textContent = 'Refreshing latest cached data…';
+      await loadData('./data/latest.json', true);
+    }
+  } finally {
+    updateBtn.disabled = false;
+  }
 });
 
 function escapeHtml(str) {
@@ -261,34 +355,114 @@ function cleanText(str) {
   return String(str || '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
+async function detectIpLocation() {
+  try {
+    const res = await fetch('https://ipwho.is/');
+    if (!res.ok) throw new Error('ip lookup failed');
+    const info = await res.json();
+    if (info.success !== false) {
+      ipLocation = {
+        city: info.city || '',
+        region: info.region || '',
+        country: info.country_code || ''
+      };
+      localInfoEl.textContent = `Local IP: ${ipLocation.city || 'Unknown'} · ${ipLocation.region || ''} · ${ipLocation.country || ''}`;
+      return;
+    }
+  } catch (_) {}
+  localInfoEl.textContent = 'Local IP: unavailable (manual city/region filter still works)';
+}
+
 function populateFilters(data) {
-  const currentTopic = topicEl.value;
-  const topics = data.topics || [...new Set((data.items || []).flatMap(i => i.topics || (i.topic ? [i.topic] : [])))].sort();
+  const prevRegion = regionEl.value;
+  const regions = data.regions || [...new Set(allItems.map(i => i.region).filter(Boolean))].sort();
+  regionEl.innerHTML = '<option value="ALL">All regions</option>' +
+    regions.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+  if ([...regionEl.options].some(o => o.value === prevRegion)) regionEl.value = prevRegion;
+
+  const prevCity = cityEl.value;
+  const cities = data.cities || [...new Set(allItems.map(i => i.city).filter(Boolean))].sort();
+  cityEl.innerHTML = '<option value="ALL">All cities</option>' +
+    cities.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+  if ([...cityEl.options].some(o => o.value === prevCity)) cityEl.value = prevCity;
+
+  const prevTopic = topicEl.value;
+  const topics = data.topics || [...new Set(allItems.flatMap(i => i.topics || (i.topic ? [i.topic] : [])))].sort();
   topicEl.innerHTML = '<option value="ALL">All topics</option>' +
     topics.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
-  if ([...topicEl.options].some(o => o.value === currentTopic)) topicEl.value = currentTopic;
+  if ([...topicEl.options].some(o => o.value === prevTopic)) topicEl.value = prevTopic;
 
-  const currentLang = langEl.value;
-  const langs = [...new Set((data.items || []).map(i => i.language).filter(Boolean))].sort();
+  const prevLang = langEl.value;
+  const langs = [...new Set(allItems.map(i => i.language).filter(Boolean))].sort();
   langEl.innerHTML = '<option value="ALL">All languages</option>' +
     langs.map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l.toUpperCase())}</option>`).join('');
-  if ([...langEl.options].some(o => o.value === currentLang)) langEl.value = currentLang;
+  if ([...langEl.options].some(o => o.value === prevLang)) langEl.value = prevLang;
+}
+
+function renderSourcesModal() {
+  const map = new Map();
+  sourcesMeta.forEach(s => map.set(s.id, s));
+  allItems.forEach(i => {
+    const id = i.source_id || i.source;
+    if (!map.has(id)) {
+      map.set(id, {
+        id,
+        name: i.source || id,
+        type: i.source_type || 'web',
+        city: i.city || '',
+        region: i.region || ''
+      });
+    }
+  });
+
+  const list = [...map.values()];
+  sourcesListEl.innerHTML = list.map(s => {
+    const isResting = restingSources.has(s.id);
+    return `
+      <div class="source-row ${isResting ? 'muted-src' : ''}">
+        <div>
+          <strong>${escapeHtml(s.name)}</strong>
+          <div class="meta">${escapeHtml((s.type || 'web').toUpperCase())} · ${escapeHtml(s.city || s.region || 'Global')}</div>
+        </div>
+        <button class="btn toggle-src-btn" data-id="${escapeHtml(s.id)}" type="button">
+          ${isResting ? 'Resume' : 'Rest'}
+        </button>
+      </div>
+    `;
+  }).join('');
+
+  sourcesListEl.querySelectorAll('.toggle-src-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-id');
+      if (restingSources.has(id)) restingSources.delete(id);
+      else restingSources.add(id);
+      localStorage.setItem('news_resting_sources', JSON.stringify([...restingSources]));
+      renderSourcesModal();
+      render();
+    });
+  });
 }
 
 function render() {
   const q = searchEl.value.trim().toLowerCase();
+  const region = regionEl.value;
+  const city = cityEl.value;
   const topic = topicEl.value;
   const lang = langEl.value;
 
   const filtered = allItems.filter(item => {
+    const srcKey = item.source_id || item.source;
+    if (restingSources.has(srcKey)) return false;
     if (showFavOnly && !favorites.has(item.id)) return false;
+    if (region !== 'ALL' && item.region !== region) return false;
+    if (city !== 'ALL' && item.city !== city) return false;
     if (topic !== 'ALL') {
       const ts = item.topics || (item.topic ? [item.topic] : []);
       if (!ts.includes(topic)) return false;
     }
     if (lang !== 'ALL' && item.language !== lang) return false;
     if (q) {
-      const hay = `${item.title} ${item.summary} ${item.source}`.toLowerCase();
+      const hay = `${item.title} ${item.summary} ${item.source} ${item.city || ''} ${item.region || ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -309,9 +483,10 @@ function render() {
           <button class="fav-btn" data-id="${escapeHtml(item.id)}" title="Toggle favorite">${isFav ? '★' : '☆'}</button>
         </div>
         <p>${escapeHtml(cleanText(item.summary))}</p>
-        <div class="meta">${escapeHtml(item.source || '')} · ${escapeHtml(item.published || '')}</div>
+        <div class="meta">${escapeHtml(item.source || '')} · ${escapeHtml(item.city || item.region || '')} · ${escapeHtml(item.published || '')}</div>
         <div class="tags">
           ${ts.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
+          ${item.source_type ? `<span class="tag">${escapeHtml(item.source_type.toUpperCase())}</span>` : ''}
           ${item.language ? `<span class="tag">${escapeHtml(item.language.toUpperCase())}</span>` : ''}
           ${item.translated ? `<span class="tag fr">Traduit en FR</span>` : ''}
         </div>
@@ -330,13 +505,14 @@ function render() {
   });
 }
 
-async function loadData(path) {
-  statusEl.textContent = 'Loading…';
+async function loadData(path, silentStatus = false) {
+  if (!silentStatus) statusEl.textContent = 'Loading…';
   try {
     const res = await fetch(`${path}?t=${Date.now()}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     allItems = data.items || [];
+    sourcesMeta = data.sources_meta || [];
     const updated = data.updated_at ? new Date(data.updated_at).toLocaleString() : data.date || '';
     statusEl.textContent = `${data.total ?? allItems.length} articles · Updated ${updated}`;
     populateFilters(data);
@@ -354,14 +530,13 @@ async function loadHistoryIndex() {
     const list = await res.json();
     if (!Array.isArray(list)) return;
     dateEl.innerHTML = '<option value="latest">Latest</option>' +
-      list.map(d => {
-        const val = typeof d === 'string' ? d : d.date;
-        return `<option value="${escapeHtml(val)}">${escapeHtml(val)}</option>`;
-      }).join('');
+      list.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
   } catch (_) {}
 }
 
 searchEl.addEventListener('input', render);
+regionEl.addEventListener('change', render);
+cityEl.addEventListener('change', render);
 topicEl.addEventListener('change', render);
 langEl.addEventListener('change', render);
 dateEl.addEventListener('change', () => {
@@ -369,9 +544,9 @@ dateEl.addEventListener('change', () => {
   else loadData(`./data/history/${dateEl.value}.json`);
 });
 
+detectIpLocation();
 loadHistoryIndex();
 loadData('./data/latest.json');
 </script>
 </body>
 </html>
-
