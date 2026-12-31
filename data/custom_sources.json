@@ -1,0 +1,44 @@
+[
+  {
+    "name": "BBC World",
+    "topic": "World",
+    "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "type": "rss"
+  },
+  {
+    "name": "The Guardian World",
+    "topic": "World",
+    "url": "https://www.theguardian.com/world/rss",
+    "type": "rss"
+  },
+  {
+    "name": "Le Monde",
+    "topic": "France",
+    "url": "https://www.lemonde.fr/rss/une.xml",
+    "type": "rss"
+  },
+  {
+    "name": "France 24",
+    "topic": "Europe",
+    "url": "https://www.france24.com/en/rss",
+    "type": "rss"
+  },
+  {
+    "name": "TechCrunch",
+    "topic": "Technology",
+    "url": "https://techcrunch.com/feed/",
+    "type": "rss"
+  },
+  {
+    "name": "Deutsche Welle",
+    "topic": "Europe",
+    "url": "https://rss.dw.com/xml/rss-en-all",
+    "type": "rss"
+  },
+  {
+    "name": "NHK World",
+    "topic": "World",
+    "url": "https://www3.nhk.or.jp/rss/news/cat0.xml",
+    "type": "rss"
+  }
+]
