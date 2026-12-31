@@ -228,7 +228,6 @@ let allItems = [];
 let showFavOnly = false;
 let favorites = new Set(JSON.parse(localStorage.getItem('news_favorites') || '[]'));
 
-// 暗黑模式
 if (localStorage.getItem('news_theme') === 'dark') {
   document.documentElement.setAttribute('data-theme', 'dark');
   themeBtn.textContent = '☀️ Light';
@@ -270,3 +269,109 @@ function populateFilters(data) {
   if ([...topicEl.options].some(o => o.value === currentTopic)) topicEl.value = currentTopic;
 
   const currentLang = langEl.value;
+  const langs = [...new Set((data.items || []).map(i => i.language).filter(Boolean))].sort();
+  langEl.innerHTML = '<option value="ALL">All languages</option>' +
+    langs.map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l.toUpperCase())}</option>`).join('');
+  if ([...langEl.options].some(o => o.value === currentLang)) langEl.value = currentLang;
+}
+
+function render() {
+  const q = searchEl.value.trim().toLowerCase();
+  const topic = topicEl.value;
+  const lang = langEl.value;
+
+  const filtered = allItems.filter(item => {
+    if (showFavOnly && !favorites.has(item.id)) return false;
+    if (topic !== 'ALL') {
+      const ts = item.topics || (item.topic ? [item.topic] : []);
+      if (!ts.includes(topic)) return false;
+    }
+    if (lang !== 'ALL' && item.language !== lang) return false;
+    if (q) {
+      const hay = `${item.title} ${item.summary} ${item.source}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (!filtered.length) {
+    newsEl.innerHTML = '<div class="empty">No matching news articles found.</div>';
+    return;
+  }
+
+  newsEl.innerHTML = filtered.map(item => {
+    const isFav = favorites.has(item.id);
+    const ts = item.topics || (item.topic ? [item.topic] : []);
+    return `
+      <article>
+        <div class="card-head">
+          <h2><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(cleanText(item.title))}</a></h2>
+          <button class="fav-btn" data-id="${escapeHtml(item.id)}" title="Toggle favorite">${isFav ? '★' : '☆'}</button>
+        </div>
+        <p>${escapeHtml(cleanText(item.summary))}</p>
+        <div class="meta">${escapeHtml(item.source || '')} · ${escapeHtml(item.published || '')}</div>
+        <div class="tags">
+          ${ts.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
+          ${item.language ? `<span class="tag">${escapeHtml(item.language.toUpperCase())}</span>` : ''}
+          ${item.translated ? `<span class="tag fr">Traduit en FR</span>` : ''}
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  newsEl.querySelectorAll('.fav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-id');
+      if (favorites.has(id)) favorites.delete(id);
+      else favorites.add(id);
+      localStorage.setItem('news_favorites', JSON.stringify([...favorites]));
+      render();
+    });
+  });
+}
+
+async function loadData(path) {
+  statusEl.textContent = 'Loading…';
+  try {
+    const res = await fetch(`${path}?t=${Date.now()}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    allItems = data.items || [];
+    const updated = data.updated_at ? new Date(data.updated_at).toLocaleString() : data.date || '';
+    statusEl.textContent = `${data.total ?? allItems.length} articles · Updated ${updated}`;
+    populateFilters(data);
+    render();
+  } catch (err) {
+    statusEl.textContent = `Failed to load data (${err.message})`;
+    newsEl.innerHTML = '<div class="empty">Unable to load news JSON.</div>';
+  }
+}
+
+async function loadHistoryIndex() {
+  try {
+    const res = await fetch(`./data/history/index.json?t=${Date.now()}`);
+    if (!res.ok) return;
+    const list = await res.json();
+    if (!Array.isArray(list)) return;
+    dateEl.innerHTML = '<option value="latest">Latest</option>' +
+      list.map(d => {
+        const val = typeof d === 'string' ? d : d.date;
+        return `<option value="${escapeHtml(val)}">${escapeHtml(val)}</option>`;
+      }).join('');
+  } catch (_) {}
+}
+
+searchEl.addEventListener('input', render);
+topicEl.addEventListener('change', render);
+langEl.addEventListener('change', render);
+dateEl.addEventListener('change', () => {
+  if (dateEl.value === 'latest') loadData('./data/latest.json');
+  else loadData(`./data/history/${dateEl.value}.json`);
+});
+
+loadHistoryIndex();
+loadData('./data/latest.json');
+</script>
+</body>
+</html>
+
