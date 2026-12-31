@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-31T21:47:22.820826+00:00",
+  "updated_at": "2026-12-31T22:03:43.897072+00:00",
   "date": "2026-12-31",
-  "total": 102,
+  "total": 96,
   "topics": [
     "World",
     "Technology",
@@ -16,6 +16,22 @@
     "Sports"
   ],
   "items": [
+    {
+      "id": "94248fb9b1732ad9",
+      "title": "Russia and Ukraine swap hundreds more prisoners on first day of New Year ceasefire",
+      "summary": "Russia and Ukraine swapped 350 prisoners of war each on Thursday, completing the latest stage of the largest exchange since the start of the war, even as they accused each other of violating a 48-hour New Year ceasefire that appeared to be largely holding despite reports of a deadly drone strike in Ukraine's Kharkiv.",
+      "url": "https://www.france24.com/en/europe/20261231-russia-and-ukraine-swap-hundreds-more-prisoners-on-first-day-of-new-year-ceasefire",
+      "source": "France 24",
+      "language": "en",
+      "translated": false,
+      "published": "Thu, 31 Dec 2026 21:51:20 GMT",
+      "published_ts": 1798753880.0,
+      "topic": "Europe",
+      "topics": [
+        "Europe"
+      ],
+      "is_custom": true
+    },
     {
       "id": "7f0306afe8793d1c",
       "title": "'The toughest year for Cubans' - BBC reports from Havana",
@@ -382,22 +398,6 @@
       "is_custom": true
     },
     {
-      "id": "fad5bdda2cf4b0d5",
-      "title": "From the capture of Maduro to French students protests: The events that defined 2026",
-      "summary": "Conflicts, natural disasters, elections, cyberattacks... to name a few. As the year draws to a close, FRANCE 24 brings you a roundup of some of the significant events that made the headlines in 2026.",
-      "url": "https://www.france24.com/en/video/20261231-from-the-capture-of-maduro-to-french-students-protests-the-events-that-defined-2026",
-      "source": "France 24",
-      "language": "en",
-      "translated": false,
-      "published": "Thu, 31 Dec 2026 16:06:17 GMT",
-      "published_ts": 1798733177.0,
-      "topic": "Europe",
-      "topics": [
-        "Europe"
-      ],
-      "is_custom": true
-    },
-    {
       "id": "0574c65b252db219",
       "title": "Nearly 190 new unicorns were minted in 2026 — here they are",
       "summary": "In 2026, AI ignited an investor frenzy, with more startups achieving unicorn status every month. Here's the full list of startups that were minted as unicorns this year.",
@@ -555,6 +555,21 @@
       ]
     },
     {
+      "id": "5e9a4a630ce4b0f7",
+      "title": "Fin du thermique en 2035 : l’Europe termine 2026 sans accord sur les nouvelles règles - Motor1.com France",
+      "summary": "Fin du thermique en 2035 : l’Europe termine 2026 sans accord sur les nouvelles règles &nbsp;&nbsp; Motor1.com France",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5vbzRVWVhPSDFNbzREb2RwVDVuVU12cGNvRzh4bC1NQmtuT3RUR19SMlJxcFo4SjlLeDBxNllkd1lEd2lYYUZrbV95b1ZzNW5VT0ZqWG5CWWl6bTdFMVdQd1VWQXo5c0NUZjkwWnpJNnlkQQ?oc=5",
+      "source": "Motor1.com France",
+      "language": "fr",
+      "translated": false,
+      "published": "Thu, 31 Dec 2026 09:01:00 GMT",
+      "published_ts": 1798707660.0,
+      "topic": "Europe",
+      "topics": [
+        "Europe"
+      ]
+    },
+    {
       "id": "befe700c91e5c949",
       "title": "La tempête Éric déferle sur la France le jour de l'An : découvrez, heure par heure, où le vent va souffler le plus fort - Actu.fr",
       "summary": "La tempête Éric déferle sur la France le jour de l'An : découvrez, heure par heure, où le vent va souffler le plus fort &nbsp;&nbsp; Actu.fr",
@@ -695,18 +710,18 @@
       "is_custom": true
     },
     {
-      "id": "79171746b79aa668",
-      "title": "Huachen AI Parking Management Technology Holding Co., Ltd. (HCAI) Sets 1-for-250 Reverse Split - TradingView",
-      "summary": "Huachen AI Parking Management Technology Holding Co., Ltd. (HCAI) Sets 1-for-250 Reverse Split &nbsp;&nbsp; TradingView",
-      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNYTZPZXEtVWt0eGR3MVRHVUFVMFJoMkJybXczbDAyTzRBYk9uRmMzV29FdXdxOGV5cDZiaGlUREhlZU14WXpSalpBYl9EYURyY203S2h5SWxucGQzY2h2MHp0dWtpYmdHY2lpMWVLVWZZUnpIY00wbU8yTjdKWXRHYXVPV09Sam5nYWIxTExGM3NhcjRoTGlwOFlia2hBcTdGaHBPTXhDeDlPdXR4MUNQRmFIMVh5dG5uYjdsSHFUbEhuRG11MExrS3ljNHkxMUEwMl9MRFR2T19Pb2p5OE1kbDJ3Yk4?oc=5",
-      "source": "TradingView",
-      "language": "en",
+      "id": "4019fc1bfb82e1c9",
+      "title": "Recharge ultra-rapide BYD : le constructeur chinois dépasse les 3000 stations et part à l’assaut de l’Europe - Les Numériques",
+      "summary": "Recharge ultra-rapide BYD : le constructeur chinois dépasse les 3000 stations et part à l’assaut de l’Europe &nbsp;&nbsp; Les Numériques",
+      "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQSXpvWkU2NDBhXzI3c1pTNWhsMW44c2o0Tmg3dUZxUzVNWGlFcXFRS1dYRDZhNFlrWlEwT2Y4S2djR2xJaHVJQVBzMWU4ZGNwb1d5amZ5NjNTSm0xTzZlUmxERkdmNzRoRjVwbzBpcmdjXzRGaGg5RGxRQkN3SThNNnRmdW12ck5GYjMzZXBIMXRYb3hRWllEcV8zRmNGTlN6Wks2Wmc5aVpaNHFwaG9oSjhJQ3pYNWlaenlwUW9pZm82LUZYb3JDdVBNVlE3S0dwcmtHSWgyeG5RMVQ2TzF1ODhqcXlkekdHazViYktaRHlYQjZnOElyVE9mNC0?oc=5",
+      "source": "Les Numériques",
+      "language": "fr",
       "translated": false,
-      "published": "Wed, 30 Dec 2026 13:30:00 GMT",
-      "published_ts": 1798637400.0,
-      "topic": "Technology",
+      "published": "Wed, 30 Dec 2026 15:29:00 GMT",
+      "published_ts": 1798644540.0,
+      "topic": "Europe",
       "topics": [
-        "Technology"
+        "Europe"
       ]
     },
     {
@@ -725,6 +740,51 @@
       ]
     },
     {
+      "id": "b26a243c7bc56b64",
+      "title": "L'Europe reste confiante, malgré Cuba et l'Iran - Bourse Direct",
+      "summary": "L'Europe reste confiante, malgré Cuba et l'Iran &nbsp;&nbsp; Bourse Direct",
+      "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNRUxEMUJnWFN1bTJmdzdfVkp4Nl9xOXY4dE40UElUSFE4NnRESmZhZ2lFdzd1cERhc3dkTGRBbUhXUFFTS2lEREJtUWo5MUlxZi0wc0pEOU1KcW1vX2JqNmdoMzVrUUJkUU45bFNZczNTdnBReW45VnNiZjRaWUF1REdBUDJ4N09NUmtqRUdYd1I4LUlMVGx1RW11LXVlYzJLb2g1TjJtMWVVRGNKQk9HQlhlTTFyV3dCN1l6ZVlMd2ZUVjIzekRWUk9fa0dKT21VejJBMG10UVNPOXJ6WEVyWWdXbmJqZzlZZDVuQlhnbXVRajhaeVZrRFpGRkVsS0JuNXNLcGJBOVUxRU0?oc=5",
+      "source": "Bourse Direct",
+      "language": "fr",
+      "translated": false,
+      "published": "Wed, 30 Dec 2026 10:13:00 GMT",
+      "published_ts": 1798625580.0,
+      "topic": "Europe",
+      "topics": [
+        "Europe"
+      ]
+    },
+    {
+      "id": "309a28a179dbdfc5",
+      "title": "Engrais algériens : l’Europe prend l’ammoniac et lève le pied sur l’urée - Maghreb Émergent",
+      "summary": "Engrais algériens : l’Europe prend l’ammoniac et lève le pied sur l’urée &nbsp;&nbsp; Maghreb Émergent",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNWkNTZGh3MmdXN1U0d2RhTjAyallwSWpGdkhxWnJfVXVoZkVXNThmcHRyMm9xenVlcjdMTlcyTEhXbm85LTk3dE5CWHVURVYtcWtESV9NSW1RYXJ1TzY2ZEtUX3RtVFpMbk1JTWNhZU9MSGVLdVRKUHhIZDNTRFktMzhGdzJYcnJzRU50aw?oc=5",
+      "source": "Maghreb Émergent",
+      "language": "fr",
+      "translated": false,
+      "published": "Wed, 30 Dec 2026 10:12:31 GMT",
+      "published_ts": 1798625551.0,
+      "topic": "Europe",
+      "topics": [
+        "Europe"
+      ]
+    },
+    {
+      "id": "5ab964b8e6f9d8ec",
+      "title": "À la tête de l’UE, la Lituanie face au casse-tête chinois - Euronews.com",
+      "summary": "À la tête de l’UE, la Lituanie face au casse-tête chinois &nbsp;&nbsp; Euronews.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNZjUwbm5icnlHZnZIcDl0Y3ZTLW9KdU5NTGRVZnV0QjJ4cm1fa3ptQ1FDT2RPNG1kRl9IZzJURWhtUEtpWTAzREZjaG82b1lLbjQ1dVl6RWFESW1uVngtLWZRZC1Vc3NnWEJZaVU1TzMzUnJ4Vm1vLU83WXRaYW1pZWQ1cWlBa2xLSTEyek5oM1pqdkdM?oc=5",
+      "source": "Euronews.com",
+      "language": "fr",
+      "translated": false,
+      "published": "Wed, 30 Dec 2026 08:44:26 GMT",
+      "published_ts": 1798620266.0,
+      "topic": "Europe",
+      "topics": [
+        "Europe"
+      ]
+    },
+    {
       "id": "e97e6efd1926f89b",
       "title": "Opinion | Trump says he’s ‘not finished’ with Cuba. What should come next? - The Washington Post",
       "summary": "Opinion | Trump says he’s ‘not finished’ with Cuba. What should come next? &nbsp;&nbsp; The Washington Post",
@@ -737,21 +797,6 @@
       "topic": "Politics",
       "topics": [
         "Politics"
-      ]
-    },
-    {
-      "id": "a9b7ff0b5252e2a8",
-      "title": "AZIO AI Holdings (NASDAQ: AZIO) Details Atlas Gas-to-Compute Operating Model and Multi-Campus Expansion Framework - TradingView",
-      "summary": "AZIO AI Holdings (NASDAQ: AZIO) Details Atlas Gas-to-Compute Operating Model and Multi-Campus Expansion Framework &nbsp;&nbsp; TradingView",
-      "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNd0ctanh0MWpPQkZ2YUMzQnlaUm8yRjRQek54QWUtdGR3SmRmZEFyVHFQekgxYllJbkp5T3ZOZzRXcEhvOUxjS0tLdk9YeWl5eEtwdHlHRHVkQmJIZUQyVU5KMXhiRzVwOFJhUGhLR21EM3hpVDNjeWJ1cS1IRUxjSzNzY2hpTDU3a0VSWVNrZi02dTA2X0hnOFlmNy04cXhWeVRZaC1PRUdwUG9JZkNRek9BU0x0cG13ckFIV3VXYWJuS0JxY2ZhZ2dSVjNaeGI0ZU1qZ3ZDRWE2OGZqbDlidm1rdlREOWxERk5vcE1qZFNPN3ZmcjV2TF9HRTJaZEVY?oc=5",
-      "source": "TradingView",
-      "language": "en",
-      "translated": false,
-      "published": "Tue, 29 Dec 2026 19:55:39 GMT",
-      "published_ts": 1798574139.0,
-      "topic": "Technology",
-      "topics": [
-        "Technology"
       ]
     },
     {
@@ -785,21 +830,6 @@
       ]
     },
     {
-      "id": "60ab9ecf90d9cc8c",
-      "title": "Inforcom Technology: AI compute orders drive growth, backed by recurring services and prepaid-card cash flow - TradingView",
-      "summary": "Inforcom Technology: AI compute orders drive growth, backed by recurring services and prepaid-card cash flow &nbsp;&nbsp; TradingView",
-      "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOR0c3NU9VdDVwem1hbFdBU1JzTTZHR3NHNmRveW54X0ZHUDFWZkVZMGk5a2hpd1VSZEd0SHJVWFA5c1ZSa3dfY1pJYk1hRWxTeE16TUJKaTc1OVAtTTNZWWlBcGRMMmdZR3kyM2xSWmh2NU9UdGttYXJZWFVpcDJxRFNYTTFieFIxVFFFSkxfTVVTTHJGODA1eHVfTmhueWJZZU82SXJhWGxSRWtiVndRWmVJVzh3VVRkT1VDNmdXSEVreEpfdHhjV2NFWE5OdjgyZi1CNUdIWmFJVkpFUUl4Z2VydThETTZKUlFLWk9OZjdZdF9RdnlLVXZGR3M3WGF6Rk81ck9LTkJpU0h1RzRMUjQ4RThTQ1U?oc=5",
-      "source": "TradingView",
-      "language": "en",
-      "translated": false,
-      "published": "Mon, 28 Dec 2026 22:16:00 GMT",
-      "published_ts": 1798496160.0,
-      "topic": "Technology",
-      "topics": [
-        "Technology"
-      ]
-    },
-    {
       "id": "76de58b15c15a0ea",
       "title": "Donald Trump : Cuba, Iran and Algeria – a presidency of firmness toward hostile regimes and international threats - Sahel Intelligence",
       "summary": "Donald Trump : Cuba, Iran and Algeria – a presidency of firmness toward hostile regimes and international threats &nbsp;&nbsp; Sahel Intelligence",
@@ -815,18 +845,18 @@
       ]
     },
     {
-      "id": "95a85a4f5093c8eb",
-      "title": "AZIO AI Holdings (NASDAQ: AZIO) Signs Letter of Intent to Acquire 5% Stake in TexOil Holdings - TradingView",
-      "summary": "AZIO AI Holdings (NASDAQ: AZIO) Signs Letter of Intent to Acquire 5% Stake in TexOil Holdings &nbsp;&nbsp; TradingView",
-      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQejFiUEd4dzBYaU4xbFZjMU9ucWFYRXZVaWZ4MTdHRXJPVEpublNNZWZHTXdqNm94WEkzRVZmYnd5SDJBOWplMVVFajZPWXhWX1pLTEx4R2NfZXB6WEw2NHE0Rlhad1NOR1dVcmZreWo1QkhZN1ZyOXhKVEdwREtNVXBwb240ODM3UW1YQWF5b2xBMGpzSDdBYnpsREVpQzhhbDBrODdpaXJtSWl0UExYX2czNk1WRTNaSVJERV9RMEJKSjNRSVRBTG5nWjQ5aEg0NEdzVXpUT0dUd0RXclcyRGdBMFU?oc=5",
-      "source": "TradingView",
-      "language": "en",
+      "id": "b24ad5cad8b594ff",
+      "title": "L'Europe voit trois sociétés de cybersécurité portées par l'IA jusqu'à +288 % - Euronews.com",
+      "summary": "L'Europe voit trois sociétés de cybersécurité portées par l'IA jusqu'à +288 % &nbsp;&nbsp; Euronews.com",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdFBWU0hzcF9YbEgwVGFyajJXOG5WZHc2aVcyeXFQcDJCVlVaRkNMV3l5d2dYWUZvc2lDV2dGbDZ3b3FnLWdVRWpxMzJTX21VYTdGNzNvaWhMWXRZZU1ONzdISzlJZnNZVkdSUjU4UEwtSGR4YkltYnhSQmVGZkRWTUg4LWtzNUJzN1Y5U3FDVGNmdC1aTVVDdVdrT3otNnRFcVotT3JjTFJkZw?oc=5",
+      "source": "Euronews.com",
+      "language": "fr",
       "translated": false,
-      "published": "Mon, 28 Dec 2026 16:47:16 GMT",
-      "published_ts": 1798476436.0,
-      "topic": "Technology",
+      "published": "Mon, 28 Dec 2026 15:29:15 GMT",
+      "published_ts": 1798471755.0,
+      "topic": "Europe",
       "topics": [
-        "Technology"
+        "Europe"
       ]
     },
     {
@@ -983,21 +1013,6 @@
       ]
     },
     {
-      "id": "8403fa4ceb60ade7",
-      "title": "Les paris sur une hausse des taux de la Fed en janvier bondissent à 85%-88% après une inflation plus forte que prévu et un PIB robuste - CEO Economy",
-      "summary": "Les paris sur une hausse des taux de la Fed en janvier bondissent à 85%-88% après une inflation plus forte que prévu et un PIB robuste &nbsp;&nbsp; CEO Economy",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxONTNnTjZkQUlKdmVLRjlRMUlDbGVDaDNBbTBmN2o4RGltQUM3bjJqT19ROHhSQ0xma1VOYXZNc0c5R2wzV1c2THV0cjZ6Rkp5SHBqMEFjdWJ1Rk42ZE95Q2xzQWVnekUxWFd6d2k3Ti1fQkRsOUpIc2ZESHJEYjl0MFFiZEQyMVBkdjFKUW5NQy1QQUFlRXVaZFYxWDUzZC1vWTZBajNfdw?oc=5",
-      "source": "CEO Economy",
-      "language": "fr",
-      "translated": false,
-      "published": "Wed, 23 Dec 2026 22:14:01 GMT",
-      "published_ts": 1798064041.0,
-      "topic": "Business",
-      "topics": [
-        "Business"
-      ]
-    },
-    {
       "id": "8ddaa60876e26a55",
       "title": "Rapport IPI : Cartographie des lacunes en matière d'accès aux informations sur le climat et l'environnement dans six pays africains - ipi.media",
       "summary": "Rapport IPI : Cartographie des lacunes en matière d'accès aux informations sur le climat et l'environnement dans six pays africains &nbsp;&nbsp; ipi.media",
@@ -1013,21 +1028,6 @@
       ]
     },
     {
-      "id": "14040d585738feef",
-      "title": "La Cadillac Lyriq reçoit l'IA OnStar avec Gemini, même hors réseau - Pasquale Pillitteri",
-      "summary": "La Cadillac Lyriq reçoit l'IA OnStar avec Gemini, même hors réseau &nbsp;&nbsp; Pasquale Pillitteri",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPTXJ1Q3Z4VXNaWkdMdVFKcXU5X3V5eHRjRVdsN0x0Q3NJUm16R1AzZ0V3a3ZnQlNkRHRMQ252LVZIOU5MQ3ktN3ZpM1BrdGFkeGx1SFZPNUR1ejhkUzFrUVQtd0JlYTZ3OUZKVVE5bjRXRGE4U1BWYl9KN2ZBblpfMU1JUXJYaUw2Z0poZmczWHk?oc=5",
-      "source": "Pasquale Pillitteri",
-      "language": "fr",
-      "translated": false,
-      "published": "Tue, 22 Dec 2026 08:00:00 GMT",
-      "published_ts": 1797926400.0,
-      "topic": "Technology",
-      "topics": [
-        "Technology"
-      ]
-    },
-    {
       "id": "842614a33997abf0",
       "title": "Balourd’ Birthday + FANTAZ – Soirée Bass Music au B’Rock Art Café à Chambéry - Savoie News",
       "summary": "Balourd’ Birthday + FANTAZ – Soirée Bass Music au B’Rock Art Café à Chambéry &nbsp;&nbsp; Savoie News",
@@ -1040,21 +1040,6 @@
       "topic": "Culture",
       "topics": [
         "Culture"
-      ]
-    },
-    {
-      "id": "291eb0fbea58a391",
-      "title": "La BIAT récompensée par Euromoney, Global Finance et CFI pour l'excellence de son modèle de développement - Business News",
-      "summary": "La BIAT récompensée par Euromoney, Global Finance et CFI pour l'excellence de son modèle de développement &nbsp;&nbsp; Business News",
-      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNczZnX1lqVnMwQVRvNnpzaXNiU0ZwWmNMTlNmRWtFM2tXRWsxa0xfZjB4V0JZTE5kT0tfRl9iYUNDR3BybFpoX2ZtMmF1S3JiTDBjSmxJT2UwRmJMRGZ5cTlxaEtubXEybnoxVW1xQjF4RTZ1UmhTdWdsMnRFYkgyaDZ2VHFBdTFOX2MzLWlKRGRUQkdMRDJwd2JTUFFGUEVSLUpKOW9Vdm00amFvY1RmN3BFVU9qamVIT3pPMHlyUm5VS0RFSlllWVFiTHVnSmRRMml4eUhaWnVZYXZMdm5rMS1aQTlwUQ?oc=5",
-      "source": "Business News",
-      "language": "fr",
-      "translated": false,
-      "published": "Mon, 14 Dec 2026 14:17:00 GMT",
-      "published_ts": 1797257820.0,
-      "topic": "Business",
-      "topics": [
-        "Business"
       ]
     },
     {
@@ -1118,21 +1103,6 @@
       ]
     },
     {
-      "id": "b214d753728a2a90",
-      "title": "Profit share of EU businesses down 4 years in a row - ec.europa.eu",
-      "summary": "Profit share of EU businesses down 4 years in a row &nbsp;&nbsp; ec.europa.eu",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9BSWZDaU4xTWxZT3ZMbGp3NExfT0N3S1dNUWM3dFEwcURzc2lCcWJKZkVpN1FESWQ0SFFFOFAxV0lLbnhHLWZ4T0dfMGRTcmZRZXRCS3J1OENCNENaUWhfYTJaVUE0cXFLakdmVFg4ejJTWENnb19DYXZlbk92QQ?oc=5",
-      "source": "ec.europa.eu",
-      "language": "en",
-      "translated": false,
-      "published": "Tue, 24 Nov 2026 08:00:00 GMT",
-      "published_ts": 1795507200.0,
-      "topic": "Business",
-      "topics": [
-        "Business"
-      ]
-    },
-    {
       "id": "275aecfd3f2d57cf",
       "title": "Public Health France Conference: November 9, 2026 - Santé publique France",
       "summary": "Public Health France Conference: November 9, 2026 &nbsp;&nbsp; Santé publique France",
@@ -1145,21 +1115,6 @@
       "topic": "Health",
       "topics": [
         "Health"
-      ]
-    },
-    {
-      "id": "5e5d269d81a9bdc7",
-      "title": "Genesis AI, licorne française des robots humanoïdes - CFNEWS",
-      "summary": "Genesis AI, licorne française des robots humanoïdes &nbsp;&nbsp; CFNEWS",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNOVBIVUdSLVc4R0lCOVpOeUs0M2owT3RwcE9Ka1VFcXF3djFLUWwzYUdYTDRWNHc1M1JKZWpuRnk3d2JQZFVEaEJLdEgzQ1VuN3Q1eC10WUdzZnVlX2hIdUxOcUwtVWNrRHJ1OTg4bzV6OXBGclN6dHd6SlNJaU5vRldlRUl1OWxYXzNKRkNILVhNa3hSYXRYZFc1bVNkNmpvN0hjRk04S2U0SkkzSk15S3E0VWNTY3BsNTdLYW1pODgtbzBlaUlKakNadw?oc=5",
-      "source": "CFNEWS",
-      "language": "fr",
-      "translated": false,
-      "published": "Wed, 18 Nov 2026 08:00:00 GMT",
-      "published_ts": 1794988800.0,
-      "topic": "Technology",
-      "topics": [
-        "Technology"
       ]
     },
     {
@@ -1253,21 +1208,6 @@
       ]
     },
     {
-      "id": "a58442df2e3eb93d",
-      "title": "Apheon explose les compteurs pour son sixième millésime - CFNEWS",
-      "summary": "Apheon explose les compteurs pour son sixième millésime &nbsp;&nbsp; CFNEWS",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOdWVfOFp2cmoxMkVIWGhDenNYVFR4enh0WENkUi05V2t2V2dzVUxaakxmYXRRdjBBd0lpajFpWEVmeGM3X09pSVRFREFCbkZ1ZDI0b0x2UU1UMkowbzRyYXEzUENGVENrY1lHYi1MZVpqNmxiZDBvOEdmSkRsbnNKTUFpc0owYVdXM09LNHNfOWJhcTRMdFlvUkNVWWJ4ZmlILXQ3d1JWbzdYMmRTWDFlQXJLdTNsaHM?oc=5",
-      "source": "CFNEWS",
-      "language": "fr",
-      "translated": false,
-      "published": "Sat, 17 Oct 2026 07:00:00 GMT",
-      "published_ts": 1792220400.0,
-      "topic": "Business",
-      "topics": [
-        "Business"
-      ]
-    },
-    {
       "id": "ef0f8fb9806aba21",
       "title": "Chronique album : World News - In Purgatory - Sound Of Violence",
       "summary": "Chronique album : World News - In Purgatory &nbsp;&nbsp; Sound Of Violence",
@@ -1295,21 +1235,6 @@
       "topic": "Culture",
       "topics": [
         "Culture"
-      ]
-    },
-    {
-      "id": "b5ac46c6aff30c85",
-      "title": "Wero: Europe’s Alternative to PayPal and Apple Pay Enters the E-Commerce Market - Le Figaro",
-      "summary": "Wero: Europe’s Alternative to PayPal and Apple Pay Enters the E-Commerce Market &nbsp;&nbsp; Le Figaro",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOSDBrSGVvZk9yN0QtOThpTlBFWTVaWUdwMFJtZGxncl8yMzk2dDJZRkdtNUNFbkhRWmlmVHl4Tnc1NElRamI2aDF5OHBUN1R5Rlg2bFVkQUswSEI3NkxFVzJodnF4S0xsbzdWQWRMZ3Fucjl6bUtyajd4dHktMWlGRExMQUdpeTNRN2lmS2FhQzhEcnBNUHBtM3BRT3llbi12Z21LdW9UR3pXaEtfWXVzVk5GRlVfYkhoQUY5cnV3Qkk?oc=5",
-      "source": "Le Figaro",
-      "language": "en",
-      "translated": false,
-      "published": "Sat, 03 Oct 2026 07:00:00 GMT",
-      "published_ts": 1791010800.0,
-      "topic": "Business",
-      "topics": [
-        "Business"
       ]
     },
     {
@@ -1378,7 +1303,7 @@
       "summary": "La santé mentale au travail &nbsp;&nbsp; World Health Organization (WHO)",
       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBScndUZnhrUUFtYTNLazNVcGZWdjlDQW1xNC12eERVR3R4anYxMWtOUE5HNF9Mb1dxdTNQbXJXMDRlWENKMUM4U2FKRHJpamFEOVduR2V6aWZraWpWdjFHZC1ONkE1TU01Z1ZmeE5Gb3RSYkhZTjJ6N3Q0eEpIZw?oc=5",
       "source": "World Health Organization (WHO)",
-      "language": "fr",
+      "language": "en",
       "translated": false,
       "published": "Tue, 15 Sep 2026 07:00:00 GMT",
       "published_ts": 1789455600.0,
@@ -1541,21 +1466,6 @@
       "topic": "Science",
       "topics": [
         "Science"
-      ]
-    },
-    {
-      "id": "db4c577025160a13",
-      "title": "SAP invests up to €300 million in France to strengthen Europe’s digital sovereignty through sovereign cloud and Business AI - SAP News Center",
-      "summary": "SAP invests up to €300 million in France to strengthen Europe’s digital sovereignty through sovereign cloud and Business AI &nbsp;&nbsp; SAP News Center",
-      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPWlRmV0tTNkFCMURrQldQYkpoNDVodVJPMXl1cmVKTFBYN2tycHV0ZFRJdTA2ZHZjWVNUX2JBTWRremFFTFQySkxhenBuaGVBb0VabGhpY0xyMmhLRl9vQ0wxTndYb1VCZFFBSmlkd1pvbC0xQTZ4Wi1ZcUcwQlJmeEJmc3dGYW02M1RZSVlSUWtPbmtSZUxObXBLNDN4NUFtNURCeHV1aF9aNTNyTThrMUNZTm52ckFzVTBxeXhmbVhRb1pRckhwRTNqN05YTnM2TjAtbFNYS2RwYUwteXRtRzY5RTNzaHV0cFVkdzd2VVo?oc=5",
-      "source": "SAP News Center",
-      "language": "en",
-      "translated": false,
-      "published": "Mon, 01 Jun 2026 07:00:00 GMT",
-      "published_ts": 1780297200.0,
-      "topic": "Business",
-      "topics": [
-        "Business"
       ]
     },
     {
