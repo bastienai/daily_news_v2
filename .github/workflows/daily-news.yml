@@ -39,7 +39,7 @@ jobs:
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
           LOCAL_CITY_QUERY: ${{ inputs.city }}
         run: |
-          python fetch_and_summarize.py
+          python scripts/fetch_and_summarize.py
 
       - name: Commit updated data
         run: |
