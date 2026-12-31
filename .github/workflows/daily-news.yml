@@ -45,7 +45,7 @@ jobs:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
-        run: run: python scripts/fetch_and_summarize.py
+        run: python scripts/fetch_and_summarize.py
 
       - name: Commit updated data
         if: steps.check_time.outputs.run == 'true'
