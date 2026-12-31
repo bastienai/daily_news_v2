@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-31T21:22:41.689153+00:00",
+  "updated_at": "2026-12-31T21:47:22.820826+00:00",
   "date": "2026-12-31",
-  "total": 108,
+  "total": 102,
   "topics": [
     "World",
     "Technology",
@@ -66,8 +66,8 @@
     },
     {
       "id": "4ac98e53006750fd",
-      "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire under way",
-      "summary": "The 48-hour truce appears to be largely holding despite claims of violations from both sides, as Ukraine says three people were killed in the first day. The mayor of Ukraine's Kharkiv city said a drone attack had killed a 16-year-old boy and injured two other people. Ukrainian military officials said on Thursday evening that three people had been killed and 11 injured since the ceasefire went into",
+      "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
+      "summary": "The 48-hour truce appears to be largely holding despite claims of violations from both sides, as Ukraine says three people were killed in the first day.",
       "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
       "language": "en",
@@ -367,7 +367,7 @@
     },
     {
       "id": "789ba53d43d9107d",
-      "title": "The next wave of fusion power startups promise to do it cheaper and faster",
+      "title": "The next wave of fusion power startups promises to do it cheaper and faster",
       "summary": "AI promises to enable a new wave of fusion startups to make rapid progress on their plans to make commercial power plants.",
       "url": "https://techcrunch.com/2026/12/31/the-next-wave-of-fusion-power-startups-promise-to-do-it-cheaper-and-faster/",
       "source": "TechCrunch",
@@ -555,21 +555,6 @@
       ]
     },
     {
-      "id": "5e9a4a630ce4b0f7",
-      "title": "Fin du thermique en 2035 : l’Europe termine 2026 sans accord sur les nouvelles règles - Motor1.com France",
-      "summary": "Fin du thermique en 2035 : l’Europe termine 2026 sans accord sur les nouvelles règles &nbsp;&nbsp; Motor1.com France",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5vbzRVWVhPSDFNbzREb2RwVDVuVU12cGNvRzh4bC1NQmtuT3RUR19SMlJxcFo4SjlLeDBxNllkd1lEd2lYYUZrbV95b1ZzNW5VT0ZqWG5CWWl6bTdFMVdQd1VWQXo5c0NUZjkwWnpJNnlkQQ?oc=5",
-      "source": "Motor1.com France",
-      "language": "fr",
-      "translated": false,
-      "published": "Thu, 31 Dec 2026 09:01:00 GMT",
-      "published_ts": 1798707660.0,
-      "topic": "Europe",
-      "topics": [
-        "Europe"
-      ]
-    },
-    {
       "id": "befe700c91e5c949",
       "title": "La tempête Éric déferle sur la France le jour de l'An : découvrez, heure par heure, où le vent va souffler le plus fort - Actu.fr",
       "summary": "La tempête Éric déferle sur la France le jour de l'An : découvrez, heure par heure, où le vent va souffler le plus fort &nbsp;&nbsp; Actu.fr",
@@ -710,21 +695,6 @@
       "is_custom": true
     },
     {
-      "id": "4019fc1bfb82e1c9",
-      "title": "Recharge ultra-rapide BYD : le constructeur chinois dépasse les 3000 stations et part à l’assaut de l’Europe - Les Numériques",
-      "summary": "Recharge ultra-rapide BYD : le constructeur chinois dépasse les 3000 stations et part à l’assaut de l’Europe &nbsp;&nbsp; Les Numériques",
-      "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQSXpvWkU2NDBhXzI3c1pTNWhsMW44c2o0Tmg3dUZxUzVNWGlFcXFRS1dYRDZhNFlrWlEwT2Y4S2djR2xJaHVJQVBzMWU4ZGNwb1d5amZ5NjNTSm0xTzZlUmxERkdmNzRoRjVwbzBpcmdjXzRGaGg5RGxRQkN3SThNNnRmdW12ck5GYjMzZXBIMXRYb3hRWllEcV8zRmNGTlN6Wks2Wmc5aVpaNHFwaG9oSjhJQ3pYNWlaenlwUW9pZm82LUZYb3JDdVBNVlE3S0dwcmtHSWgyeG5RMVQ2TzF1ODhqcXlkekdHazViYktaRHlYQjZnOElyVE9mNC0?oc=5",
-      "source": "Les Numériques",
-      "language": "fr",
-      "translated": false,
-      "published": "Wed, 30 Dec 2026 15:29:00 GMT",
-      "published_ts": 1798644540.0,
-      "topic": "Europe",
-      "topics": [
-        "Europe"
-      ]
-    },
-    {
       "id": "79171746b79aa668",
       "title": "Huachen AI Parking Management Technology Holding Co., Ltd. (HCAI) Sets 1-for-250 Reverse Split - TradingView",
       "summary": "Huachen AI Parking Management Technology Holding Co., Ltd. (HCAI) Sets 1-for-250 Reverse Split &nbsp;&nbsp; TradingView",
@@ -752,51 +722,6 @@
       "topic": "Culture",
       "topics": [
         "Culture"
-      ]
-    },
-    {
-      "id": "b26a243c7bc56b64",
-      "title": "L'Europe reste confiante, malgré Cuba et l'Iran - Bourse Direct",
-      "summary": "L'Europe reste confiante, malgré Cuba et l'Iran &nbsp;&nbsp; Bourse Direct",
-      "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNRUxEMUJnWFN1bTJmdzdfVkp4Nl9xOXY4dE40UElUSFE4NnRESmZhZ2lFdzd1cERhc3dkTGRBbUhXUFFTS2lEREJtUWo5MUlxZi0wc0pEOU1KcW1vX2JqNmdoMzVrUUJkUU45bFNZczNTdnBReW45VnNiZjRaWUF1REdBUDJ4N09NUmtqRUdYd1I4LUlMVGx1RW11LXVlYzJLb2g1TjJtMWVVRGNKQk9HQlhlTTFyV3dCN1l6ZVlMd2ZUVjIzekRWUk9fa0dKT21VejJBMG10UVNPOXJ6WEVyWWdXbmJqZzlZZDVuQlhnbXVRajhaeVZrRFpGRkVsS0JuNXNLcGJBOVUxRU0?oc=5",
-      "source": "Bourse Direct",
-      "language": "fr",
-      "translated": false,
-      "published": "Wed, 30 Dec 2026 10:13:00 GMT",
-      "published_ts": 1798625580.0,
-      "topic": "Europe",
-      "topics": [
-        "Europe"
-      ]
-    },
-    {
-      "id": "309a28a179dbdfc5",
-      "title": "Engrais algériens : l’Europe prend l’ammoniac et lève le pied sur l’urée - Maghreb Émergent",
-      "summary": "Engrais algériens : l’Europe prend l’ammoniac et lève le pied sur l’urée &nbsp;&nbsp; Maghreb Émergent",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNWkNTZGh3MmdXN1U0d2RhTjAyallwSWpGdkhxWnJfVXVoZkVXNThmcHRyMm9xenVlcjdMTlcyTEhXbm85LTk3dE5CWHVURVYtcWtESV9NSW1RYXJ1TzY2ZEtUX3RtVFpMbk1JTWNhZU9MSGVLdVRKUHhIZDNTRFktMzhGdzJYcnJzRU50aw?oc=5",
-      "source": "Maghreb Émergent",
-      "language": "fr",
-      "translated": false,
-      "published": "Wed, 30 Dec 2026 10:12:31 GMT",
-      "published_ts": 1798625551.0,
-      "topic": "Europe",
-      "topics": [
-        "Europe"
-      ]
-    },
-    {
-      "id": "5ab964b8e6f9d8ec",
-      "title": "À la tête de l’UE, la Lituanie face au casse-tête chinois - Euronews.com",
-      "summary": "À la tête de l’UE, la Lituanie face au casse-tête chinois &nbsp;&nbsp; Euronews.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNZjUwbm5icnlHZnZIcDl0Y3ZTLW9KdU5NTGRVZnV0QjJ4cm1fa3ptQ1FDT2RPNG1kRl9IZzJURWhtUEtpWTAzREZjaG82b1lLbjQ1dVl6RWFESW1uVngtLWZRZC1Vc3NnWEJZaVU1TzMzUnJ4Vm1vLU83WXRaYW1pZWQ1cWlBa2xLSTEyek5oM1pqdkdM?oc=5",
-      "source": "Euronews.com",
-      "language": "fr",
-      "translated": false,
-      "published": "Wed, 30 Dec 2026 08:44:26 GMT",
-      "published_ts": 1798620266.0,
-      "topic": "Europe",
-      "topics": [
-        "Europe"
       ]
     },
     {
@@ -902,21 +827,6 @@
       "topic": "Technology",
       "topics": [
         "Technology"
-      ]
-    },
-    {
-      "id": "b24ad5cad8b594ff",
-      "title": "L'Europe voit trois sociétés de cybersécurité portées par l'IA jusqu'à +288 % - Euronews.com",
-      "summary": "L'Europe voit trois sociétés de cybersécurité portées par l'IA jusqu'à +288 % &nbsp;&nbsp; Euronews.com",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdFBWU0hzcF9YbEgwVGFyajJXOG5WZHc2aVcyeXFQcDJCVlVaRkNMV3l5d2dYWUZvc2lDV2dGbDZ3b3FnLWdVRWpxMzJTX21VYTdGNzNvaWhMWXRZZU1ONzdISzlJZnNZVkdSUjU4UEwtSGR4YkltYnhSQmVGZkRWTUg4LWtzNUJzN1Y5U3FDVGNmdC1aTVVDdVdrT3otNnRFcVotT3JjTFJkZw?oc=5",
-      "source": "Euronews.com",
-      "language": "fr",
-      "translated": false,
-      "published": "Mon, 28 Dec 2026 15:29:15 GMT",
-      "published_ts": 1798471755.0,
-      "topic": "Europe",
-      "topics": [
-        "Europe"
       ]
     },
     {
@@ -1333,7 +1243,7 @@
       "summary": "Africa : Olusegun Obasanjo calls for institutional autonomy &nbsp;&nbsp; Africa24 TV",
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQMW5pZmc0Q2gta0VMNENQaTdOMFNzd25fQUxuVFRaOFN4bU5WQ1pubWdDNHdGdlQtRVFwTXo0Z2o1WWhWX25yMUhKRF93ZVNtMUh3c2FkaFhpLVhrRDRHbHQ0VEtPRFFwdlU2RkpKaEZHdzVURnQ3NWUtWTUyd2FwNFpWYXRYSnJY?oc=5",
       "source": "Africa24 TV",
-      "language": "ca",
+      "language": "en",
       "translated": false,
       "published": "Sat, 17 Oct 2026 16:04:59 GMT",
       "published_ts": 1792253099.0,
