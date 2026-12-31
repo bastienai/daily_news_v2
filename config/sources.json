@@ -1,0 +1,108 @@
+{
+  "sources": [
+    {
+      "id": "gnews-world",
+      "name": "Google News World",
+      "type": "web",
+      "country": "GLOBAL",
+      "region": "Global",
+      "city": "",
+      "language": "en",
+      "topic": "World",
+      "url": "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en",
+      "enabled": true,
+      "snooze_until": null
+    },
+    {
+      "id": "gnews-fr",
+      "name": "Google News France",
+      "type": "web",
+      "country": "FR",
+      "region": "Île-de-France",
+      "city": "Paris",
+      "language": "fr",
+      "topic": "France",
+      "url": "https://news.google.com/rss?hl=fr&gl=FR&ceid=FR:fr",
+      "enabled": true,
+      "snooze_until": null
+    },
+    {
+      "id": "lemonde-rss",
+      "name": "Le Monde",
+      "type": "web",
+      "country": "FR",
+      "region": "Île-de-France",
+      "city": "Paris",
+      "language": "fr",
+      "topic": "France",
+      "url": "https://www.lemonde.fr/rss/une.xml",
+      "enabled": true,
+      "snooze_until": null
+    },
+    {
+      "id": "nicematin-gnews",
+      "name": "Nice-Matin (via Google News)",
+      "type": "app",
+      "country": "FR",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "language": "fr",
+      "topic": "France",
+      "url": "https://news.google.com/rss/search?q=Nice+site:nicematin.com&hl=fr&gl=FR&ceid=FR:fr",
+      "enabled": true,
+      "snooze_until": null
+    },
+    {
+      "id": "france3-paca-gnews",
+      "name": "France 3 PACA",
+      "type": "web",
+      "country": "FR",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "city": "Marseille",
+      "language": "fr",
+      "topic": "Europe",
+      "url": "https://news.google.com/rss/search?q=PACA+OR+Marseille+OR+Nice+site:france3-regions.francetvinfo.fr&hl=fr&gl=FR&ceid=FR:fr",
+      "enabled": true,
+      "snooze_until": null
+    },
+    {
+      "id": "bbc-world",
+      "name": "BBC World",
+      "type": "web",
+      "country": "GB",
+      "region": "London",
+      "city": "London",
+      "language": "en",
+      "topic": "World",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "enabled": true,
+      "snooze_until": null
+    },
+    {
+      "id": "dw-en",
+      "name": "Deutsche Welle",
+      "type": "web",
+      "country": "DE",
+      "region": "Berlin",
+      "city": "Berlin",
+      "language": "en",
+      "topic": "Europe",
+      "url": "https://rss.dw.com/xml/rss-en-all",
+      "enabled": true,
+      "snooze_until": null
+    },
+    {
+      "id": "nhk-world-app",
+      "name": "NHK World (App/Feed)",
+      "type": "app",
+      "country": "JP",
+      "region": "Kanto",
+      "city": "Tokyo",
+      "language": "ja",
+      "topic": "World",
+      "url": "https://www3.nhk.or.jp/rss/news/cat0.xml",
+      "enabled": true,
+      "snooze_until": null
+    }
+  ]
+}
