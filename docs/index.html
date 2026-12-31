@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily News Dashboard</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  background: #f3f5f8;
+  color: #202735;
+}
+
+main {
+  max-width: 1050px;
+  margin: auto;
+}
+
+header {
+  margin-bottom: 24px;
+}
+
+h1 {
+  margin-bottom: 8px;
+}
+
+.subtitle, .meta {
+  color: #687386;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+input, select {
+  padding: 12px;
+  border: 1px solid #d5dbe5;
+  border-radius: 8px;
+  background: white;
+  font-size: 15px;
+}
+
+input {
+  flex: 1;
+  min-width: 200px;
+}
+
+#news {
+  display: grid;
+  gap: 15px;
+}
+
+article {
+  background: white;
+  border: 1px solid #e1e6ee;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+article h2 {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+
+article p {
+  line-height: 1.6;
+  color: #536071;
+}
+
+a {
+  color: #1769aa;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: #edf2fa;
+  font-size: 12px;
+  margin-right: 6px;
+}
+
+#status {
+  color: #687386;
+  margin: 16px 0;
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+  <h1>Daily News Dashboard</h1>
+  <p class="subtitle">
+    International news, updated automatically every day.
+  </p>
+  <p class="meta" id="updated"></p>
+</header>
+
+<div class="controls">
+  <input
+    id="search"
+    type="search"
+    placeholder="Search news..."
+  >
+
+  <select id="topic">
+    <option value="all">All topics</option>
+  </select>
+
+  <select id="translated">
+    <option value="all">All languages</option>
+    <option value="yes">AI summarized in French</option>
+  </select>
+</div>
+
+<div id="status">Loading news...</div>
+<div id="news"></div>
+
+</main>
+
+<script>
+let allItems = [];
+
+async function loadNews() {
+  const status = document.getElementById("status");
+
+  try {
+    const response = await fetch("./data/latest.json");
+
+    if (!response.ok) {
+      throw new Error("News data could not be loaded");
+    }
+
+    const data = await response.json();
+
+    allItems = data.items || [];
+
+    document.getElementById("updated").textContent =
+      "Last updated: " +
+      (data.updated_at || "Unknown");
+
+    const topics = [...new Set(
+      allItems.map(item => item.topic).filter(Boolean)
+    )];
+
+    const selector = document.getElementById("topic");
+
+    topics.forEach(topic => {
+      const option = document.createElement("option");
+      option.value = topic;
+      option.textContent = topic;
+      selector.appendChild(option);
+    });
+
+    renderNews();
+
+  } catch (error) {
+    status.textContent = error.message;
+  }
+}
+
+function renderNews() {
+  const container = document.getElementById("news");
+  const status = document.getElementById("status");
+
+  container.innerHTML = "";
+
+  const search = document
+    .getElementById("search")
+    .value.toLowerCase();
+
+  const topic = document.getElementById("topic").value;
+  const translated = document.getElementById("translated").value;
+
+  const filtered = allItems.filter(item => {
+    const matchesSearch =
+      (item.title || "").toLowerCase().includes(search) ||
+      (item.summary || "").toLowerCase().includes(search);
+
+    const matchesTopic =
+      topic === "all" || item.topic === topic;
+
+    const matchesTranslated =
+      translated === "all" || item.translated === true;
+
+    return matchesSearch && matchesTopic && matchesTranslated;
+  });
+
+  status.textContent = filtered.length + " news items";
+
+  if (!filtered.length) {
+    container.textContent = "No matching news found.";
+    return;
+  }
+
+  filtered.forEach(item => {
+    const article = document.createElement("article");
+    const title = document.createElement("h2");
+    const link = document.createElement("a");
+    const summary = document.createElement("p");
+    const meta = document.createElement("div");
+
+    link.textContent = item.title || "Untitled";
+    link.href = item.url || "#";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    title.appendChild(link);
+
+    summary.textContent = item.summary || "";
+
+    meta.innerHTML =
+      '<span class="tag"></span><span class="tag"></span>';
+
+    meta.children[0].textContent = item.topic || "News";
+    meta.children[1].textContent = item.source || "Source";
+
+    article.appendChild(title);
+    article.appendChild(summary);
+    article.appendChild(meta);
+
+    container.appendChild(article);
+  });
+}
+
+document.getElementById("search")
+  .addEventListener("input", renderNews);
+
+document.getElementById("topic")
+  .addEventListener("change", renderNews);
+
+document.getElementById("translated")
+  .addEventListener("change", renderNews);
+
+loadNews();
+</script>
+</body>
+</html>
