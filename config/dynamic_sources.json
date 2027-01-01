@@ -1,6 +1,23 @@
 {
-  "cursor": 4,
+  "cursor": 8,
   "sources": {
+    "dyn-267f6758af1b": {
+      "admin1": null,
+      "city": "Villiers-sur-Loir",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-267f6758af1b",
+      "lang": "fr",
+      "last_fetched": 1798766213,
+      "max_items": 20,
+      "name": "Auto Local (city): Villiers-sur-Loir",
+      "region": "Europe",
+      "tier": "L3",
+      "topic": "local",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Villiers-sur-Loir%22&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-324f725fa11d": {
       "admin1": null,
       "city": null,
@@ -18,6 +35,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Italy%22&hl=it&gl=IT&ceid=IT%3Ait"
     },
+    "dyn-51d155d28352": {
+      "admin1": null,
+      "city": null,
+      "country": "US",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-51d155d28352",
+      "lang": "en",
+      "last_fetched": 1798766213,
+      "max_items": 15,
+      "name": "Auto GNews United States",
+      "region": "North America",
+      "tier": "L2",
+      "topic": "world",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22United+States%22&hl=en&gl=US&ceid=US%3Aen"
+    },
     "dyn-538e5ae3314f": {
       "admin1": null,
       "city": null,
@@ -34,6 +68,23 @@
       "topic": "world",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22United+Kingdom%22&hl=en&gl=GB&ceid=GB%3Aen"
+    },
+    "dyn-9436a21764e9": {
+      "admin1": null,
+      "city": null,
+      "country": "CA",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-9436a21764e9",
+      "lang": "en",
+      "last_fetched": 1798766213,
+      "max_items": 15,
+      "name": "Auto GNews Canada",
+      "region": "North America",
+      "tier": "L2",
+      "topic": "world",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Canada%22&hl=en&gl=CA&ceid=CA%3Aen"
     },
     "dyn-aebcfa0abef9": {
       "admin1": null,
@@ -69,6 +120,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22France%22&hl=fr&gl=FR&ceid=FR%3Afr"
     },
+    "dyn-d7373df8d897": {
+      "admin1": null,
+      "city": null,
+      "country": "ES",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-d7373df8d897",
+      "lang": "es",
+      "last_fetched": 1798766213,
+      "max_items": 15,
+      "name": "Auto GNews Spain",
+      "region": "Europe",
+      "tier": "L2",
+      "topic": "world",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Spain%22&hl=es&gl=ES&ceid=ES%3Aes"
+    },
     "dyn-e1860c53c4c4": {
       "admin1": null,
       "city": null,
@@ -77,7 +145,7 @@
       "fail_count": 0,
       "id": "dyn-e1860c53c4c4",
       "lang": "fr",
-      "last_fetched": 1798766146,
+      "last_fetched": 1798766213,
       "max_items": 25,
       "name": "Auto GNews France Mainstream",
       "region": "Europe",
@@ -85,6 +153,23 @@
       "topic": "general",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22France%22+%28news+OR+politics+OR+economy+OR+society%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-eb87e0d092d5": {
+      "admin1": null,
+      "city": null,
+      "country": "JP",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-eb87e0d092d5",
+      "lang": "ja",
+      "last_fetched": 1798766213,
+      "max_items": 15,
+      "name": "Auto GNews Japan",
+      "region": "Asia",
+      "tier": "L2",
+      "topic": "world",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Japan%22&hl=ja&gl=JP&ceid=JP%3Aja"
     },
     "dyn-fbe1798db82c": {
       "admin1": null,
@@ -103,6 +188,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Germany%22&hl=de&gl=DE&ceid=DE%3Ade"
     },
+    "dyn-fd70a4fca23a": {
+      "admin1": null,
+      "city": null,
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-fd70a4fca23a",
+      "lang": "fr",
+      "last_fetched": 1798766213,
+      "max_items": 20,
+      "name": "Auto Local (country): France",
+      "region": "Europe",
+      "tier": "L3",
+      "topic": "local",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22France%22+local+news&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "france24-en": {
       "admin1": null,
       "city": null,
@@ -111,7 +213,7 @@
       "fail_count": 0,
       "id": "france24-en",
       "lang": "en",
-      "last_fetched": 1798766145,
+      "last_fetched": 1798766212,
       "max_items": 25,
       "name": "France 24 EN",
       "region": "Europe",
@@ -128,7 +230,7 @@
       "fail_count": 0,
       "id": "franceinfo-fr",
       "lang": "fr",
-      "last_fetched": 1798766145,
+      "last_fetched": 1798766212,
       "max_items": 25,
       "name": "franceinfo",
       "region": "Europe",
