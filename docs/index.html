@@ -168,6 +168,7 @@
 
   <script>
     const TRIGGER_WEBHOOK_URL = "https://daily-news-trigger.yantao-duan.workers.dev";
+    const TOKEN_KEY = "dn_admin_token";
     const baseUrl = () => String(TRIGGER_WEBHOOK_URL || "").replace(/\/+$/, "");
 
     const esc = (v) =>
@@ -305,13 +306,13 @@
         region: state.admin1 || state.edgeGeo?.region || "",
         city: state.city || state.edgeGeo?.city || "",
       };
+      const headers = { "Content-Type": "application/json" };
+      const token = sessionStorage.getItem(TOKEN_KEY) || "";
+      if (token) headers.Authorization = `Bearer ${token}`;
+
       const res = await fetchWithTimeout(
         `${baseUrl()}/`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        },
+        { method: "POST", headers, body: JSON.stringify(payload) },
         10000
       );
       const data = await res.json().catch(() => ({}));
@@ -327,9 +328,7 @@
     document.getElementById("geoTriggerBtn").onclick = () =>
       triggerGeoWorkflow().catch((e) => alert(`触发失败：${e.message}`));
 
-    // 管理后台（含状态标签、模糊候选提示、重试解析与 409 去重确认）
     (() => {
-      const TOKEN_KEY = "dn_admin_token";
       const modal = document.getElementById("adminModal");
       const loginBox = document.getElementById("adminLoginBox");
       const panelBox = document.getElementById("adminPanelBox");
