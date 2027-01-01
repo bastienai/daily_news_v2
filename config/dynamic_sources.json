@@ -1,6 +1,23 @@
 {
   "cursor": 15,
   "sources": {
+    "dyn-02e1a024353f": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-02e1a024353f",
+      "lang": "fr",
+      "last_fetched": 1798792446,
+      "max_items": 15,
+      "name": "Focus Toulon · Shopping",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "shopping",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Toulon%22+%28shopping+OR+commerce+OR+promotions%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-034b078f26d1": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Cannes",
@@ -102,6 +119,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Stuttgart%22+Germany&hl=de&gl=DE&ceid=DE%3Ade"
+    },
+    "dyn-0d67c0456f4a": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-0d67c0456f4a",
+      "lang": "fr",
+      "last_fetched": 1798792446,
+      "max_items": 15,
+      "name": "Focus Toulon · Music",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "music",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Toulon%22+%28musique+OR+chansons+OR+album%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-0ec6ac761bd3": {
       "admin1": "Lazio",
@@ -477,6 +511,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Paris%22+France&hl=fr&gl=FR&ceid=FR%3Afr"
     },
+    "dyn-2ae7ed84d336": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-2ae7ed84d336",
+      "lang": "fr",
+      "last_fetched": 1798792446,
+      "max_items": 15,
+      "name": "Focus Toulon · AI",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "ai",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Toulon%22+%28intelligence+artificielle+OR+IA%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-2c0c16b76fc2": {
       "admin1": "",
       "city": "",
@@ -595,6 +646,23 @@
       "topic": "breaking",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Italy%22&hl=it&gl=IT&ceid=IT%3Ait"
+    },
+    "dyn-332c0c9f8663": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-332c0c9f8663",
+      "lang": "fr",
+      "last_fetched": 1798792446,
+      "max_items": 15,
+      "name": "Focus Toulon · Finance",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "finance",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Toulon%22+%28finance+OR+%C3%A9conomie+OR+banque%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-35dfc5433769": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -884,6 +952,23 @@
       "topic": "movies_tv",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Aix-en-Provence%22+%28cin%C3%A9ma+OR+films+OR+s%C3%A9ries+TV%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-45f650b987f6": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-45f650b987f6",
+      "lang": "fr",
+      "last_fetched": 1798792446,
+      "max_items": 15,
+      "name": "Focus Toulon · Travel",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "travel",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Toulon%22+%28voyage+OR+tourisme+OR+aviation%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-46836ece2b7a": {
       "admin1": null,
@@ -1429,6 +1514,40 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Cannes%22+%28finance+OR+%C3%A9conomie+OR+banque%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
+    "dyn-698a1b41ac39": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-698a1b41ac39",
+      "lang": "fr",
+      "last_fetched": 1798792445,
+      "max_items": 15,
+      "name": "Focus Toulon · Breaking",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "breaking",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Toulon%22+%28alerte+info+OR+en+direct%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-6aca5dd0f0ba": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-6aca5dd0f0ba",
+      "lang": "fr",
+      "last_fetched": 1798792446,
+      "max_items": 15,
+      "name": "Focus Toulon · Tech",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "tech",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Toulon%22+%28technologie+OR+num%C3%A9rique%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-6b1d90e3225f": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Draguignan",
@@ -1496,6 +1615,23 @@
       "topic": "breaking",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Brazil%22&hl=pt-419&gl=BR&ceid=BR%3Apt-419"
+    },
+    "dyn-70b1e96e1c40": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-70b1e96e1c40",
+      "lang": "fr",
+      "last_fetched": 1798792446,
+      "max_items": 15,
+      "name": "Focus Toulon · Stocks",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "stocks",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Toulon%22+%28bourse+OR+actions+OR+CAC+40%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-715401ef344a": {
       "admin1": "Andalusia",
@@ -1632,6 +1768,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Zaragoza%22+Spain&hl=es&gl=ES&ceid=ES%3Aes"
+    },
+    "dyn-805f164622d5": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-805f164622d5",
+      "lang": "fr",
+      "last_fetched": 1798792446,
+      "max_items": 15,
+      "name": "Focus Toulon · Local",
+      "region": "Europe",
+      "tier": "L3",
+      "topic": "local",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Toulon%22+%28actualit%C3%A9s+locales+OR+mairie%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-8482c7c001fe": {
       "admin1": null,
@@ -3010,6 +3163,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Los+Angeles%22&hl=en&gl=US&ceid=US%3Aen"
     },
+    "dyn-f4a63bb9ffa3": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-f4a63bb9ffa3",
+      "lang": "fr",
+      "last_fetched": 1798792446,
+      "max_items": 15,
+      "name": "Focus Toulon · Movies & TV",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "movies_tv",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Toulon%22+%28cin%C3%A9ma+OR+films+OR+s%C3%A9ries+TV%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-f5416a1e10bb": {
       "admin1": "Sicily",
       "city": "Catania",
@@ -3078,6 +3248,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Florence%22+Italy&hl=it&gl=IT&ceid=IT%3Ait"
     },
+    "dyn-fa7045234049": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-fa7045234049",
+      "lang": "fr",
+      "last_fetched": 1798792446,
+      "max_items": 15,
+      "name": "Focus Toulon · Weather",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "weather",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Toulon%22+%28m%C3%A9t%C3%A9o+OR+pr%C3%A9visions+OR+climat%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-fbe1798db82c": {
       "admin1": null,
       "city": null,
@@ -3128,6 +3315,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Draguignan%22+%28actualit%C3%A9s+locales+OR+mairie%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-ffc37beb61d0": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-ffc37beb61d0",
+      "lang": "fr",
+      "last_fetched": 1798792446,
+      "max_items": 15,
+      "name": "Focus Toulon · Food",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "food",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Toulon%22+%28gastronomie+OR+restaurants+OR+cuisine%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-ffeaee8d99cc": {
       "admin1": null,

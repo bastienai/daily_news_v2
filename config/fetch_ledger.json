@@ -2,6 +2,16 @@
   "batch_size": 30,
   "cursor": 0,
   "entries": {
+    "dyn-02e1a024353f": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "expires_at": 1798814045,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792445,
+      "topic": "shopping"
+    },
     "dyn-034b078f26d1": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Cannes",
@@ -21,6 +31,16 @@
       "last_count": 6,
       "last_fetched_at": 1798791584,
       "topic": "local"
+    },
+    "dyn-0d67c0456f4a": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "expires_at": 1798814045,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792445,
+      "topic": "music"
     },
     "dyn-0ec6ac761bd3": {
       "admin1": "Lazio",
@@ -122,6 +142,16 @@
       "last_fetched_at": 1798791584,
       "topic": "local"
     },
+    "dyn-2ae7ed84d336": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "expires_at": 1798814045,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792445,
+      "topic": "ai"
+    },
     "dyn-2e2bb4bdfe0c": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Draguignan",
@@ -141,6 +171,16 @@
       "last_count": 15,
       "last_fetched_at": 1798792398,
       "topic": "breaking"
+    },
+    "dyn-332c0c9f8663": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "expires_at": 1798814045,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792445,
+      "topic": "finance"
     },
     "dyn-35dfc5433769": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -251,6 +291,16 @@
       "last_count": 15,
       "last_fetched_at": 1798792256,
       "topic": "movies_tv"
+    },
+    "dyn-45f650b987f6": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "expires_at": 1798814045,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792445,
+      "topic": "travel"
     },
     "dyn-4e60162bf50a": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -392,6 +442,26 @@
       "last_fetched_at": 1798792293,
       "topic": "finance"
     },
+    "dyn-698a1b41ac39": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "expires_at": 1798814045,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792445,
+      "topic": "breaking"
+    },
+    "dyn-6aca5dd0f0ba": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "expires_at": 1798814045,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792445,
+      "topic": "tech"
+    },
     "dyn-6b1d90e3225f": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Draguignan",
@@ -411,6 +481,16 @@
       "last_count": 15,
       "last_fetched_at": 1798792398,
       "topic": "ai"
+    },
+    "dyn-70b1e96e1c40": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "expires_at": 1798814045,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792445,
+      "topic": "stocks"
     },
     "dyn-715401ef344a": {
       "admin1": "Andalusia",
@@ -450,6 +530,16 @@
       "fail_count": 0,
       "last_count": 6,
       "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-805f164622d5": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "expires_at": 1798814045,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792445,
       "topic": "local"
     },
     "dyn-8619fb3a55cf": {
@@ -752,6 +842,16 @@
       "last_fetched_at": 1798791584,
       "topic": "local"
     },
+    "dyn-f4a63bb9ffa3": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "expires_at": 1798814045,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792445,
+      "topic": "movies_tv"
+    },
     "dyn-f5416a1e10bb": {
       "admin1": "Sicily",
       "city": "Catania",
@@ -772,6 +872,16 @@
       "last_fetched_at": 1798791584,
       "topic": "local"
     },
+    "dyn-fa7045234049": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "expires_at": 1798814045,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792445,
+      "topic": "weather"
+    },
     "dyn-ff218569ebc5": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Draguignan",
@@ -781,9 +891,19 @@
       "last_count": 15,
       "last_fetched_at": 1798792398,
       "topic": "local"
+    },
+    "dyn-ffc37beb61d0": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Toulon",
+      "country": "FR",
+      "expires_at": 1798814045,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792445,
+      "topic": "food"
     }
   },
-  "last_run_at": "2027-01-01T08:33:19Z",
+  "last_run_at": "2027-01-01T08:34:06Z",
   "ttl_seconds": 21600,
   "version": 1
 }
