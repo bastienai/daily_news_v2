@@ -1,6 +1,40 @@
 {
   "cursor": 15,
   "sources": {
+    "dyn-014a68392049": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-014a68392049",
+      "lang": "fr",
+      "last_fetched": 0,
+      "max_items": 20,
+      "name": "Focus Paris · Travel (fr)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "travel",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28site%3Alonelyplanet.com+OR+site%3Acntraveler.com+OR+site%3Alechotouristique.com+OR+site%3Askift.com%29+%28voyage+OR+tourisme+OR+aviation%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-02d0a7564872": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-02d0a7564872",
+      "lang": "en",
+      "last_fetched": 1798830204,
+      "max_items": 20,
+      "name": "Focus Paris · Tech (en)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "tech",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28site%3Atheverge.com+OR+site%3Aarstechnica.com+OR+site%3Atechcrunch.com+OR+site%3Anumerama.com%29+%28technology+OR+software+OR+cybersecurity%29&hl=en&gl=US&ceid=US%3Aen"
+    },
     "dyn-02e1a024353f": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Toulon",
@@ -153,6 +187,23 @@
       "topic": "shopping",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Nice%22+%28site%3Awirecutter.com+OR+site%3Adealabs.com+OR+site%3Artings.com+OR+site%3Aquechoisir.org%29+%28shopping+OR+retail+OR+deals+OR+e-commerce%29&hl=en&gl=US&ceid=US%3Aen"
+    },
+    "dyn-0ababd70feaf": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-0ababd70feaf",
+      "lang": "fr",
+      "last_fetched": 1798830204,
+      "max_items": 20,
+      "name": "Focus Paris · Music (fr)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "music",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28site%3Abillboard.com+OR+site%3Arollingstone.com+OR+site%3Apitchfork.com+OR+site%3Alesinrocks.com%29+%28musique+OR+chansons+OR+album%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-0aeb1c9ad0d6": {
       "admin1": null,
@@ -902,6 +953,40 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Aix-en-Provence%22+%28gastronomie+OR+restaurants+OR+cuisine%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
+    "dyn-39e05c9ea287": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-39e05c9ea287",
+      "lang": "fr",
+      "last_fetched": 1798830204,
+      "max_items": 20,
+      "name": "Focus Paris · Breaking (fr)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "breaking",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28alerte+info+OR+en+direct%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-3b085ec424fb": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-3b085ec424fb",
+      "lang": "en",
+      "last_fetched": 0,
+      "max_items": 20,
+      "name": "Focus Paris · Finance (en)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "finance",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28site%3Areuters.com+OR+site%3Alesechos.fr+OR+site%3Acnbc.com+OR+site%3Aft.com%29+%28finance+OR+central+bank+OR+economy%29&hl=en&gl=US&ceid=US%3Aen"
+    },
     "dyn-3b7da02530fe": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Marseille",
@@ -1140,6 +1225,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Rio+de+Janeiro%22&hl=pt-419&gl=BR&ceid=BR%3Apt-419"
     },
+    "dyn-44611d1da51c": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-44611d1da51c",
+      "lang": "en",
+      "last_fetched": 0,
+      "max_items": 20,
+      "name": "Focus Paris · Stocks (en)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "stocks",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28site%3Afinance.yahoo.com+OR+site%3Amarketwatch.com+OR+site%3Aboursorama.com+OR+site%3Ainvesting.com%29+%28stocks+OR+Wall+Street+OR+Nasdaq+OR+earnings%29&hl=en&gl=US&ceid=US%3Aen"
+    },
     "dyn-45b49835c073": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Aix-en-Provence",
@@ -1173,6 +1275,23 @@
       "topic": "travel",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Toulon%22+%28voyage+OR+tourisme+OR+aviation%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-467d17294827": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-467d17294827",
+      "lang": "en",
+      "last_fetched": 0,
+      "max_items": 20,
+      "name": "Focus Paris · Travel (en)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "travel",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28site%3Alonelyplanet.com+OR+site%3Acntraveler.com+OR+site%3Alechotouristique.com+OR+site%3Askift.com%29+%28travel+OR+tourism+OR+airlines+OR+hotels%29&hl=en&gl=US&ceid=US%3Aen"
     },
     "dyn-46836ece2b7a": {
       "admin1": null,
@@ -1411,6 +1530,23 @@
       "topic": "shopping",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Draguignan%22+%28shopping+OR+commerce+OR+promotions%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-577b0edbeeb8": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-577b0edbeeb8",
+      "lang": "en",
+      "last_fetched": 0,
+      "max_items": 20,
+      "name": "Focus Paris · Shopping (en)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "shopping",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28site%3Awirecutter.com+OR+site%3Adealabs.com+OR+site%3Artings.com+OR+site%3Aquechoisir.org%29+%28shopping+OR+retail+OR+deals+OR+e-commerce%29&hl=en&gl=US&ceid=US%3Aen"
     },
     "dyn-57845bc8686b": {
       "admin1": "Liguria",
@@ -1700,6 +1836,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Zurich%22&hl=fr&gl=CH&ceid=CH%3Afr"
+    },
+    "dyn-649a2c25d273": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-649a2c25d273",
+      "lang": "en",
+      "last_fetched": 1798830204,
+      "max_items": 20,
+      "name": "Focus Paris · AI (en)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "ai",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28site%3Aventurebeat.com+OR+site%3Ahuggingface.co+OR+site%3A01net.com+OR+site%3Atechcrunch.com%29+%28artificial+intelligence+OR+LLM+OR+OpenAI+OR+Gemini%29&hl=en&gl=US&ceid=US%3Aen"
     },
     "dyn-64ece1352e4c": {
       "admin1": null,
@@ -2024,6 +2177,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Valladolid%22+Spain&hl=es&gl=ES&ceid=ES%3Aes"
     },
+    "dyn-71df67156c15": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-71df67156c15",
+      "lang": "en",
+      "last_fetched": 0,
+      "max_items": 20,
+      "name": "Focus Paris · Food (en)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "food",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28site%3Aeater.com+OR+site%3Aguide.michelin.com+OR+site%3Amarmiton.org+OR+site%3A750g.com%29+%28food+OR+restaurants+OR+cuisine+OR+chefs%29&hl=en&gl=US&ceid=US%3Aen"
+    },
     "dyn-72aa13f407e5": {
       "admin1": null,
       "city": "Birmingham",
@@ -2159,6 +2329,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22London%22&hl=en&gl=GB&ceid=GB%3Aen"
+    },
+    "dyn-7ede8c263426": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-7ede8c263426",
+      "lang": "en",
+      "last_fetched": 1798830204,
+      "max_items": 20,
+      "name": "Focus Paris · Breaking (en)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "breaking",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28breaking+news+OR+live+updates%29&hl=en&gl=US&ceid=US%3Aen"
     },
     "dyn-7f3c7158a23f": {
       "admin1": null,
@@ -2670,6 +2857,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Valencia%22+Spain&hl=es&gl=ES&ceid=ES%3Aes"
     },
+    "dyn-9a6533c756ca": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-9a6533c756ca",
+      "lang": "fr",
+      "last_fetched": 1798830204,
+      "max_items": 20,
+      "name": "Focus Paris · Local (fr)",
+      "region": "Europe",
+      "tier": "L3",
+      "topic": "local",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28actualit%C3%A9s+locales+OR+mairie%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-9a6cc685037d": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Aix-en-Provence",
@@ -2703,6 +2907,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Turin%22+Italy&hl=it&gl=IT&ceid=IT%3Ait"
+    },
+    "dyn-9cea0841fd86": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-9cea0841fd86",
+      "lang": "fr",
+      "last_fetched": 0,
+      "max_items": 20,
+      "name": "Focus Paris · Shopping (fr)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "shopping",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28site%3Awirecutter.com+OR+site%3Adealabs.com+OR+site%3Artings.com+OR+site%3Aquechoisir.org%29+%28shopping+OR+commerce+OR+promotions%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-9d34046170fa": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -2772,6 +2993,40 @@
       "type": "rss",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UClgRkhTG3ZKwrpcV0OJ7pWQ"
     },
+    "dyn-9f2fa13c22e6": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-9f2fa13c22e6",
+      "lang": "fr",
+      "last_fetched": 1798830204,
+      "max_items": 20,
+      "name": "Focus Paris · Tech (fr)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "tech",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28site%3Atheverge.com+OR+site%3Aarstechnica.com+OR+site%3Atechcrunch.com+OR+site%3Anumerama.com%29+%28technologie+OR+num%C3%A9rique%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-a219b1200ee8": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-a219b1200ee8",
+      "lang": "fr",
+      "last_fetched": 0,
+      "max_items": 20,
+      "name": "Focus Paris · Finance (fr)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "finance",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28site%3Areuters.com+OR+site%3Alesechos.fr+OR+site%3Acnbc.com+OR+site%3Aft.com%29+%28finance+OR+%C3%A9conomie+OR+banque%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-a2c72f201348": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Aix-en-Provence",
@@ -2839,6 +3094,23 @@
       "topic": "ai",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22France%22+%28intelligence+artificielle+OR+IA+OR+robotique%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-a57408eaeb49": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-a57408eaeb49",
+      "lang": "fr",
+      "last_fetched": 1798830204,
+      "max_items": 20,
+      "name": "Focus Paris · Movies & TV (fr)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "movies_tv",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28site%3Aallocine.fr+OR+site%3Aimdb.com+OR+site%3Avariety.com+OR+site%3Ahollywoodreporter.com%29+%28cin%C3%A9ma+OR+films+OR+s%C3%A9ries+TV%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-a7245e06f1a0": {
       "admin1": null,
@@ -3094,6 +3366,23 @@
       "topic": "travel",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Aix-en-Provence%22+%28voyage+OR+tourisme+OR+aviation%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-afcfeb1b55be": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-afcfeb1b55be",
+      "lang": "en",
+      "last_fetched": 1798830204,
+      "max_items": 20,
+      "name": "Focus Paris · Local (en)",
+      "region": "Europe",
+      "tier": "L3",
+      "topic": "local",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28local+news+OR+city+council%29&hl=en&gl=US&ceid=US%3Aen"
     },
     "dyn-b19046d80b5a": {
       "admin1": "",
@@ -3588,6 +3877,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Europe%22+%28site%3Afinance.yahoo.com+OR+site%3Amarketwatch.com+OR+site%3Aboursorama.com%29+%28bourse+OR+actions+OR+CAC+40%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
+    "dyn-ce2f1f3dd223": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-ce2f1f3dd223",
+      "lang": "en",
+      "last_fetched": 1798830204,
+      "max_items": 20,
+      "name": "Focus Paris · Movies & TV (en)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "movies_tv",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28site%3Aallocine.fr+OR+site%3Aimdb.com+OR+site%3Avariety.com+OR+site%3Ahollywoodreporter.com%29+%28movies+OR+cinema+OR+TV+series+OR+streaming%29&hl=en&gl=US&ceid=US%3Aen"
+    },
     "dyn-d0c18306117e": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Nice",
@@ -3605,6 +3911,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Nice%22+%28site%3Aallocine.fr+OR+site%3Aimdb.com+OR+site%3Avariety.com+OR+site%3Ahollywoodreporter.com%29+%28cin%C3%A9ma+OR+films+OR+s%C3%A9ries+TV%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
+    "dyn-d10963d75881": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-d10963d75881",
+      "lang": "fr",
+      "last_fetched": 0,
+      "max_items": 20,
+      "name": "Focus Paris · Weather (fr)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "weather",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28site%3Ameteofrance.com+OR+site%3Aaccuweather.com+OR+site%3Aweather.com+OR+site%3Aecmwf.int%29+%28m%C3%A9t%C3%A9o+OR+pr%C3%A9visions+OR+climat%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-d1c45c1029a4": {
       "admin1": "",
       "city": "",
@@ -3621,6 +3944,23 @@
       "topic": "stocks",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%28site%3Amarketwatch.com+OR+site%3Aboursorama.com+OR+site%3Ainvesting.com%29+%28stocks+OR+Wall+Street+OR+Nasdaq+OR+earnings%29&hl=en&gl=US&ceid=US%3Aen"
+    },
+    "dyn-d36dc1960552": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-d36dc1960552",
+      "lang": "en",
+      "last_fetched": 1798830204,
+      "max_items": 20,
+      "name": "Focus Paris · Music (en)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "music",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28site%3Abillboard.com+OR+site%3Arollingstone.com+OR+site%3Apitchfork.com+OR+site%3Alesinrocks.com%29+%28music+OR+songs+OR+album+OR+concerts%29&hl=en&gl=US&ceid=US%3Aen"
     },
     "dyn-d3aa5cb5c9aa": {
       "admin1": "Saxony",
@@ -3758,6 +4098,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Europe%22+%28site%3Aventurebeat.com+OR+site%3Ahuggingface.co+OR+site%3A01net.com%29+%28intelligence+artificielle+OR+IA%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
+    "dyn-dbcd83a52178": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-dbcd83a52178",
+      "lang": "fr",
+      "last_fetched": 1798830204,
+      "max_items": 20,
+      "name": "Focus Paris · AI (fr)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "ai",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28site%3Aventurebeat.com+OR+site%3Ahuggingface.co+OR+site%3A01net.com+OR+site%3Atechcrunch.com%29+%28intelligence+artificielle+OR+IA%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-dd39625d4053": {
       "admin1": null,
       "city": null,
@@ -3809,6 +4166,40 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Bengaluru%22&hl=en&gl=IN&ceid=IN%3Aen"
     },
+    "dyn-ded3bcdb2b94": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-ded3bcdb2b94",
+      "lang": "fr",
+      "last_fetched": 0,
+      "max_items": 20,
+      "name": "Focus Paris · Food (fr)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "food",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28site%3Aeater.com+OR+site%3Aguide.michelin.com+OR+site%3Amarmiton.org+OR+site%3A750g.com%29+%28gastronomie+OR+restaurants+OR+cuisine%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-df3e9e96c43b": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-df3e9e96c43b",
+      "lang": "fr",
+      "last_fetched": 0,
+      "max_items": 20,
+      "name": "Focus Paris · Stocks (fr)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "stocks",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28site%3Afinance.yahoo.com+OR+site%3Amarketwatch.com+OR+site%3Aboursorama.com+OR+site%3Ainvesting.com%29+%28bourse+OR+actions+OR+CAC+40%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-dff916b4f863": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Aix-en-Provence",
@@ -3825,6 +4216,23 @@
       "topic": "ai",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Aix-en-Provence%22+%28intelligence+artificielle+OR+IA%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-e08c53d558f2": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-e08c53d558f2",
+      "lang": "en",
+      "last_fetched": 0,
+      "max_items": 20,
+      "name": "Focus Paris · Weather (en)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "weather",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Paris%22+%28site%3Ameteofrance.com+OR+site%3Aaccuweather.com+OR+site%3Aweather.com+OR+site%3Aecmwf.int%29+%28weather+OR+forecast+OR+storm+OR+climate%29&hl=en&gl=US&ceid=US%3Aen"
     },
     "dyn-e1860c53c4c4": {
       "admin1": null,

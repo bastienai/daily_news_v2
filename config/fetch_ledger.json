@@ -2,6 +2,17 @@
   "batch_size": 30,
   "cursor": 0,
   "entries": {
+    "dyn-02d0a7564872": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "expires_at": 1798851803,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_error": "",
+      "last_fetched_at": 1798830203,
+      "topic": "tech"
+    },
     "dyn-02e1a024353f": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Toulon",
@@ -72,6 +83,17 @@
       "last_count": 20,
       "last_fetched_at": 1798795461,
       "topic": "shopping"
+    },
+    "dyn-0ababd70feaf": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "expires_at": 1798851803,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_error": "",
+      "last_fetched_at": 1798830203,
+      "topic": "music"
     },
     "dyn-0d264a9de7e3": {
       "admin1": "Baden-Württemberg",
@@ -363,6 +385,17 @@
       "last_count": 15,
       "last_fetched_at": 1798792256,
       "topic": "food"
+    },
+    "dyn-39e05c9ea287": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "expires_at": 1798851803,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_error": "",
+      "last_fetched_at": 1798830203,
+      "topic": "breaking"
     },
     "dyn-3b7da02530fe": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -674,6 +707,17 @@
       "last_fetched_at": 1798796391,
       "topic": "shopping"
     },
+    "dyn-649a2c25d273": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "expires_at": 1798851803,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_error": "",
+      "last_fetched_at": 1798830203,
+      "topic": "ai"
+    },
     "dyn-65c76cba86e3": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Nice",
@@ -858,6 +902,17 @@
       "last_count": 25,
       "last_fetched_at": 1798796391,
       "topic": "weather"
+    },
+    "dyn-7ede8c263426": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "expires_at": 1798851803,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_error": "",
+      "last_fetched_at": 1798830203,
+      "topic": "breaking"
     },
     "dyn-7fafc1b1b8ba": {
       "admin1": "",
@@ -1054,6 +1109,17 @@
       "last_fetched_at": 1798825451,
       "topic": "local"
     },
+    "dyn-9a6533c756ca": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "expires_at": 1798851803,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_error": "",
+      "last_fetched_at": 1798830203,
+      "topic": "local"
+    },
     "dyn-9a6cc685037d": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Aix-en-Provence",
@@ -1107,6 +1173,17 @@
       "last_fetched_at": 1798829836,
       "topic": "movies_tv"
     },
+    "dyn-9f2fa13c22e6": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "expires_at": 1798851803,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_error": "",
+      "last_fetched_at": 1798830203,
+      "topic": "tech"
+    },
     "dyn-a2c72f201348": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Aix-en-Provence",
@@ -1127,6 +1204,17 @@
       "last_error": "",
       "last_fetched_at": 1798829836,
       "topic": "tech"
+    },
+    "dyn-a57408eaeb49": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "expires_at": 1798851803,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_error": "",
+      "last_fetched_at": 1798830203,
+      "topic": "movies_tv"
     },
     "dyn-a756a04c5f4a": {
       "admin1": "",
@@ -1212,6 +1300,17 @@
       "last_count": 15,
       "last_fetched_at": 1798792256,
       "topic": "travel"
+    },
+    "dyn-afcfeb1b55be": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "expires_at": 1798851803,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_error": "",
+      "last_fetched_at": 1798830203,
+      "topic": "local"
     },
     "dyn-b19046d80b5a": {
       "admin1": "",
@@ -1421,6 +1520,17 @@
       "last_fetched_at": 1798796391,
       "topic": "stocks"
     },
+    "dyn-ce2f1f3dd223": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "expires_at": 1798851803,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_error": "",
+      "last_fetched_at": 1798830203,
+      "topic": "movies_tv"
+    },
     "dyn-d0c18306117e": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Nice",
@@ -1441,6 +1551,17 @@
       "last_count": 25,
       "last_fetched_at": 1798796391,
       "topic": "stocks"
+    },
+    "dyn-d36dc1960552": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "expires_at": 1798851803,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_error": "",
+      "last_fetched_at": 1798830203,
+      "topic": "music"
     },
     "dyn-d3aa5cb5c9aa": {
       "admin1": "Saxony",
@@ -1493,6 +1614,17 @@
       "last_count": 25,
       "last_error": "",
       "last_fetched_at": 1798829836,
+      "topic": "ai"
+    },
+    "dyn-dbcd83a52178": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "expires_at": 1798851803,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_error": "",
+      "last_fetched_at": 1798830203,
       "topic": "ai"
     },
     "dyn-ddd401717ee6": {
@@ -1660,7 +1792,7 @@
       "topic": "food"
     }
   },
-  "last_run_at": "2027-01-01T18:57:19Z",
+  "last_run_at": "2027-01-01T19:03:24Z",
   "ttl_seconds": 21600,
   "version": 1
 }
