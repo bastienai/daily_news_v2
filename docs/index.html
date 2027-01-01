@@ -2,508 +2,652 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Daily News" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daily News · 全球与本地新闻聚合</title>
   <link rel="manifest" href="./manifest.json" />
-  <link id="appleIcon" rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <title>Daily News</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0f172a" />
   <style>
     :root {
-      --bg: #f3f5fa;
-      --surface: rgba(255, 255, 255, 0.9);
+      --bg: #f8fafc;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
       --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.1);
-      --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+      --accent-soft: #eff6ff;
+      --danger: #dc2626;
     }
-    body.dark {
-      --bg: #0b1120;
-      --surface: rgba(15, 23, 42, 0.85);
-      --card: #111b2e;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #1e293b;
-      --accent: #60a5fa;
-      --accent-soft: rgba(96, 165, 250, 0.14);
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #111827;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1e293b;
+        --accent: #3b82f6;
+        --accent-soft: #172554;
+        --danger: #f87171;
+      }
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans CJK SC", sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 48px;
+      line-height: 1.5;
     }
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      background: var(--surface);
+      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
       border-bottom: 1px solid var(--border);
-      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
     }
-    .container { max-width: 1000px; margin: 0 auto; }
-    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .title-wrap { min-width: 0; flex: 1; }
-    h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
-    .sub { font-size: 12px; color: var(--muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
-    button {
-      border: 1px solid var(--border);
-      background: var(--card);
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 700; }
+    .sub { font-size: 12px; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, select, input {
+      font: inherit;
       color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 11px;
+      padding: 7px 11px;
       font-size: 13px;
-      font-weight: 500;
+    }
+    button {
       cursor: pointer;
       white-space: nowrap;
-      flex-shrink: 0;
+      transition: background .15s, border-color .15s;
     }
-    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .main { max-width: 1000px; margin: 14px auto 0; padding: 0 16px; }
-    .segmented {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 3px;
-      margin-bottom: 12px;
+    button:hover { border-color: var(--accent); }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
     }
-    .segmented button { border: none; background: transparent; padding: 8px 10px; border-radius: 9px; font-size: 13px; }
-    .segmented button.active { background: var(--accent); color: #fff; }
+    button.danger { color: var(--danger); }
+    .container { max-width: 1200px; margin: 0 auto; padding: 16px; }
     .filters {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
-    input, select {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 13px;
-      outline: none;
-    }
-    .pills {
+    .topics {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding: 4px 0 10px;
-      scrollbar-width: none;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
     }
-    .pills::-webkit-scrollbar { display: none; }
-    .pill {
-      white-space: nowrap;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
+    .topic-btn {
       background: var(--card);
       border: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .pill.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 600; }
-    .notice {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-radius: 12px;
-      padding: 9px 12px;
+      border-radius: 999px;
+      padding: 5px 12px;
       font-size: 12px;
-      margin-bottom: 10px;
+      flex-shrink: 0;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+    .topic-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
+    }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px;
-      box-shadow: var(--shadow);
+      border-radius: 14px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-    .card-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
-    .card h3 { margin: 0; font-size: 15px; line-height: 1.4; }
-    .card h3 a { color: inherit; text-decoration: none; }
-    .card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; flex: 1; }
-    .star { border: none; background: none; padding: 0; font-size: 18px; line-height: 1; color: #f59e0b; }
-    .meta-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
-    .tags { display: flex; gap: 5px; flex-wrap: wrap; }
-    .tag { background: var(--accent-soft); color: var(--accent); padding: 2px 7px; border-radius: 999px; font-size: 11px; }
-    .empty { background: var(--card); border: 1px dashed var(--border); border-radius: 16px; padding: 28px; text-align: center; color: var(--muted); }
+    .card-title { margin: 0; font-size: 15px; font-weight: 650; }
+    .card-title a { color: inherit; text-decoration: none; }
+    .card-title a:hover { color: var(--accent); text-decoration: underline; }
+    .card-summary { margin: 0; font-size: 13px; color: var(--muted); }
+    .meta {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.65);
+      padding: 16px;
+      overflow: auto;
+    }
+    .modal {
+      max-width: 720px;
+      margin: 36px auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .source-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .source-row .url {
+      font-size: 12px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 440px;
+    }
+    .empty {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="container">
-      <div class="top-row">
-        <div class="title-wrap">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="./icon.svg" alt="logo" width="28" height="28" style="border-radius:7px;" />
+        <div>
           <h1>Daily News</h1>
-          <div id="statusLine" class="sub">Loading...</div>
-          <div id="geoLine" class="sub">Locating...</div>
+          <div id="geoLabel" class="sub">正在读取快照与边缘定位...</div>
         </div>
-        <div class="actions">
-          <button id="gpsBtn" title="Use precise GPS">📍 GPS</button>
-          <button id="updateBtn" class="primary">↻ 更新</button>
-          <button id="darkBtn">🌙</button>
-        </div>
+      </div>
+      <div class="actions">
+        <button id="locateBtn">📍 定位抓取</button>
+        <button id="refreshBtn">🔄 刷新快照</button>
+        <button id="adminBtn">⚙️ 管理</button>
       </div>
     </div>
   </header>
 
-  <main class="main">
-    <div class="segmented">
-      <button id="mode1Btn" class="active">模式一 · 默认精选</button>
-      <button id="mode2Btn">模式二 · 地区聚焦</button>
-    </div>
+  <main class="container">
+    <div class="topics" id="topicBar"></div>
 
     <div class="filters">
-      <input id="searchInput" list="placeList" placeholder="搜索城市、大区、国家或关键词..." />
-      <datalist id="placeList"></datalist>
-      <select id="countryFilter"><option value="">全部国家</option></select>
-      <select id="adminFilter"><option value="">全部大区 / 州</option></select>
-      <select id="cityFilter"><option value="">全部城市</option></select>
+      <select id="countrySelect"><option value="">全部国家</option></select>
+      <select id="admin1Select"><option value="">全部大区/省</option></select>
+      <select id="citySelect"><option value="">全部城市</option></select>
+      <input id="searchInput" type="search" placeholder="搜索标题、摘要或来源..." />
     </div>
 
-    <div id="topicPills" class="pills"></div>
-    <div id="fallbackNotice" class="notice" style="display:none;"></div>
-    <div id="list" class="grid"></div>
+    <div class="status-bar">
+      <div id="statusText">加载中...</div>
+      <div id="updatedText"></div>
+    </div>
+
+    <div id="grid" class="grid"></div>
   </main>
 
+  <div id="adminModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <strong>新闻源管理后台（D1 + 自动补全）</strong>
+        <div style="display:flex;gap:8px;">
+          <button id="adminLogoutBtn" style="display:none;">退出</button>
+          <button id="adminCloseBtn">✕</button>
+        </div>
+      </div>
+
+      <div id="adminLoginBox" style="display:grid;gap:8px;">
+        <input id="adminUser" placeholder="管理员用户名（默认 admin）" value="admin" />
+        <input id="adminPass" type="password" placeholder="管理员密码" />
+        <button id="adminLoginBtn" class="primary">登录</button>
+      </div>
+
+      <div id="adminPanelBox" style="display:none;">
+        <div class="form-grid">
+          <input id="srcInput" placeholder="App 名称或网址（如 AlloCiné / https://...）" />
+          <input id="srcTopic" placeholder="主题(可选)" />
+          <input id="srcCountry" placeholder="国家(FR)" value="FR" />
+          <button id="srcAddBtn" class="primary">自动补全入库</button>
+        </div>
+        <div id="adminMsg" class="sub" style="margin-bottom:10px;"></div>
+        <div id="adminList" style="display:grid;gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const TRIGGER_WEBHOOK_URL = "https://daily-news-trigger.yantao-duan.workers.dev";
-    const STORAGE_FAV = "dn_favs_v3";
-    const STORAGE_DARK = "dn_dark_v3";
-    const STORAGE_GEO = "dn_geo_override_v3";
+    const TRIGGER_WEBHOOK_URL = "https://daily-news-trigger.yantao-duan.workers.dev/";
+    const TOKEN_KEY = "dn_admin_token";
 
     const TOPIC_LABELS = {
-      "": "全部主题",
-      breaking: "实时",
+      all: "全部",
+      breaking: "突发",
+      local: "本地",
       tech: "科技",
       ai: "AI",
       finance: "金融",
-      stocks: "股票",
+      stocks: "股市",
       movies_tv: "影视",
       music: "音乐",
-      travel: "旅游",
+      travel: "旅行",
       food: "美食",
       shopping: "购物",
       weather: "天气",
-      local: "本地",
     };
 
-    let dataset = { articles: [], facets: {} };
-    let catalog = [];
-    let geo = { city: "", region: "", country: "" };
-    let activeTopic = "";
-    let onlyFavs = false;
-    let mode = "default";
+    const state = {
+      articles: [],
+      catalog: [],
+      countries: [],
+      topic: "all",
+      country: "",
+      admin1: "",
+      city: "",
+      query: "",
+      edgeGeo: null,
+    };
 
-    const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    const getFavs = () => new Set(JSON.parse(localStorage.getItem(STORAGE_FAV) || "[]"));
-    const saveFavs = set => localStorage.setItem(STORAGE_FAV, JSON.stringify([...set]));
+    const esc = (s) =>
+      String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
 
-    (function makeAppleIcon() {
-      try {
-        const c = document.createElement("canvas");
-        c.width = 180; c.height = 180;
-        const ctx = c.getContext("2d");
-        const g = ctx.createLinearGradient(0, 0, 180, 180);
-        g.addColorStop(0, "#0f172a");
-        g.addColorStop(0.55, "#1e3a8a");
-        g.addColorStop(1, "#2563eb");
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, 180, 180);
-        ctx.fillStyle = "#ef4444";
-        ctx.beginPath(); ctx.arc(140, 42, 13, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(34, 48, 76, 16);
-        ctx.fillStyle = "#bfdbfe";
-        ctx.fillRect(34, 78, 112, 12);
-        ctx.fillRect(34, 102, 112, 12);
-        ctx.fillStyle = "#93c5fd";
-        ctx.fillRect(34, 126, 72, 12);
-        document.getElementById("appleIcon").href = c.toDataURL("image/png");
-      } catch {}
-    })();
-
-    function applyTheme() {
-      const dark = localStorage.getItem(STORAGE_DARK) === "1";
-      document.body.classList.toggle("dark", dark);
-      document.getElementById("darkBtn").textContent = dark ? "☀️" : "🌙";
+    function renderTopics() {
+      const bar = document.getElementById("topicBar");
+      const keys = ["all", ...Object.keys(TOPIC_LABELS).filter((k) => k !== "all")];
+      bar.innerHTML = keys
+        .map(
+          (k) =>
+            `<button class="topic-btn ${state.topic === k ? "active" : ""}" data-topic="${k}">${TOPIC_LABELS[k] || k}</button>`
+        )
+        .join("");
+      bar.querySelectorAll("[data-topic]").forEach((btn) => {
+        btn.onclick = () => {
+          state.topic = btn.dataset.topic;
+          renderTopics();
+          renderArticles();
+        };
+      });
     }
 
-    function setGeoLine(src) {
-      const text = [geo.city, geo.region, geo.country].filter(Boolean).join(" · ");
-      document.getElementById("geoLine").textContent = text ? `位置 (${src})：${text}` : "位置：未识别";
+    function populateGeoSelects() {
+      const cSel = document.getElementById("countrySelect");
+      const aSel = document.getElementById("admin1Select");
+      const citySel = document.getElementById("citySelect");
+
+      cSel.innerHTML =
+        `<option value="">全部国家</option>` +
+        state.countries
+          .map((c) => `<option value="${esc(c.code)}">${esc(c.name)} (${esc(c.code)})</option>`)
+          .join("");
+      cSel.value = state.country;
+
+      const admin1s = [
+        ...new Set(
+          state.catalog
+            .filter((r) => !state.country || r.country === state.country)
+            .map((r) => r.admin1)
+            .filter(Boolean)
+        ),
+      ];
+      aSel.innerHTML =
+        `<option value="">全部大区/省</option>` +
+        admin1s.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
+      aSel.value = admin1s.includes(state.admin1) ? state.admin1 : "";
+      state.admin1 = aSel.value;
+
+      const cities = [
+        ...new Set(
+          state.catalog
+            .filter(
+              (r) =>
+                (!state.country || r.country === state.country) &&
+                (!state.admin1 || r.admin1 === state.admin1)
+            )
+            .map((r) => r.city)
+            .filter(Boolean)
+        ),
+      ];
+      citySel.innerHTML =
+        `<option value="">全部城市</option>` +
+        cities.map((ct) => `<option value="${esc(ct)}">${esc(ct)}</option>`).join("");
+      citySel.value = cities.includes(state.city) ? state.city : "";
+      state.city = citySel.value;
     }
 
-    async function detectGeo() {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_GEO) || "null");
-      if (saved && (saved.city || saved.country)) {
-        geo = saved;
-        setGeoLine("GPS/已保存");
+    function filterArticles() {
+      const q = state.query.trim().toLowerCase();
+      const match = (list, { ignoreCity = false, ignoreAdmin1 = false, ignoreCountry = false } = {}) =>
+        list.filter((a) => {
+          if (state.topic !== "all" && a.topic !== state.topic) return false;
+          if (!ignoreCountry && state.country && a.country !== state.country) return false;
+          if (!ignoreAdmin1 && state.admin1 && a.admin1 !== state.admin1) return false;
+          if (!ignoreCity && state.city && a.city !== state.city) return false;
+          if (q) {
+            const hay = `${a.title || ""} ${a.summary || ""} ${a.source || ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+      let rows = match(state.articles);
+      let fallbackNote = "";
+      if (!rows.length && state.city) {
+        rows = match(state.articles, { ignoreCity: true });
+        if (rows.length) fallbackNote = `当前城市暂无直达条目，已回退至同大区/同国`;
+      }
+      if (!rows.length && (state.admin1 || state.country)) {
+        rows = match(state.articles, { ignoreCity: true, ignoreAdmin1: true });
+        if (rows.length) fallbackNote = `当前范围暂无匹配，已回退至同国条目`;
+      }
+      return { rows, fallbackNote };
+    }
+
+    function renderArticles() {
+      const grid = document.getElementById("grid");
+      const statusText = document.getElementById("statusText");
+      const { rows, fallbackNote } = filterArticles();
+
+      statusText.textContent = fallbackNote
+        ? `显示 ${rows.length} 条 · ${fallbackNote}`
+        : `显示 ${rows.length} / ${state.articles.length} 条`;
+
+      if (!rows.length) {
+        grid.innerHTML = `<div class="empty">没有匹配的新闻，试试切换主题或点击「📍 定位抓取」。</div>`;
         return;
       }
+
+      grid.innerHTML = rows
+        .slice(0, 180)
+        .map(
+          (a) => `
+          <article class="card">
+            <h2 class="card-title">
+              <a href="${esc(a.url || "#")}" target="_blank" rel="noopener noreferrer">${esc(a.title)}</a>
+            </h2>
+            ${a.summary ? `<p class="card-summary">${esc(a.summary)}</p>` : ""}
+            <div class="meta">
+              <span class="tag">${esc(TOPIC_LABELS[a.topic] || a.topic || "news")}</span>
+              <span>${esc(a.source || "")}</span>
+              ${a.city ? `<span>· ${esc(a.city)}</span>` : a.country ? `<span>· ${esc(a.country)}</span>` : ""}
+            </div>
+          </article>`
+        )
+        .join("");
+    }
+
+    async function loadSnapshot() {
+      const res = await fetch(`./data/latest.json?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`快照读取失败 (${res.status})`);
+      const data = await res.json();
+      state.articles = Array.isArray(data.articles) ? data.articles : [];
+      state.catalog = data.facets?.admin_catalog || [];
+      state.countries = data.facets?.countries || [];
+      document.getElementById("updatedText").textContent = data.updated_at
+        ? `快照更新：${data.updated_at}`
+        : "";
+      populateGeoSelects();
+      renderArticles();
+    }
+
+    async function fetchEdgeGeo() {
       try {
         const res = await fetch(`${TRIGGER_WEBHOOK_URL}/geo`, { cache: "no-store" });
-        if (res.ok) {
-          const j = await res.json();
-          if (j.geo && (j.geo.city || j.geo.country)) {
-            geo = j.geo;
-            setGeoLine("Edge IP");
-            return;
-          }
+        const data = await res.json();
+        if (data?.geo) {
+          state.edgeGeo = data.geo;
+          const loc = [data.geo.city, data.geo.region, data.geo.country].filter(Boolean).join(", ");
+          document.getElementById("geoLabel").textContent = loc ? `边缘定位：${loc}` : "边缘定位已就绪";
         }
-      } catch {}
-      setGeoLine("不可用，可点 GPS");
-    }
-
-    function requestGps() {
-      if (!navigator.geolocation) return alert("当前浏览器不支持 GPS 定位");
-      document.getElementById("geoLine").textContent = "正在通过 GPS 获取精确位置...";
-      navigator.geolocation.getCurrentPosition(async pos => {
-        try {
-          const { latitude, longitude } = pos.coords;
-          const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&accept-language=fr,en`);
-          const j = await r.json();
-          const a = j.address || {};
-          geo = {
-            city: a.city || a.town || a.village || a.municipality || "",
-            region: a.state || a.region || "",
-            country: (a.country_code || "").toUpperCase(),
-          };
-          localStorage.setItem(STORAGE_GEO, JSON.stringify(geo));
-          setGeoLine("GPS");
-          applyGeoToFilters();
-        } catch {
-          setGeoLine("GPS 解析失败");
-        }
-      }, () => setGeoLine("已取消 GPS 授权"), { enableHighAccuracy: true, timeout: 10000 });
-    }
-
-    function applyGeoToFilters() {
-      if (geo.country) document.getElementById("countryFilter").value = geo.country;
-      populateDropdowns();
-      if (geo.region) document.getElementById("adminFilter").value = geo.region;
-      populateDropdowns();
-      if (geo.city) document.getElementById("cityFilter").value = geo.city;
-      mode = (geo.city || geo.region) ? "focus" : "default";
-      syncModeButtons();
-      render();
-    }
-
-    function syncModeButtons() {
-      document.getElementById("mode1Btn").classList.toggle("active", mode === "default");
-      document.getElementById("mode2Btn").classList.toggle("active", mode === "focus");
-    }
-
-    function populateDropdowns() {
-      const cSel = document.getElementById("countryFilter");
-      const aSel = document.getElementById("adminFilter");
-      const ciSel = document.getElementById("cityFilter");
-      const prev = { c: cSel.value, a: aSel.value, ci: ciSel.value };
-      const countries = (dataset.facets && dataset.facets.countries) || [];
-
-      const admins = [...new Set(catalog.filter(x => !prev.c || x.country === prev.c).map(x => x.admin1).filter(Boolean))].sort();
-      const cities = [...new Set(catalog.filter(x => (!prev.c || x.country === prev.c) && (!prev.a || x.admin1 === prev.a)).map(x => x.city).filter(Boolean))].sort();
-
-      cSel.innerHTML = `<option value="">全部国家</option>` + countries.map(x => `<option value="${esc(x.code)}">${esc(x.name)} (${esc(x.code)})</option>`).join("");
-      aSel.innerHTML = `<option value="">全部大区 / 州</option>` + admins.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
-      ciSel.innerHTML = `<option value="">全部城市</option>` + cities.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-
-      cSel.value = countries.some(x => x.code === prev.c) ? prev.c : "";
-      aSel.value = admins.includes(prev.a) ? prev.a : "";
-      ciSel.value = cities.includes(prev.ci) ? prev.ci : "";
-
-      const opts = [...new Set(catalog.flatMap(x => [x.city, x.admin1, x.country_name]))].filter(Boolean);
-      document.getElementById("placeList").innerHTML = opts.map(o => `<option value="${esc(o)}"></option>`).join("");
-    }
-
-    function renderTopicPills() {
-      const box = document.getElementById("topicPills");
-      const counts = {};
-      for (const a of (dataset.articles || [])) {
-        counts[a.topic || "breaking"] = (counts[a.topic || "breaking"] || 0) + 1;
+      } catch {
+        document.getElementById("geoLabel").textContent = "静态快照模式";
       }
-      const items = Object.entries(TOPIC_LABELS).map(([k, label]) => {
-        const cnt = k ? (counts[k] || 0) : (dataset.articles || []).length;
-        return `<button class="pill ${activeTopic === k && !onlyFavs ? "active" : ""}" data-topic="${k}">${label} ${cnt}</button>`;
-      });
-      items.push(`<button class="pill ${onlyFavs ? "active" : ""}" data-fav="1">★ 收藏 ${getFavs().size}</button>`);
-      box.innerHTML = items.join("");
-      box.querySelectorAll(".pill").forEach(btn => {
-        btn.addEventListener("click", () => {
-          if (btn.dataset.fav) { onlyFavs = !onlyFavs; }
-          else { onlyFavs = false; activeTopic = btn.dataset.topic; }
-          renderTopicPills();
-          render();
-        });
-      });
     }
 
-    function render() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const country = document.getElementById("countryFilter").value;
-      const admin = document.getElementById("adminFilter").value;
-      const city = document.getElementById("cityFilter").value;
-      const favs = getFavs();
-      const all = dataset.articles || [];
-
-      const matchFn = (opts) => all.filter(a => {
-        if (onlyFavs && !favs.has(a.id)) return false;
-        if (opts.country && a.country !== opts.country) return false;
-        if (opts.admin && (a.admin1 || "") !== opts.admin) return false;
-        if (opts.city && (a.city || "") !== opts.city) return false;
-        if (activeTopic && a.topic !== activeTopic) return false;
-        if (q) {
-          const hay = `${a.title || ""} ${a.summary || ""} ${a.source || ""} ${a.city || ""} ${a.admin1 || ""} ${a.country || ""} ${a.topic || ""}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      let rows = matchFn({ country, admin, city });
-      const notice = document.getElementById("fallbackNotice");
-      notice.style.display = "none";
-
-      if (!rows.length && (city || admin)) {
-        rows = matchFn({ country, admin: "", city: "" });
-        if (rows.length) {
-          notice.textContent = `当前城市暂无缓存，已自动回退显示同国家/主题新闻（${rows.length} 条）。`;
-          notice.style.display = "block";
-        }
-      }
-
-      const list = document.getElementById("list");
-      if (!rows.length) {
-        list.innerHTML = `<div class="empty">当前缓存没有匹配新闻。<br/>可切回「全部国家」或点击右上角 <b>↻ 更新</b>。</div>`;
-        return;
-      }
-
-      list.innerHTML = rows.map(a => `
-        <article class="card">
-          <div class="card-head">
-            <h3><a href="${esc(a.url || "#")}" target="_blank" rel="noopener">${esc(a.title)}</a></h3>
-            <button class="star" data-id="${esc(a.id)}">${favs.has(a.id) ? "★" : "☆"}</button>
-          </div>
-          <p>${esc(a.summary || "")}</p>
-          <div class="meta-row">
-            <span>${esc(a.source || "")}</span>
-            <div class="tags">
-              ${a.topic ? `<span class="tag">${esc(TOPIC_LABELS[a.topic] || a.topic)}</span>` : ""}
-              ${a.country ? `<span class="tag">${esc(a.country)}</span>` : ""}
-              ${a.admin1 ? `<span class="tag">${esc(a.admin1)}</span>` : ""}
-              ${a.city ? `<span class="tag">${esc(a.city)}</span>` : ""}
-            </div>
-          </div>
-        </article>
-      `).join("");
-
-      list.querySelectorAll(".star").forEach(btn => btn.addEventListener("click", () => {
-        const set = getFavs();
-        const id = btn.dataset.id;
-        if (set.has(id)) set.delete(id); else set.add(id);
-        saveFavs(set);
-        renderTopicPills();
-        render();
-      }));
-    }
-
-    async function loadData() {
-      const res = await fetch(`./data/latest.json?t=${Date.now()}`, { cache: "no-store" });
-      dataset = await res.json();
-      catalog = (dataset.facets && dataset.facets.admin_catalog) || [];
-      document.getElementById("statusLine").textContent =
-        `${dataset.count ?? (dataset.articles || []).length} 条 · 更新于 ${String(dataset.updated_at || "").replace("T", " ").replace("Z", " UTC")}`;
-      populateDropdowns();
-      renderTopicPills();
-      render();
-      return dataset.updated_at;
-    }
-
-    async function triggerUpdate() {
-      const prev = dataset.updated_at;
-      const btn = document.getElementById("updateBtn");
+    async function triggerGeoWorkflow() {
+      const btn = document.getElementById("locateBtn");
       btn.disabled = true;
-      const country = document.getElementById("countryFilter").value;
-      const admin = document.getElementById("adminFilter").value;
-      const city = document.getElementById("cityFilter").value;
-      const payload = (mode === "focus" && (city || admin))
-        ? { manual: true, city, region: admin, country }
-        : { manual: false, ...geo };
-
-      document.getElementById("statusLine").textContent = "已派发后台更新（约 30–90 秒生效）...";
       try {
+        const payload = {
+          manual: Boolean(state.city || state.admin1 || state.country),
+          city: state.city || state.edgeGeo?.city || "",
+          region: state.admin1 || state.edgeGeo?.region || "",
+          country: state.country || state.edgeGeo?.country || "",
+        };
         const res = await fetch(TRIGGER_WEBHOOK_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        for (let i = 0; i < 18; i++) {
-          await new Promise(r => setTimeout(r, 5000));
-          const next = await loadData();
-          if (next && next !== prev) break;
-        }
+        const data = await res.json().catch(() => ({}));
+        alert(res.ok ? "已触发后台定位抓取，约 1–2 分钟后点「刷新快照」" : `触发失败：${data.error || res.status}`);
       } catch (e) {
-        document.getElementById("statusLine").textContent = `触发失败：${e.message}`;
+        alert(`请求异常：${e.message}`);
       } finally {
         btn.disabled = false;
       }
     }
 
-    document.getElementById("gpsBtn").addEventListener("click", requestGps);
-    document.getElementById("updateBtn").addEventListener("click", triggerUpdate);
-    document.getElementById("darkBtn").addEventListener("click", () => {
-      localStorage.setItem(STORAGE_DARK, localStorage.getItem(STORAGE_DARK) === "1" ? "0" : "1");
-      applyTheme();
-    });
-    document.getElementById("mode1Btn").addEventListener("click", () => {
-      mode = "default";
-      activeTopic = "";
-      onlyFavs = false;
-      ["countryFilter", "adminFilter", "cityFilter", "searchInput"].forEach(id => document.getElementById(id).value = "");
-      syncModeButtons();
-      populateDropdowns();
-      renderTopicPills();
-      render();
-    });
-    document.getElementById("mode2Btn").addEventListener("click", () => {
-      mode = "focus";
-      syncModeButtons();
-      if (!document.getElementById("cityFilter").value && geo.city) applyGeoToFilters();
-    });
+    // 管理员弹窗逻辑
+    (() => {
+      const modal = document.getElementById("adminModal");
+      const loginBox = document.getElementById("adminLoginBox");
+      const panelBox = document.getElementById("adminPanelBox");
+      const logoutBtn = document.getElementById("adminLogoutBtn");
+      const msgEl = document.getElementById("adminMsg");
+      const listEl = document.getElementById("adminList");
 
-    ["countryFilter", "adminFilter", "cityFilter", "searchInput"].forEach(id => {
-      const fn = () => {
-        if (id === "countryFilter" || id === "adminFilter") populateDropdowns();
-        if (id === "cityFilter" || id === "adminFilter") {
-          mode = (document.getElementById("cityFilter").value || document.getElementById("adminFilter").value) ? "focus" : "default";
-          syncModeButtons();
+      const getToken = () => sessionStorage.getItem(TOKEN_KEY) || "";
+      const setToken = (t) => (t ? sessionStorage.setItem(TOKEN_KEY, t) : sessionStorage.removeItem(TOKEN_KEY));
+
+      async function api(path, opts = {}) {
+        const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
+        const t = getToken();
+        if (t) headers.Authorization = `Bearer ${t}`;
+        const res = await fetch(`${TRIGGER_WEBHOOK_URL}${path}`, { ...opts, headers });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 401) {
+          setToken("");
+          syncView();
+          throw new Error("登录已过期，请重新登录");
         }
-        render();
-      };
-      document.getElementById(id).addEventListener("change", fn);
-      if (id === "searchInput") document.getElementById(id).addEventListener("input", fn);
-    });
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        return data;
+      }
 
-    applyTheme();
-    detectGeo().then(loadData);
+      async function loadSources() {
+        listEl.innerHTML = `<div class="sub">加载 D1 源列表中...</div>`;
+        const data = await api("/admin/sources");
+        const rows = data.sources || [];
+        listEl.innerHTML =
+          rows
+            .map(
+              (s) => `
+              <div class="source-row">
+                <div style="min-width:0;">
+                  <div style="font-weight:600;font-size:13px;">
+                    ${esc(s.name)} <span class="tag">${esc(s.topic)}</span> <span class="tag">${esc(s.status)}</span>
+                  </div>
+                  <div class="url">${esc(s.url)}</div>
+                </div>
+                <div style="display:flex;gap:6px;flex-shrink:0;">
+                  <button data-toggle="${esc(s.id)}" data-status="${s.status === "active" ? "disabled" : "active"}">
+                    ${s.status === "active" ? "停用" : "启用"}
+                  </button>
+                  <button class="danger" data-del="${esc(s.id)}">删除</button>
+                </div>
+              </div>`
+            )
+            .join("") || `<div class="sub">暂无数据库源</div>`;
+
+        listEl.querySelectorAll("[data-toggle]").forEach((b) => {
+          b.onclick = async () => {
+            await api(`/admin/sources/${encodeURIComponent(b.dataset.toggle)}`, {
+              method: "PATCH",
+              body: JSON.stringify({ status: b.dataset.status }),
+            });
+            loadSources();
+          };
+        });
+        listEl.querySelectorAll("[data-del]").forEach((b) => {
+          b.onclick = async () => {
+            await api(`/admin/sources/${encodeURIComponent(b.dataset.del)}`, { method: "DELETE" });
+            loadSources();
+          };
+        });
+      }
+
+      function syncView() {
+        const authed = Boolean(getToken());
+        loginBox.style.display = authed ? "none" : "grid";
+        panelBox.style.display = authed ? "block" : "none";
+        logoutBtn.style.display = authed ? "inline-block" : "none";
+        if (authed) loadSources().catch((e) => (msgEl.textContent = e.message));
+      }
+
+      document.getElementById("adminBtn").onclick = () => {
+        modal.style.display = "block";
+        syncView();
+      };
+      document.getElementById("adminCloseBtn").onclick = () => {
+        modal.style.display = "none";
+      };
+      logoutBtn.onclick = () => {
+        setToken("");
+        syncView();
+      };
+
+      document.getElementById("adminLoginBtn").onclick = async () => {
+        try {
+          const r = await api("/admin/login", {
+            method: "POST",
+            body: JSON.stringify({
+              username: document.getElementById("adminUser").value.trim() || "admin",
+              password: document.getElementById("adminPass").value,
+            }),
+          });
+          setToken(r.token);
+          document.getElementById("adminPass").value = "";
+          msgEl.textContent = "登录成功";
+          syncView();
+        } catch (e) {
+          alert(e.message);
+        }
+      };
+
+      document.getElementById("srcAddBtn").onclick = async () => {
+        const input = document.getElementById("srcInput").value.trim();
+        if (!input) return;
+        try {
+          await api("/admin/sources/enqueue", {
+            method: "POST",
+            body: JSON.stringify({
+              input,
+              topic: document.getElementById("srcTopic").value.trim(),
+              country: document.getElementById("srcCountry").value.trim() || "FR",
+            }),
+          });
+          document.getElementById("srcInput").value = "";
+          msgEl.textContent = "已派发后台自动补全并同步 D1（约 30–90 秒后刷新列表可见）";
+          setTimeout(() => loadSources().catch(() => {}), 4000);
+        } catch (e) {
+          msgEl.textContent = e.message;
+        }
+      };
+    })();
+
+    document.getElementById("countrySelect").onchange = (e) => {
+      state.country = e.target.value;
+      state.admin1 = "";
+      state.city = "";
+      populateGeoSelects();
+      renderArticles();
+    };
+    document.getElementById("admin1Select").onchange = (e) => {
+      state.admin1 = e.target.value;
+      state.city = "";
+      populateGeoSelects();
+      renderArticles();
+    };
+    document.getElementById("citySelect").onchange = (e) => {
+      state.city = e.target.value;
+      renderArticles();
+    };
+    document.getElementById("searchInput").oninput = (e) => {
+      state.query = e.target.value;
+      renderArticles();
+    };
+    document.getElementById("refreshBtn").onclick = () => loadSnapshot().catch((e) => alert(e.message));
+    document.getElementById("locateBtn").onclick = triggerGeoWorkflow;
+
+    renderTopics();
+    loadSnapshot().catch((e) => {
+      document.getElementById("grid").innerHTML = `<div class="empty">${esc(e.message)}</div>`;
+    });
+    fetchEdgeGeo();
   </script>
 </body>
 </html>
