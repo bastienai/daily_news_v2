@@ -410,7 +410,6 @@ def build_mode_plan(
             )
         return state, "focused", national_pool[:36], local_pool[:16]
 
-    # 模式一：默认统计新闻清单（核心保底）
     fr = _find_country_by_code("FR")
     national_pool.append(
         _register(
@@ -510,7 +509,6 @@ def build_mode_plan(
             )
         )
 
-    # 模式一补充：分类轻配额轮转
     topic_keys = [k for k in TOPICS.keys() if k != "local"]
     t_cursor = int(state.get("topic_cursor", 0)) % len(topic_keys)
     topic_batch = 6
@@ -549,3 +547,11 @@ def build_mode_plan(
 def mark_source_result(state: dict, source_id: str, ok: bool) -> None:
     src = state["sources"].get(source_id)
     if not src:
+        return
+    src["last_fetched"] = int(time.time())
+    if ok:
+        src["fail_count"] = 0
+    else:
+        src["fail_count"] = src.get("fail_count", 0) + 1
+        if src["fail_count"] >= 8:
+            src["enabled"] = False
