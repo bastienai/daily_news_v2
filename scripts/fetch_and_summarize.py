@@ -5,38 +5,78 @@ import html
 import json
 import os
 import re
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 
 from geo_sources import (
     ROOT_DIR,
-    build_dual_channel_plan,
-    get_city_catalog,
+    TOPICS,
+    build_mode_plan,
+    get_admin_catalog,
     mark_source_result,
     save_dynamic_state,
 )
 
 SOURCES_PATH = os.path.join(ROOT_DIR, "config", "sources.json")
+LEDGER_PATH = os.path.join(ROOT_DIR, "config", "fetch_ledger.json")
 DATA_DIR = os.path.join(ROOT_DIR, "docs", "data")
 HISTORY_DIR = os.path.join(DATA_DIR, "history")
-CITIES_DIR = os.path.join(DATA_DIR, "cities")
 LATEST_PATH = os.path.join(DATA_DIR, "latest.json")
 
-MAX_TOTAL_ARTICLES = 450
+MAX_TOTAL_ARTICLES = 600
 HISTORY_MAX_DAYS = 7
-REQUEST_TIMEOUT = 15
-
-LLM_API_KEY = os.getenv("LLM_API_KEY", "").strip()
-LLM_BASE_URL = os.getenv("LLM_BASE_URL", "").strip().rstrip("/")
-LLM_MODEL = os.getenv("LLM_MODEL", "").strip()
+REQUEST_TIMEOUT = 14
+DEFAULT_BATCH_SIZE = 30
+DEFAULT_TTL_SECONDS = 21600  # 6 小时
 
 
-def load_static_sources() -> list[dict]:
-    if not os.path.exists(SOURCES_PATH):
-        return []
-    with open(SOURCES_PATH, "r", encoding="utf-8") as f:
-        data = json.load(f)
-    return data if isinstance(data, list) else data.get("sources", [])
+def load_ledger() -> dict:
+    if os.path.exists(LEDGER_PATH):
+        try:
+            with open(LEDGER_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                data.setdefault("entries", {})
+                data.setdefault("batch_size", DEFAULT_BATCH_SIZE)
+                data.setdefault("ttl_seconds", DEFAULT_TTL_SECONDS)
+                return data
+        except Exception:
+            pass
+    return {
+        "version": 1,
+        "batch_size": DEFAULT_BATCH_SIZE,
+        "ttl_seconds": DEFAULT_TTL_SECONDS,
+        "cursor": 0,
+        "last_run_at": None,
+        "entries": {},
+    }
+
+
+def save_ledger(ledger: dict) -> None:
+    os.makedirs(os.path.dirname(LEDGER_PATH), exist_ok=True)
+    ledger["last_run_at"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with open(LEDGER_PATH, "w", encoding="utf-8") as f:
+        json.dump(ledger, f, ensure_ascii=False, indent=2, sort_keys=True)
+
+
+def select_batch(sources: list[dict], ledger: dict, focused: bool) -> list[dict]:
+    """模式二直接全跑当前地区；模式一按到期时间优先 + 批大小截断"""
+    if focused:
+        return sources
+    now_ts = int(time.time())
+    entries = ledger.setdefault("entries", {})
+    batch_size = int(ledger.get("batch_size", DEFAULT_BATCH_SIZE))
+
+    # 过期或从未抓过的优先，按 last_fetched_at 升序排列
+    def sort_key(src: dict):
+        e = entries.get(src["id"], {})
+        expires_at = int(e.get("expires_at", 0))
+        is_fresh = 1 if expires_at > now_ts else 0
+        last_ts = int(e.get("last_fetched_at", 0))
+        return (is_fresh, last_ts)
+
+    ordered = sorted(sources, key=sort_key)
+    return ordered[:batch_size]
 
 
 def strip_html(text: str) -> str:
@@ -47,8 +87,7 @@ def strip_html(text: str) -> str:
 
 def article_fingerprint(item: dict) -> str:
     title = re.sub(r"\W+", "", (item.get("title") or "").lower())
-    raw_url = item.get("url")
-    url = (raw_url if isinstance(raw_url, str) else "").split("?")[0].lower()
+    url = str(item.get("url") or "").split("?")[0].lower()
     return hashlib.sha1(f"{url}|{title[:80]}".encode("utf-8")).hexdigest()[:16]
 
 
@@ -56,7 +95,7 @@ def fetch_rss_items(src: dict) -> list[dict]:
     req = urllib.request.Request(
         src["url"],
         headers={
-            "User-Agent": "Mozilla/5.0 (compatible; DailyNewsBot/2.1)",
+            "User-Agent": "Mozilla/5.0 (compatible; DailyNewsBot/3.0)",
             "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*",
         },
     )
@@ -64,125 +103,79 @@ def fetch_rss_items(src: dict) -> list[dict]:
         raw = resp.read()
 
     root = ET.fromstring(raw)
-    max_items = int(src.get("max_items", 20))
+    max_items = int(src.get("max_items", 15))
     now_iso = dt.datetime.now(dt.timezone.utc).isoformat()
-    results: list[dict] = []
+    results = []
 
-    items = root.findall(".//item")
-    if items:
-        for node in items[:max_items]:
-            title = strip_html(node.findtext("title") or "")
-            link = (node.findtext("link") or "").strip()
-            desc = strip_html(node.findtext("description") or "")
-            pub = (node.findtext("pubDate") or now_iso).strip()
-            source_name = strip_html(node.findtext("source") or src.get("name") or "RSS")
-            if not title:
-                continue
-            item = {
-                "title": title,
-                "summary": desc[:400],
-                "url": link,
-                "source": source_name,
-                "published_at": pub,
-                "region": src.get("region") or "Global",
-                "country": src.get("country") or "INTL",
-                "admin1": src.get("admin1"),
-                "city": src.get("city"),
-                "topic": src.get("topic") or "breaking",
-                "lang": src.get("lang") or "en",
-                "tier": src.get("tier") or "L1",
-            }
-            item["id"] = article_fingerprint(item)
-            results.append(item)
-        return results
-
-    entries = root.findall(".//{http://www.w3.org/2005/Atom}entry")
-    for entry in entries[:max_items]:
-        title = strip_html(entry.findtext("{http://www.w3.org/2005/Atom}title") or "")
-        link_el = entry.find("{http://www.w3.org/2005/Atom}link")
-        link = (link_el.attrib.get("href", "") if link_el is not None else "").strip()
-        summary = strip_html(
-            entry.findtext("{http://www.w3.org/2005/Atom}summary")
-            or entry.findtext("{http://www.w3.org/2005/Atom}content")
-            or ""
-        )
-        pub = (
-            entry.findtext("{http://www.w3.org/2005/Atom}updated")
-            or entry.findtext("{http://www.w3.org/2005/Atom}published")
-            or now_iso
-        ).strip()
+    for node in root.findall(".//item")[:max_items]:
+        title = strip_html(node.findtext("title") or "")
+        link = (node.findtext("link") or "").strip()
+        desc = strip_html(node.findtext("description") or "")
+        pub = (node.findtext("pubDate") or now_iso).strip()
+        source_name = strip_html(node.findtext("source") or src.get("name") or "RSS")
         if not title:
             continue
         item = {
             "title": title,
-            "summary": summary[:400],
+            "summary": desc[:360],
             "url": link,
-            "source": src.get("name") or "Atom",
+            "source": source_name,
             "published_at": pub,
-            "region": src.get("region") or "Global",
-            "country": src.get("country") or "INTL",
-            "admin1": src.get("admin1"),
-            "city": src.get("city"),
+            "region": src.get("region") or "Europe",
+            "country": src.get("country") or "FR",
+            "admin1": src.get("admin1") or "",
+            "city": src.get("city") or "",
             "topic": src.get("topic") or "breaking",
-            "lang": src.get("lang") or "en",
-            "tier": src.get("tier") or "L1",
+            "lang": src.get("lang") or "fr",
+            "tier": src.get("tier") or "L2",
         }
         item["id"] = article_fingerprint(item)
         results.append(item)
     return results
 
 
-def fetch_channel(sources: list[dict], state: dict, workers: int = 10) -> list[dict]:
-    collected: list[dict] = []
+def fetch_batch(sources: list[dict], state: dict, ledger: dict, workers: int = 8) -> list[dict]:
+    collected = []
+    now_ts = int(time.time())
+    ttl = int(ledger.get("ttl_seconds", DEFAULT_TTL_SECONDS))
+    entries = ledger.setdefault("entries", {})
+
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
         futures = {pool.submit(fetch_rss_items, src): src for src in sources}
         for fut in concurrent.futures.as_completed(futures):
             src = futures[fut]
+            sid = src["id"]
             try:
                 rows = fut.result()
-                mark_source_result(state, src["id"], ok=True)
+                mark_source_result(state, sid, ok=True)
+                entries[sid] = {
+                    "country": src.get("country"),
+                    "admin1": src.get("admin1"),
+                    "city": src.get("city"),
+                    "topic": src.get("topic"),
+                    "last_fetched_at": now_ts,
+                    "expires_at": now_ts + ttl,
+                    "fail_count": 0,
+                    "last_count": len(rows),
+                }
                 collected.extend(rows)
+                print(f"[OK] {src.get('name')}: {len(rows)}")
             except Exception as exc:
-                mark_source_result(state, src["id"], ok=False)
-                print(f"[WARN] {src.get('id')} ({src.get('name')}): {exc}")
+                mark_source_result(state, sid, ok=False)
+                prev = entries.get(sid, {})
+                fails = int(prev.get("fail_count", 0)) + 1
+                entries[sid] = {
+                    "country": src.get("country"),
+                    "admin1": src.get("admin1"),
+                    "city": src.get("city"),
+                    "topic": src.get("topic"),
+                    "last_fetched_at": now_ts,
+                    "expires_at": now_ts + min(ttl, 1800 * fails),
+                    "fail_count": fails,
+                    "last_count": 0,
+                }
+                print(f"[WARN] {sid} ({src.get('name')}): {exc}")
     return collected
-
-
-def maybe_summarize_batch(articles: list[dict], limit: int = 15) -> None:
-    if not (LLM_API_KEY and LLM_BASE_URL and LLM_MODEL):
-        return
-    endpoint = f"{LLM_BASE_URL}/chat/completions"
-    for item in articles[:limit]:
-        if item.get("summary") and len(item["summary"]) >= 60:
-            continue
-        prompt = (
-            "Summarize this news item concisely in 1-2 sentences in its original language:\n"
-            f"Title: {item['title']}\nSnippet: {item.get('summary', '')}"
-        )
-        body = json.dumps(
-            {
-                "model": LLM_MODEL,
-                "messages": [{"role": "user", "content": prompt}],
-                "temperature": 0.2,
-            }
-        ).encode("utf-8")
-        req = urllib.request.Request(
-            endpoint,
-            data=body,
-            headers={
-                "Authorization": f"Bearer {LLM_API_KEY}",
-                "Content-Type": "application/json",
-            },
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=20) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                content = data["choices"][0]["message"]["content"].strip()
-                if content:
-                    item["summary"] = content[:400]
-        except Exception as exc:
-            print(f"[LLM-SKIP] {item.get('id')}: {exc}")
 
 
 def load_previous_articles() -> list[dict]:
@@ -195,60 +188,29 @@ def load_previous_articles() -> list[dict]:
         return []
 
 
-def build_facets(articles: list[dict], local_city: str | None) -> dict:
-    regions, cities, topics, languages = set(), set(), set(), set()
-    catalog = get_city_catalog()
-    for c in catalog:
-        if c.get("region"):
-            regions.add(c["region"])
-        if c.get("city"):
-            cities.add(c["city"])
-    if local_city:
-        cities.add(local_city)
-
-    for a in articles:
-        if a.get("region"):
-            regions.add(a["region"])
-        if a.get("city"):
-            cities.add(a["city"])
-        if a.get("topic"):
-            topics.add(a["topic"])
-        if a.get("lang"):
-            languages.add(a["lang"])
-
+def build_clean_facets() -> dict:
+    """严格只从 admin_catalog 与 TOPICS 生成，杜绝跨层级串味"""
+    catalog = get_admin_catalog()
+    countries = sorted({(c["country"], c["country_name"], c["macro"]) for c in catalog})
     return {
-        "regions": sorted(regions),
-        "cities": sorted(cities),
-        "topics": sorted(topics),
-        "languages": sorted(languages),
-        "city_catalog": catalog,
+        "topics": list(TOPICS.keys()),
+        "countries": [{"code": k, "name": n, "macro": m} for k, n, m in countries],
+        "admin_catalog": catalog,
     }
 
 
-def prune_history_files(now_utc: dt.datetime) -> None:
-    if not os.path.isdir(HISTORY_DIR):
-        return
-    cutoff = (now_utc - dt.timedelta(days=HISTORY_MAX_DAYS)).strftime("%Y-%m-%d")
-    for fname in os.listdir(HISTORY_DIR):
-        if fname.endswith(".json") and fname[:-5] < cutoff:
-            try:
-                os.remove(os.path.join(HISTORY_DIR, fname))
-            except OSError:
-                pass
-
-
-def write_outputs(articles: list[dict], local_city: str | None) -> str:
+def write_outputs(articles: list[dict], mode: str) -> str:
     os.makedirs(DATA_DIR, exist_ok=True)
     os.makedirs(HISTORY_DIR, exist_ok=True)
-    os.makedirs(CITIES_DIR, exist_ok=True)
 
     now_utc = dt.datetime.now(dt.timezone.utc)
     updated_at = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
 
     payload = {
         "updated_at": updated_at,
+        "mode": mode,
         "count": len(articles),
-        "facets": build_facets(articles, local_city),
+        "facets": build_clean_facets(),
         "articles": articles,
     }
     with open(LATEST_PATH, "w", encoding="utf-8") as f:
@@ -257,45 +219,38 @@ def write_outputs(articles: list[dict], local_city: str | None) -> str:
     day_file = os.path.join(HISTORY_DIR, f"{now_utc.strftime('%Y-%m-%d')}.json")
     with open(day_file, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    prune_history_files(now_utc)
-
-    if local_city:
-        slug = re.sub(r"[^a-z0-9]+", "-", local_city.lower()).strip("-") or "local"
-        city_rows = [a for a in articles if (a.get("city") or "").lower() == local_city.lower()]
-        with open(os.path.join(CITIES_DIR, f"{slug}.json"), "w", encoding="utf-8") as f:
-            json.dump({"city": local_city, "updated_at": updated_at, "articles": city_rows}, f, ensure_ascii=False, indent=2)
     return updated_at
 
 
 def main() -> None:
     local_city = (os.getenv("LOCAL_CITY_QUERY") or "").strip() or None
-    local_region = (os.getenv("LOCAL_REGION_QUERY") or "").strip() or None
+    local_admin1 = (os.getenv("LOCAL_REGION_QUERY") or "").strip() or None
     local_country = (os.getenv("LOCAL_COUNTRY_QUERY") or "").strip() or None
 
-    static_sources = load_static_sources()
-    state, national_sources, local_sources = build_dual_channel_plan(
-        static_sources=static_sources,
+    state, mode, national_sources, local_sources = build_mode_plan(
         local_city=local_city,
-        local_region=local_region,
+        local_admin1=local_admin1,
         local_country=local_country,
     )
+    all_sources = local_sources + national_sources
+    ledger = load_ledger()
+    batch_sources = select_batch(all_sources, ledger, focused=(mode == "focused"))
 
-    national_items = fetch_channel(national_sources, state, workers=10)
-    local_items = fetch_channel(local_sources, state, workers=8)
+    print(f"[PLAN] mode={mode} total_candidates={len(all_sources)} batch={len(batch_sources)}")
+    fresh_items = fetch_batch(batch_sources, state, ledger, workers=8)
     save_dynamic_state(state)
+    save_ledger(ledger)
 
-    merged_map: dict[str, dict] = {}
-    for item in (local_items + national_items + load_previous_articles()):
+    merged = {}
+    for item in fresh_items + load_previous_articles():
         aid = item.get("id") or article_fingerprint(item)
         item["id"] = aid
-        if aid not in merged_map:
-            merged_map[aid] = item
+        if aid not in merged:
+            merged[aid] = item
 
-    merged_articles = list(merged_map.values())[:MAX_TOTAL_ARTICLES]
-    maybe_summarize_batch(merged_articles, limit=15)
-
-    updated_at = write_outputs(merged_articles, local_city)
-    print(f"[DONE] total={len(merged_articles)} local={len(local_items)} national={len(national_items)} updated_at={updated_at}")
+    articles = list(merged.values())[:MAX_TOTAL_ARTICLES]
+    updated_at = write_outputs(articles, mode)
+    print(f"[DONE] mode={mode} fresh={len(fresh_items)} total={len(articles)} updated_at={updated_at}")
 
 
 if __name__ == "__main__":
