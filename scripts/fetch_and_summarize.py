@@ -18,17 +18,15 @@ from geo_sources import (
     save_dynamic_state,
 )
 
-SOURCES_PATH = os.path.join(ROOT_DIR, "config", "sources.json")
 LEDGER_PATH = os.path.join(ROOT_DIR, "config", "fetch_ledger.json")
 DATA_DIR = os.path.join(ROOT_DIR, "docs", "data")
 HISTORY_DIR = os.path.join(DATA_DIR, "history")
 LATEST_PATH = os.path.join(DATA_DIR, "latest.json")
 
 MAX_TOTAL_ARTICLES = 600
-HISTORY_MAX_DAYS = 7
 REQUEST_TIMEOUT = 14
 DEFAULT_BATCH_SIZE = 30
-DEFAULT_TTL_SECONDS = 21600  # 6 小时
+DEFAULT_TTL_SECONDS = 21600
 
 
 def load_ledger() -> dict:
@@ -60,14 +58,12 @@ def save_ledger(ledger: dict) -> None:
 
 
 def select_batch(sources: list[dict], ledger: dict, focused: bool) -> list[dict]:
-    """模式二直接全跑当前地区；模式一按到期时间优先 + 批大小截断"""
     if focused:
         return sources
     now_ts = int(time.time())
     entries = ledger.setdefault("entries", {})
     batch_size = int(ledger.get("batch_size", DEFAULT_BATCH_SIZE))
 
-    # 过期或从未抓过的优先，按 last_fetched_at 升序排列
     def sort_key(src: dict):
         e = entries.get(src["id"], {})
         expires_at = int(e.get("expires_at", 0))
@@ -75,8 +71,7 @@ def select_batch(sources: list[dict], ledger: dict, focused: bool) -> list[dict]
         last_ts = int(e.get("last_fetched_at", 0))
         return (is_fresh, last_ts)
 
-    ordered = sorted(sources, key=sort_key)
-    return ordered[:batch_size]
+    return sorted(sources, key=sort_key)[:batch_size]
 
 
 def strip_html(text: str) -> str:
@@ -189,7 +184,6 @@ def load_previous_articles() -> list[dict]:
 
 
 def build_clean_facets() -> dict:
-    """严格只从 admin_catalog 与 TOPICS 生成，杜绝跨层级串味"""
     catalog = get_admin_catalog()
     countries = sorted({(c["country"], c["country_name"], c["macro"]) for c in catalog})
     return {
