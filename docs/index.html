@@ -14,7 +14,7 @@
   <style>
     :root {
       --bg: #f3f5fa;
-      --surface: rgba(255, 255, 255, 0.88);
+      --surface: rgba(255, 255, 255, 0.9);
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
@@ -25,7 +25,7 @@
     }
     body.dark {
       --bg: #0b1120;
-      --surface: rgba(15, 23, 42, 0.82);
+      --surface: rgba(15, 23, 42, 0.85);
       --card: #111b2e;
       --text: #f1f5f9;
       --muted: #94a3b8;
@@ -53,19 +53,22 @@
       padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
     }
     .container { max-width: 1000px; margin: 0 auto; }
-    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .title-wrap { min-width: 0; flex: 1; }
     h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
-    .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .actions { display: flex; gap: 6px; align-items: center; }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
     button {
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
       border-radius: 10px;
-      padding: 7px 11px;
+      padding: 8px 11px;
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     .main { max-width: 1000px; margin: 14px auto 0; padding: 0 16px; }
@@ -114,6 +117,14 @@
       color: var(--muted);
     }
     .pill.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 600; }
+    .notice {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
     .card {
       background: var(--card);
@@ -140,7 +151,7 @@
   <header>
     <div class="container">
       <div class="top-row">
-        <div>
+        <div class="title-wrap">
           <h1>Daily News</h1>
           <div id="statusLine" class="sub">Loading...</div>
           <div id="geoLine" class="sub">Locating...</div>
@@ -169,14 +180,15 @@
     </div>
 
     <div id="topicPills" class="pills"></div>
+    <div id="fallbackNotice" class="notice" style="display:none;"></div>
     <div id="list" class="grid"></div>
   </main>
 
   <script>
     const TRIGGER_WEBHOOK_URL = "https://daily-news-trigger.yantao-duan.workers.dev";
-    const STORAGE_FAV = "dn_favs_v2";
-    const STORAGE_DARK = "dn_dark_v2";
-    const STORAGE_GEO = "dn_geo_override_v2";
+    const STORAGE_FAV = "dn_favs_v3";
+    const STORAGE_DARK = "dn_dark_v3";
+    const STORAGE_GEO = "dn_geo_override_v3";
 
     const TOPIC_LABELS = {
       "": "全部主题",
@@ -205,7 +217,6 @@
     const getFavs = () => new Set(JSON.parse(localStorage.getItem(STORAGE_FAV) || "[]"));
     const saveFavs = set => localStorage.setItem(STORAGE_FAV, JSON.stringify([...set]));
 
-    // 生成高清 180x180 PNG apple-touch-icon（确保 iPhone 桌面图标锐利美观）
     (function makeAppleIcon() {
       try {
         const c = document.createElement("canvas");
@@ -305,20 +316,11 @@
       const cSel = document.getElementById("countryFilter");
       const aSel = document.getElementById("adminFilter");
       const ciSel = document.getElementById("cityFilter");
-
       const prev = { c: cSel.value, a: aSel.value, ci: ciSel.value };
       const countries = (dataset.facets && dataset.facets.countries) || [];
 
-      const admins = [...new Set(
-        catalog.filter(x => !prev.c || x.country === prev.c).map(x => x.admin1).filter(Boolean)
-      )].sort();
-
-      const cities = [...new Set(
-        catalog
-          .filter(x => (!prev.c || x.country === prev.c) && (!prev.a || x.admin1 === prev.a))
-          .map(x => x.city)
-          .filter(Boolean)
-      )].sort();
+      const admins = [...new Set(catalog.filter(x => !prev.c || x.country === prev.c).map(x => x.admin1).filter(Boolean))].sort();
+      const cities = [...new Set(catalog.filter(x => (!prev.c || x.country === prev.c) && (!prev.a || x.admin1 === prev.a)).map(x => x.city).filter(Boolean))].sort();
 
       cSel.innerHTML = `<option value="">全部国家</option>` + countries.map(x => `<option value="${esc(x.code)}">${esc(x.name)} (${esc(x.code)})</option>`).join("");
       aSel.innerHTML = `<option value="">全部大区 / 州</option>` + admins.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
@@ -334,10 +336,15 @@
 
     function renderTopicPills() {
       const box = document.getElementById("topicPills");
-      const items = Object.entries(TOPIC_LABELS).map(([k, label]) =>
-        `<button class="pill ${activeTopic === k && !onlyFavs ? "active" : ""}" data-topic="${k}">${label}</button>`
-      );
-      items.push(`<button class="pill ${onlyFavs ? "active" : ""}" data-fav="1">★ 收藏</button>`);
+      const counts = {};
+      for (const a of (dataset.articles || [])) {
+        counts[a.topic || "breaking"] = (counts[a.topic || "breaking"] || 0) + 1;
+      }
+      const items = Object.entries(TOPIC_LABELS).map(([k, label]) => {
+        const cnt = k ? (counts[k] || 0) : (dataset.articles || []).length;
+        return `<button class="pill ${activeTopic === k && !onlyFavs ? "active" : ""}" data-topic="${k}">${label} ${cnt}</button>`;
+      });
+      items.push(`<button class="pill ${onlyFavs ? "active" : ""}" data-fav="1">★ 收藏 ${getFavs().size}</button>`);
       box.innerHTML = items.join("");
       box.querySelectorAll(".pill").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -355,12 +362,13 @@
       const admin = document.getElementById("adminFilter").value;
       const city = document.getElementById("cityFilter").value;
       const favs = getFavs();
+      const all = dataset.articles || [];
 
-      const rows = (dataset.articles || []).filter(a => {
+      const matchFn = (opts) => all.filter(a => {
         if (onlyFavs && !favs.has(a.id)) return false;
-        if (country && a.country !== country) return false;
-        if (admin && (a.admin1 || "") !== admin) return false;
-        if (city && (a.city || "") !== city) return false;
+        if (opts.country && a.country !== opts.country) return false;
+        if (opts.admin && (a.admin1 || "") !== opts.admin) return false;
+        if (opts.city && (a.city || "") !== opts.city) return false;
         if (activeTopic && a.topic !== activeTopic) return false;
         if (q) {
           const hay = `${a.title || ""} ${a.summary || ""} ${a.source || ""} ${a.city || ""} ${a.admin1 || ""} ${a.country || ""} ${a.topic || ""}`.toLowerCase();
@@ -369,9 +377,21 @@
         return true;
       });
 
+      let rows = matchFn({ country, admin, city });
+      const notice = document.getElementById("fallbackNotice");
+      notice.style.display = "none";
+
+      if (!rows.length && (city || admin)) {
+        rows = matchFn({ country, admin: "", city: "" });
+        if (rows.length) {
+          notice.textContent = `当前城市暂无缓存，已自动回退显示同国家/主题新闻（${rows.length} 条）。`;
+          notice.style.display = "block";
+        }
+      }
+
       const list = document.getElementById("list");
       if (!rows.length) {
-        list.innerHTML = `<div class="empty">当前缓存没有匹配新闻。<br/>点击右上角 <b>↻ 更新</b> 可按当前城市/大区立即拉取。</div>`;
+        list.innerHTML = `<div class="empty">当前缓存没有匹配新闻。<br/>可切回「全部国家」或点击右上角 <b>↻ 更新</b>。</div>`;
         return;
       }
 
@@ -399,12 +419,13 @@
         const id = btn.dataset.id;
         if (set.has(id)) set.delete(id); else set.add(id);
         saveFavs(set);
+        renderTopicPills();
         render();
       }));
     }
 
     async function loadData() {
-      const res = await fetch(`./data/latest.json?t=${Date.now()}`);
+      const res = await fetch(`./data/latest.json?t=${Date.now()}`, { cache: "no-store" });
       dataset = await res.json();
       catalog = (dataset.facets && dataset.facets.admin_catalog) || [];
       document.getElementById("statusLine").textContent =
@@ -426,7 +447,7 @@
         ? { manual: true, city, region: admin, country }
         : { manual: false, ...geo };
 
-      document.getElementById("statusLine").textContent = "已触发后台更新，轮询中...";
+      document.getElementById("statusLine").textContent = "已派发后台更新（约 30–90 秒生效）...";
       try {
         const res = await fetch(TRIGGER_WEBHOOK_URL, {
           method: "POST",
@@ -434,7 +455,7 @@
           body: JSON.stringify(payload),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        for (let i = 0; i < 24; i++) {
+        for (let i = 0; i < 18; i++) {
           await new Promise(r => setTimeout(r, 5000));
           const next = await loadData();
           if (next && next !== prev) break;
@@ -454,9 +475,12 @@
     });
     document.getElementById("mode1Btn").addEventListener("click", () => {
       mode = "default";
+      activeTopic = "";
+      onlyFavs = false;
       ["countryFilter", "adminFilter", "cityFilter", "searchInput"].forEach(id => document.getElementById(id).value = "");
       syncModeButtons();
       populateDropdowns();
+      renderTopicPills();
       render();
     });
     document.getElementById("mode2Btn").addEventListener("click", () => {
