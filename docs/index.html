@@ -1,552 +1,275 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily News Dashboard</title>
-<style>
-:root {
-  --bg: #f3f5f8;
-  --card: #ffffff;
-  --text: #202735;
-  --muted: #687386;
-  --body: #536071;
-  --border: #e1e6ee;
-  --input-border: #d5dbe5;
-  --link: #1769aa;
-  --tag-bg: #edf2fa;
-  --tag-text: #334155;
-  --fr-bg: #e6f7ed;
-  --fr-text: #0f6b3d;
-  --accent: #2563eb;
-}
-
-[data-theme="dark"] {
-  --bg: #0f172a;
-  --card: #1e293b;
-  --text: #f1f5f9;
-  --muted: #94a3b8;
-  --body: #cbd5e1;
-  --border: #334155;
-  --input-border: #475569;
-  --link: #60a5fa;
-  --tag-bg: #334155;
-  --tag-text: #e2e8f0;
-  --fr-bg: #064e3b;
-  --fr-text: #6ee7b7;
-  --accent: #3b82f6;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 24px 16px 56px;
-  font-family: system-ui, -apple-system, Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  transition: background 0.2s, color 0.2s;
-}
-
-main { max-width: 1120px; margin: auto; }
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 18px;
-  flex-wrap: wrap;
-}
-
-h1 { margin: 0 0 6px; font-size: 24px; }
-.subtitle, .meta { color: var(--muted); margin: 4px 0; font-size: 14px; }
-
-.actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-button.btn {
-  padding: 8px 12px;
-  border: 1px solid var(--input-border);
-  border-radius: 8px;
-  background: var(--card);
-  color: var(--text);
-  cursor: pointer;
-  font-size: 14px;
-}
-
-button.btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
-.controls {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin: 14px 0;
-}
-
-input, select {
-  padding: 10px 12px;
-  border: 1px solid var(--input-border);
-  border-radius: 8px;
-  background: var(--card);
-  color: var(--text);
-  font-size: 14px;
-}
-
-input[type="search"] { flex: 1; min-width: 210px; }
-
-#news {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-  gap: 14px;
-}
-
-article {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.card-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-article h2 { font-size: 16px; line-height: 1.4; margin: 0; }
-article h2 a { color: var(--link); text-decoration: none; }
-article h2 a:hover { text-decoration: underline; }
-
-.fav-btn {
-  background: none;
-  border: none;
-  font-size: 20px;
-  cursor: pointer;
-  padding: 0 2px;
-  line-height: 1;
-  color: #f59e0b;
-}
-
-article p { margin: 0; line-height: 1.55; color: var(--body); font-size: 14px; }
-
-.tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
-.tag {
-  font-size: 12px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--tag-bg);
-  color: var(--tag-text);
-}
-.tag.fr { background: var(--fr-bg); color: var(--fr-text); }
-
-.empty {
-  color: var(--muted);
-  text-align: center;
-  padding: 40px 16px;
-  grid-column: 1 / -1;
-}
-
-/* 源管理抽屉 */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  z-index: 50;
-}
-.modal-backdrop.open { display: flex; }
-.modal {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  width: 100%;
-  max-width: 680px;
-  max-height: 82vh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-.modal-head {
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.modal-body {
-  padding: 14px 18px;
-  overflow: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.source-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-.source-row.muted-src { opacity: 0.55; }
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daily News Dashboard</title>
+  <style>
+    :root { --bg:#f6f7fb; --card:#fff; --text:#111827; --muted:#6b7280; --border:#e5e7eb; --accent:#2563eb; }
+    body.dark { --bg:#0b1020; --card:#12192c; --text:#f3f4f6; --muted:#9ca3af; --border:#24304d; --accent:#3b82f6; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:920px; margin:0 auto; padding:20px 16px 48px; }
+    .meta { color:var(--muted); font-size:14px; margin:4px 0; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+    button, input, select {
+      border:1px solid var(--border); background:var(--card); color:var(--text);
+      border-radius:10px; padding:9px 12px; font-size:14px;
+    }
+    button { cursor:pointer; }
+    button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; margin-bottom:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:12px; }
+    .card h3 { margin:0 0 8px; font-size:18px; line-height:1.35; }
+    .card h3 a { color:inherit; text-decoration:none; }
+    .card p { margin:0 0 10px; color:var(--muted); line-height:1.5; }
+    .foot { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+    .tags { display:flex; gap:6px; flex-wrap:wrap; }
+    .tag { background:rgba(37,99,235,.1); color:var(--accent); padding:2px 8px; border-radius:999px; }
+    .row-top { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+    .star { border:none; background:none; font-size:18px; padding:0 4px; }
+  </style>
 </head>
 <body>
-<main>
-  <header>
-    <div>
-      <h1>Daily News Dashboard</h1>
-      <p class="subtitle" id="status">Loading latest news…</p>
-      <p class="meta" id="localInfo">Detecting IP location…</p>
-    </div>
-    <div class="actions">
-      <button class="btn primary" id="updateBtn" type="button">↻ Update Now</button>
-      <button class="btn" id="localBtn" type="button">📍 Local News</button>
-      <button class="btn" id="sourcesBtn" type="button">Sources</button>
-      <button class="btn" id="favFilterBtn" type="button">☆ Favorites</button>
-      <button class="btn" id="themeBtn" type="button">🌙 Dark</button>
-    </div>
-  </header>
+  <div class="wrap">
+    <h1>Daily News Dashboard</h1>
+    <div id="statusLine" class="meta">Loading...</div>
+    <div id="geoLine" class="meta">Detecting IP location...</div>
 
-  <section class="controls">
-    <input type="search" id="search" placeholder="Search title, summary, or source…">
-    <select id="regionSelect"><option value="ALL">All regions</option></select>
-    <select id="citySelect"><option value="ALL">All cities</option></select>
-    <select id="topicSelect"><option value="ALL">All topics</option></select>
-    <select id="langSelect"><option value="ALL">All languages</option></select>
-    <select id="dateSelect" title="Archive date"><option value="latest">Latest</option></select>
-  </section>
-
-  <section id="news"></section>
-</main>
-
-<div class="modal-backdrop" id="sourcesModal" aria-hidden="true">
-  <div class="modal">
-    <div class="modal-head">
-      <strong>News Sources (Web & App) — Rest / Resume</strong>
-      <button class="btn" id="closeSourcesBtn" type="button">✕</button>
+    <div class="toolbar">
+      <button id="updateBtn" class="primary">↻ Update Now</button>
+      <button id="localBtn">📍 Local News</button>
+      <button id="favBtn">☆ Favorites</button>
+      <button id="darkBtn">🌙 Dark</button>
     </div>
-    <div class="modal-body" id="sourcesList"></div>
+
+    <div class="filters">
+      <input id="searchInput" placeholder="Search title, summary, or source.." />
+      <select id="regionFilter"><option value="">All regions</option></select>
+      <select id="cityFilter"><option value="">All cities</option></select>
+      <select id="topicFilter"><option value="">All topics</option></select>
+      <select id="langFilter"><option value="">All languages</option></select>
+    </div>
+
+    <div id="list"></div>
   </div>
-</div>
 
-<script>
-// 可选：填入你的 Cloudflare Worker / 后端 Webhook 地址以远程触发 workflow_dispatch
-const TRIGGER_WEBHOOK_URL = 'https://daily-news-trigger.yantao-duan.workers.dev';
+  <script>
+    const TRIGGER_WEBHOOK_URL = "https://daily-news-trigger.yantao-duan.workers.dev";
+    const STORAGE_FAV = "daily_news_favs_v1";
+    const STORAGE_DARK = "daily_news_dark_v1";
 
-const statusEl = document.getElementById('status');
-const localInfoEl = document.getElementById('localInfo');
-const newsEl = document.getElementById('news');
-const searchEl = document.getElementById('search');
-const regionEl = document.getElementById('regionSelect');
-const cityEl = document.getElementById('citySelect');
-const topicEl = document.getElementById('topicSelect');
-const langEl = document.getElementById('langSelect');
-const dateEl = document.getElementById('dateSelect');
+    let dataset = { articles: [], facets: {} };
+    let geo = { city: "", region: "", country: "" };
+    let onlyFavs = false;
+    let localMode = false;
 
-const updateBtn = document.getElementById('updateBtn');
-const localBtn = document.getElementById('localBtn');
-const sourcesBtn = document.getElementById('sourcesBtn');
-const closeSourcesBtn = document.getElementById('closeSourcesBtn');
-const sourcesModal = document.getElementById('sourcesModal');
-const sourcesListEl = document.getElementById('sourcesList');
-const favFilterBtn = document.getElementById('favFilterBtn');
-const themeBtn = document.getElementById('themeBtn');
+    const escapeHtml = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const getFavs = () => new Set(JSON.parse(localStorage.getItem(STORAGE_FAV) || "[]"));
+    const saveFavs = set => localStorage.setItem(STORAGE_FAV, JSON.stringify([...set]));
 
-let allItems = [];
-let sourcesMeta = [];
-let ipLocation = null;
-let showFavOnly = false;
-let favorites = new Set(JSON.parse(localStorage.getItem('news_favorites') || '[]'));
-let restingSources = new Set(JSON.parse(localStorage.getItem('news_resting_sources') || '[]'));
-
-if (localStorage.getItem('news_theme') === 'dark') {
-  document.documentElement.setAttribute('data-theme', 'dark');
-  themeBtn.textContent = '☀️ Light';
-}
-themeBtn.addEventListener('click', () => {
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  document.documentElement.toggleAttribute('data-theme', !isDark);
-  if (!isDark) {
-    document.documentElement.setAttribute('data-theme', 'dark');
-    localStorage.setItem('news_theme', 'dark');
-    themeBtn.textContent = '☀️ Light';
-  } else {
-    document.documentElement.removeAttribute('data-theme');
-    localStorage.setItem('news_theme', 'light');
-    themeBtn.textContent = '🌙 Dark';
-  }
-});
-
-favFilterBtn.addEventListener('click', () => {
-  showFavOnly = !showFavOnly;
-  favFilterBtn.textContent = showFavOnly ? '★ Favorites' : '☆ Favorites';
-  render();
-});
-
-sourcesBtn.addEventListener('click', () => {
-  renderSourcesModal();
-  sourcesModal.classList.add('open');
-});
-closeSourcesBtn.addEventListener('click', () => sourcesModal.classList.remove('open'));
-sourcesModal.addEventListener('click', e => {
-  if (e.target === sourcesModal) sourcesModal.classList.remove('open');
-});
-
-localBtn.addEventListener('click', async () => {
-  if (!ipLocation?.city) await detectIpLocation();
-  if (ipLocation?.city) {
-    const matched = [...cityEl.options].find(o => o.value.toLowerCase() === ipLocation.city.toLowerCase());
-    if (matched) {
-      cityEl.value = matched.value;
-      render();
-    } else {
-      searchEl.value = ipLocation.city;
-      render();
+    function applyTheme() {
+      const isDark = localStorage.getItem(STORAGE_DARK) === "1";
+      document.body.classList.toggle("dark", isDark);
+      document.getElementById("darkBtn").textContent = isDark ? "☀️ Light" : "🌙 Dark";
     }
-  }
-});
 
-updateBtn.addEventListener('click', async () => {
-  updateBtn.disabled = true;
-  const prevUpdated = statusEl.textContent;
-  try {
-    if (TRIGGER_WEBHOOK_URL) {
-      statusEl.textContent = 'Triggering remote workflow…';
-      await fetch(TRIGGER_WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ city: ipLocation?.city || '' })
-      });
-      statusEl.textContent = 'Workflow triggered. Polling for new data…';
-      for (let i = 0; i < 12; i++) {
-        await new Promise(r => setTimeout(r, 15000));
-        await loadData('./data/latest.json', true);
-        if (statusEl.textContent !== prevUpdated) break;
+    async function detectGeo() {
+      try {
+        const res = await fetch("https://ipapi.co/json/");
+        if (!res.ok) throw new Error("geo failed");
+        const j = await res.json();
+        geo = {
+          city: j.city || "",
+          region: j.region || "",
+          country: j.country_code || ""
+        };
+        document.getElementById("geoLine").textContent =
+          `Local IP: ${[geo.city, geo.region, geo.country].filter(Boolean).join(" · ")}`;
+      } catch {
+        document.getElementById("geoLine").textContent = "Local IP: unavailable";
       }
-    } else {
-      statusEl.textContent = 'Refreshing latest cached data…';
-      await loadData('./data/latest.json', true);
     }
-  } finally {
-    updateBtn.disabled = false;
-  }
-});
 
-function escapeHtml(str) {
-  return String(str || '').replace(/[&<>"']/g, s => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[s]));
-}
+    function populateFilters() {
+      const articles = dataset.articles || [];
+      const facets = dataset.facets || {};
 
-function cleanText(str) {
-  return String(str || '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
-}
+      const regionSel = document.getElementById("regionFilter");
+      const citySel = document.getElementById("cityFilter");
+      const topicSel = document.getElementById("topicFilter");
+      const langSel = document.getElementById("langFilter");
 
-async function detectIpLocation() {
-  try {
-    const res = await fetch('https://ipwho.is/');
-    if (!res.ok) throw new Error('ip lookup failed');
-    const info = await res.json();
-    if (info.success !== false) {
-      ipLocation = {
-        city: info.city || '',
-        region: info.region || '',
-        country: info.country_code || ''
-      };
-      localInfoEl.textContent = `Local IP: ${ipLocation.city || 'Unknown'} · ${ipLocation.region || ''} · ${ipLocation.country || ''}`;
-      return;
+      const prevRegion = regionSel.value;
+      const prevCity = citySel.value;
+      const prevTopic = topicSel.value;
+      const prevLang = langSel.value;
+
+      const regions = (facets.regions && facets.regions.length)
+        ? facets.regions
+        : [...new Set(articles.map(a => a.region).filter(Boolean))].sort();
+
+      const baseCities = (facets.cities && facets.cities.length)
+        ? facets.cities
+        : [...new Set(articles.map(a => a.city).filter(Boolean))].sort();
+
+      const cities = prevRegion
+        ? [...new Set(articles.filter(a => a.region === prevRegion && a.city).map(a => a.city))].sort()
+        : baseCities;
+
+      const topics = (facets.topics && facets.topics.length)
+        ? facets.topics
+        : [...new Set(articles.map(a => a.topic).filter(Boolean))].sort();
+
+      const langs = (facets.languages && facets.languages.length)
+        ? facets.languages
+        : [...new Set(articles.map(a => a.lang).filter(Boolean))].sort();
+
+      regionSel.disabled = false;
+      citySel.disabled = false;
+
+      regionSel.innerHTML = `<option value="">All regions</option>` + regions.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
+      citySel.innerHTML = `<option value="">All cities</option>` + cities.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      topicSel.innerHTML = `<option value="">All topics</option>` + topics.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
+      langSel.innerHTML = `<option value="">All languages</option>` + langs.map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join("");
+
+      regionSel.value = regions.includes(prevRegion) ? prevRegion : "";
+      citySel.value = cities.includes(prevCity) ? prevCity : "";
+      topicSel.value = topics.includes(prevTopic) ? prevTopic : "";
+      langSel.value = langs.includes(prevLang) ? prevLang : "";
     }
-  } catch (_) {}
-  localInfoEl.textContent = 'Local IP: unavailable (manual city/region filter still works)';
-}
 
-function populateFilters(data) {
-  const prevRegion = regionEl.value;
-  const regions = data.regions || [...new Set(allItems.map(i => i.region).filter(Boolean))].sort();
-  regionEl.innerHTML = '<option value="ALL">All regions</option>' +
-    regions.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
-  if ([...regionEl.options].some(o => o.value === prevRegion)) regionEl.value = prevRegion;
+    function render() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const region = document.getElementById("regionFilter").value;
+      const city = document.getElementById("cityFilter").value;
+      const topic = document.getElementById("topicFilter").value;
+      const lang = document.getElementById("langFilter").value;
+      const favs = getFavs();
 
-  const prevCity = cityEl.value;
-  const cities = data.cities || [...new Set(allItems.map(i => i.city).filter(Boolean))].sort();
-  cityEl.innerHTML = '<option value="ALL">All cities</option>' +
-    cities.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-  if ([...cityEl.options].some(o => o.value === prevCity)) cityEl.value = prevCity;
+      let rows = (dataset.articles || []).filter(a => {
+        if (onlyFavs && !favs.has(a.id)) return false;
+        if (region && a.region !== region) return false;
+        if (city && a.city !== city) return false;
+        if (topic && a.topic !== topic) return false;
+        if (lang && a.lang !== lang) return false;
+        if (q) {
+          const hay = `${a.title || ""} ${a.summary || ""} ${a.source || ""} ${a.city || ""} ${a.region || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
 
-  const prevTopic = topicEl.value;
-  const topics = data.topics || [...new Set(allItems.flatMap(i => i.topics || (i.topic ? [i.topic] : [])))].sort();
-  topicEl.innerHTML = '<option value="ALL">All topics</option>' +
-    topics.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
-  if ([...topicEl.options].some(o => o.value === prevTopic)) topicEl.value = prevTopic;
+      if (localMode && !rows.length && (geo.region || geo.country)) {
+        rows = (dataset.articles || []).filter(a =>
+          (geo.region && (a.admin1 === geo.region || a.region === geo.region)) ||
+          (geo.country && a.country === geo.country)
+        );
+      }
 
-  const prevLang = langEl.value;
-  const langs = [...new Set(allItems.map(i => i.language).filter(Boolean))].sort();
-  langEl.innerHTML = '<option value="ALL">All languages</option>' +
-    langs.map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l.toUpperCase())}</option>`).join('');
-  if ([...langEl.options].some(o => o.value === prevLang)) langEl.value = prevLang;
-}
+      const list = document.getElementById("list");
+      if (!rows.length) {
+        list.innerHTML = `<div class="card">No matching news articles found.</div>`;
+        return;
+      }
 
-function renderSourcesModal() {
-  const map = new Map();
-  sourcesMeta.forEach(s => map.set(s.id, s));
-  allItems.forEach(i => {
-    const id = i.source_id || i.source;
-    if (!map.has(id)) {
-      map.set(id, {
-        id,
-        name: i.source || id,
-        type: i.source_type || 'web',
-        city: i.city || '',
-        region: i.region || ''
+      list.innerHTML = rows.map(a => {
+        const starred = favs.has(a.id) ? "★" : "☆";
+        return `
+          <article class="card">
+            <div class="row-top">
+              <h3><a href="${escapeHtml(a.url || "#")}" target="_blank" rel="noopener">${escapeHtml(a.title)}</a></h3>
+              <button class="star" data-id="${escapeHtml(a.id)}" title="Favorite">${starred}</button>
+            </div>
+            <p>${escapeHtml(a.summary || "")}</p>
+            <div class="foot">
+              <span>${escapeHtml(a.source || "")} · ${escapeHtml(a.published_at || "")}</span>
+              <div class="tags">
+                ${a.region ? `<span class="tag">${escapeHtml(a.region)}</span>` : ""}
+                ${a.city ? `<span class="tag">${escapeHtml(a.city)}</span>` : ""}
+                ${a.lang ? `<span class="tag">${escapeHtml(a.lang.toUpperCase())}</span>` : ""}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      list.querySelectorAll(".star").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const set = getFavs();
+          const id = btn.dataset.id;
+          if (set.has(id)) set.delete(id); else set.add(id);
+          saveFavs(set);
+          render();
+        });
       });
     }
-  });
 
-  const list = [...map.values()];
-  sourcesListEl.innerHTML = list.map(s => {
-    const isResting = restingSources.has(s.id);
-    return `
-      <div class="source-row ${isResting ? 'muted-src' : ''}">
-        <div>
-          <strong>${escapeHtml(s.name)}</strong>
-          <div class="meta">${escapeHtml((s.type || 'web').toUpperCase())} · ${escapeHtml(s.city || s.region || 'Global')}</div>
-        </div>
-        <button class="btn toggle-src-btn" data-id="${escapeHtml(s.id)}" type="button">
-          ${isResting ? 'Resume' : 'Rest'}
-        </button>
-      </div>
-    `;
-  }).join('');
+    async function loadData() {
+      const res = await fetch(`./data/latest.json?t=${Date.now()}`);
+      dataset = await res.json();
+      document.getElementById("statusLine").textContent =
+        `${dataset.count ?? dataset.articles.length} articles · Updated ${dataset.updated_at || ""}`;
+      populateFilters();
+      render();
+      return dataset.updated_at;
+    }
 
-  sourcesListEl.querySelectorAll('.toggle-src-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-id');
-      if (restingSources.has(id)) restingSources.delete(id);
-      else restingSources.add(id);
-      localStorage.setItem('news_resting_sources', JSON.stringify([...restingSources]));
-      renderSourcesModal();
+    async function triggerUpdate() {
+      const prevUpdated = dataset.updated_at;
+      const btn = document.getElementById("updateBtn");
+      btn.disabled = true;
+      document.getElementById("statusLine").textContent = "Workflow triggered. Polling for new data...";
+
+      try {
+        const res = await fetch(TRIGGER_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(geo)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        for (let i = 0; i < 24; i++) {
+          await new Promise(r => setTimeout(r, 5000));
+          const nextUpdated = await loadData();
+          if (nextUpdated && nextUpdated !== prevUpdated) break;
+        }
+      } catch (err) {
+        document.getElementById("statusLine").textContent = `Trigger failed: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById("updateBtn").addEventListener("click", triggerUpdate);
+    document.getElementById("localBtn").addEventListener("click", () => {
+      localMode = !localMode;
+      document.getElementById("searchInput").value = localMode ? (geo.city || "") : "";
       render();
     });
-  });
-}
-
-function render() {
-  const q = searchEl.value.trim().toLowerCase();
-  const region = regionEl.value;
-  const city = cityEl.value;
-  const topic = topicEl.value;
-  const lang = langEl.value;
-
-  const filtered = allItems.filter(item => {
-    const srcKey = item.source_id || item.source;
-    if (restingSources.has(srcKey)) return false;
-    if (showFavOnly && !favorites.has(item.id)) return false;
-    if (region !== 'ALL' && item.region !== region) return false;
-    if (city !== 'ALL' && item.city !== city) return false;
-    if (topic !== 'ALL') {
-      const ts = item.topics || (item.topic ? [item.topic] : []);
-      if (!ts.includes(topic)) return false;
-    }
-    if (lang !== 'ALL' && item.language !== lang) return false;
-    if (q) {
-      const hay = `${item.title} ${item.summary} ${item.source} ${item.city || ''} ${item.region || ''}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
-
-  if (!filtered.length) {
-    newsEl.innerHTML = '<div class="empty">No matching news articles found.</div>';
-    return;
-  }
-
-  newsEl.innerHTML = filtered.map(item => {
-    const isFav = favorites.has(item.id);
-    const ts = item.topics || (item.topic ? [item.topic] : []);
-    return `
-      <article>
-        <div class="card-head">
-          <h2><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(cleanText(item.title))}</a></h2>
-          <button class="fav-btn" data-id="${escapeHtml(item.id)}" title="Toggle favorite">${isFav ? '★' : '☆'}</button>
-        </div>
-        <p>${escapeHtml(cleanText(item.summary))}</p>
-        <div class="meta">${escapeHtml(item.source || '')} · ${escapeHtml(item.city || item.region || '')} · ${escapeHtml(item.published || '')}</div>
-        <div class="tags">
-          ${ts.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
-          ${item.source_type ? `<span class="tag">${escapeHtml(item.source_type.toUpperCase())}</span>` : ''}
-          ${item.language ? `<span class="tag">${escapeHtml(item.language.toUpperCase())}</span>` : ''}
-          ${item.translated ? `<span class="tag fr">Traduit en FR</span>` : ''}
-        </div>
-      </article>
-    `;
-  }).join('');
-
-  newsEl.querySelectorAll('.fav-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-id');
-      if (favorites.has(id)) favorites.delete(id);
-      else favorites.add(id);
-      localStorage.setItem('news_favorites', JSON.stringify([...favorites]));
+    document.getElementById("favBtn").addEventListener("click", () => {
+      onlyFavs = !onlyFavs;
+      document.getElementById("favBtn").textContent = onlyFavs ? "★ Favorites" : "☆ Favorites";
       render();
     });
-  });
-}
+    document.getElementById("darkBtn").addEventListener("click", () => {
+      localStorage.setItem(STORAGE_DARK, localStorage.getItem(STORAGE_DARK) === "1" ? "0" : "1");
+      applyTheme();
+    });
 
-async function loadData(path, silentStatus = false) {
-  if (!silentStatus) statusEl.textContent = 'Loading…';
-  try {
-    const res = await fetch(`${path}?t=${Date.now()}`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    allItems = data.items || [];
-    sourcesMeta = data.sources_meta || [];
-    const updated = data.updated_at ? new Date(data.updated_at).toLocaleString() : data.date || '';
-    statusEl.textContent = `${data.total ?? allItems.length} articles · Updated ${updated}`;
-    populateFilters(data);
-    render();
-  } catch (err) {
-    statusEl.textContent = `Failed to load data (${err.message})`;
-    newsEl.innerHTML = '<div class="empty">Unable to load news JSON.</div>';
-  }
-}
+    ["searchInput", "regionFilter", "cityFilter", "topicFilter", "langFilter"].forEach(id => {
+      document.getElementById(id).addEventListener("input", () => {
+        if (id === "regionFilter") populateFilters();
+        render();
+      });
+      document.getElementById(id).addEventListener("change", () => {
+        if (id === "regionFilter") populateFilters();
+        render();
+      });
+    });
 
-async function loadHistoryIndex() {
-  try {
-    const res = await fetch(`./data/history/index.json?t=${Date.now()}`);
-    if (!res.ok) return;
-    const list = await res.json();
-    if (!Array.isArray(list)) return;
-    dateEl.innerHTML = '<option value="latest">Latest</option>' +
-      list.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
-  } catch (_) {}
-}
-
-searchEl.addEventListener('input', render);
-regionEl.addEventListener('change', render);
-cityEl.addEventListener('change', render);
-topicEl.addEventListener('change', render);
-langEl.addEventListener('change', render);
-dateEl.addEventListener('change', () => {
-  if (dateEl.value === 'latest') loadData('./data/latest.json');
-  else loadData(`./data/history/${dateEl.value}.json`);
-});
-
-detectIpLocation();
-loadHistoryIndex();
-loadData('./data/latest.json');
-</script>
+    applyTheme();
+    detectGeo().then(loadData);
+  </script>
 </body>
 </html>
