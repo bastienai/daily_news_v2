@@ -2,6 +2,16 @@
   "batch_size": 30,
   "cursor": 0,
   "entries": {
+    "dyn-034b078f26d1": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "expires_at": 1798813893,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792293,
+      "topic": "movies_tv"
+    },
     "dyn-05e4e273f551": {
       "admin1": "Canary Islands",
       "city": "Las Palmas",
@@ -52,6 +62,16 @@
       "last_fetched_at": 1798791584,
       "topic": "local"
     },
+    "dyn-186b5daf071d": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "expires_at": 1798813893,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792293,
+      "topic": "local"
+    },
     "dyn-19d04e3344b5": {
       "admin1": "Hauts-de-France",
       "city": "Lille",
@@ -91,6 +111,16 @@
       "last_count": 8,
       "last_fetched_at": 1798791584,
       "topic": "local"
+    },
+    "dyn-35dfc5433769": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "expires_at": 1798813893,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792293,
+      "topic": "food"
     },
     "dyn-36620f4604c2": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -142,6 +172,36 @@
       "last_fetched_at": 1798791584,
       "topic": "local"
     },
+    "dyn-41bdc1e18ec8": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "expires_at": 1798794093,
+      "fail_count": 1,
+      "last_count": 0,
+      "last_fetched_at": 1798792293,
+      "topic": "breaking"
+    },
+    "dyn-426975153932": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "expires_at": 1798813893,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792293,
+      "topic": "shopping"
+    },
+    "dyn-430c58814769": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "expires_at": 1798813893,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792293,
+      "topic": "weather"
+    },
     "dyn-45b49835c073": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Aix-en-Provence",
@@ -151,6 +211,16 @@
       "last_count": 15,
       "last_fetched_at": 1798792256,
       "topic": "movies_tv"
+    },
+    "dyn-4e60162bf50a": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "expires_at": 1798813893,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792293,
+      "topic": "stocks"
     },
     "dyn-4fb3b833e2d4": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -171,6 +241,16 @@
       "last_count": 6,
       "last_fetched_at": 1798791584,
       "topic": "local"
+    },
+    "dyn-527c8c27d63b": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "expires_at": 1798813893,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792293,
+      "topic": "music"
     },
     "dyn-530a43261ffa": {
       "admin1": "Apulia",
@@ -201,6 +281,16 @@
       "last_count": 6,
       "last_fetched_at": 1798791584,
       "topic": "local"
+    },
+    "dyn-58cc11f13fa2": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "expires_at": 1798813893,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792293,
+      "topic": "tech"
     },
     "dyn-59ca09aecfa1": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -241,6 +331,16 @@
       "last_count": 8,
       "last_fetched_at": 1798791584,
       "topic": "local"
+    },
+    "dyn-683b2f682929": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "expires_at": 1798813893,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792293,
+      "topic": "finance"
     },
     "dyn-715401ef344a": {
       "admin1": "Andalusia",
@@ -320,6 +420,16 @@
       "fail_count": 0,
       "last_count": 15,
       "last_fetched_at": 1798792004,
+      "topic": "travel"
+    },
+    "dyn-97a461afe230": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "expires_at": 1798813893,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792293,
       "topic": "travel"
     },
     "dyn-97b3fd75e61d": {
@@ -472,6 +582,16 @@
       "last_fetched_at": 1798791584,
       "topic": "local"
     },
+    "dyn-c5f94bdcd404": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "expires_at": 1798813893,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792293,
+      "topic": "ai"
+    },
     "dyn-ccda4368d608": {
       "admin1": "Community of Madrid",
       "city": "Madrid",
@@ -543,7 +663,7 @@
       "topic": "local"
     }
   },
-  "last_run_at": "2027-01-01T08:30:57Z",
+  "last_run_at": "2027-01-01T08:31:34Z",
   "ttl_seconds": 21600,
   "version": 1
 }

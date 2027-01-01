@@ -1,6 +1,23 @@
 {
   "cursor": 15,
   "sources": {
+    "dyn-034b078f26d1": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-034b078f26d1",
+      "lang": "fr",
+      "last_fetched": 1798792294,
+      "max_items": 15,
+      "name": "Focus Cannes · Movies & TV",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "movies_tv",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Cannes%22+%28cin%C3%A9ma+OR+films+OR+s%C3%A9ries+TV%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-05be29f0049f": {
       "admin1": null,
       "city": null,
@@ -273,6 +290,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22France%22+OR+%22Europe%22+%28voyage+OR+tourisme+OR+aviation%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
+    "dyn-186b5daf071d": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-186b5daf071d",
+      "lang": "fr",
+      "last_fetched": 1798792294,
+      "max_items": 15,
+      "name": "Focus Cannes · Local",
+      "region": "Europe",
+      "tier": "L3",
+      "topic": "local",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Cannes%22+%28actualit%C3%A9s+locales+OR+mairie%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-19d04e3344b5": {
       "admin1": "Hauts-de-France",
       "city": "Lille",
@@ -511,6 +545,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Italy%22&hl=it&gl=IT&ceid=IT%3Ait"
     },
+    "dyn-35dfc5433769": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-35dfc5433769",
+      "lang": "fr",
+      "last_fetched": 1798792294,
+      "max_items": 15,
+      "name": "Focus Cannes · Food",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "food",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Cannes%22+%28gastronomie+OR+restaurants+OR+cuisine%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-3613c31490fe": {
       "admin1": null,
       "city": "Brisbane",
@@ -647,6 +698,40 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Strasbourg%22+France&hl=fr&gl=FR&ceid=FR%3Afr"
     },
+    "dyn-41bdc1e18ec8": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 1,
+      "id": "dyn-41bdc1e18ec8",
+      "lang": "fr",
+      "last_fetched": 1798792294,
+      "max_items": 15,
+      "name": "Focus Cannes · Breaking",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "breaking",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Cannes%22+%28alerte+info+OR+en+direct%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-426975153932": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-426975153932",
+      "lang": "fr",
+      "last_fetched": 1798792294,
+      "max_items": 15,
+      "name": "Focus Cannes · Shopping",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "shopping",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Cannes%22+%28shopping+OR+commerce+OR+promotions%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-429af4071738": {
       "admin1": null,
       "city": "Paris",
@@ -663,6 +748,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Paris%22&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-430c58814769": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-430c58814769",
+      "lang": "fr",
+      "last_fetched": 1798792294,
+      "max_items": 15,
+      "name": "Focus Cannes · Weather",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "weather",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Cannes%22+%28m%C3%A9t%C3%A9o+OR+pr%C3%A9visions+OR+climat%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-4366011a2067": {
       "admin1": null,
@@ -766,6 +868,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Manchester%22&hl=en&gl=GB&ceid=GB%3Aen"
     },
+    "dyn-4e60162bf50a": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-4e60162bf50a",
+      "lang": "fr",
+      "last_fetched": 1798792294,
+      "max_items": 15,
+      "name": "Focus Cannes · Stocks",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "stocks",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Cannes%22+%28bourse+OR+actions+OR+CAC+40%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-4e83da68aaa5": {
       "admin1": null,
       "city": "Busan",
@@ -868,6 +987,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22United+States%22&hl=en&gl=US&ceid=US%3Aen"
     },
+    "dyn-527c8c27d63b": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-527c8c27d63b",
+      "lang": "fr",
+      "last_fetched": 1798792294,
+      "max_items": 15,
+      "name": "Focus Cannes · Music",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "music",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Cannes%22+%28musique+OR+chansons+OR+album%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-530a43261ffa": {
       "admin1": "Apulia",
       "city": "Bari",
@@ -935,6 +1071,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Milan%22+Italy&hl=it&gl=IT&ceid=IT%3Ait"
+    },
+    "dyn-58cc11f13fa2": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-58cc11f13fa2",
+      "lang": "fr",
+      "last_fetched": 1798792294,
+      "max_items": 15,
+      "name": "Focus Cannes · Tech",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "tech",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Cannes%22+%28technologie+OR+num%C3%A9rique%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-59ca09aecfa1": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -1173,6 +1326,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Singapore%22&hl=en&gl=SG&ceid=SG%3Aen"
+    },
+    "dyn-683b2f682929": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-683b2f682929",
+      "lang": "fr",
+      "last_fetched": 1798792294,
+      "max_items": 15,
+      "name": "Focus Cannes · Finance",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "finance",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Cannes%22+%28finance+OR+%C3%A9conomie+OR+banque%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-6bdbf16221c5": {
       "admin1": "",
@@ -1598,6 +1768,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Munich%22&hl=de&gl=DE&ceid=DE%3Ade"
+    },
+    "dyn-97a461afe230": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-97a461afe230",
+      "lang": "fr",
+      "last_fetched": 1798792294,
+      "max_items": 15,
+      "name": "Focus Cannes · Travel",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "travel",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Cannes%22+%28voyage+OR+tourisme+OR+aviation%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-97b3fd75e61d": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -2176,6 +2363,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Bordeaux%22+France&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-c5f94bdcd404": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Cannes",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-c5f94bdcd404",
+      "lang": "fr",
+      "last_fetched": 1798792294,
+      "max_items": 15,
+      "name": "Focus Cannes · AI",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "ai",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Cannes%22+%28intelligence+artificielle+OR+IA%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-c6490b5b05ac": {
       "admin1": null,
