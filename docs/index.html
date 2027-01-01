@@ -3,121 +3,63 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Daily News · 全球与本地新闻聚合</title>
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-  <meta name="theme-color" content="#0f172a" />
+  <title>Daily News</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
-      --danger: #dc2626;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0b1120;
-        --card: #111827;
-        --text: #f1f5f9;
-        --muted: #94a3b8;
-        --border: #1e293b;
-        --accent: #3b82f6;
-        --accent-soft: #172554;
-        --danger: #f87171;
-      }
+      --bg: #0b1020;
+      --card: #121a2f;
+      --text: #e5e7eb;
+      --sub: #9ca3af;
+      --border: rgba(148, 163, 184, 0.2);
+      --accent: #3b82f6;
+      --accent-text: #ffffff;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
     }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 18px 16px 48px; }
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(10px);
-      background: color-mix(in srgb, var(--bg) 86%, transparent);
-      border-bottom: 1px solid var(--border);
-    }
-    .header-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 12px 16px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand h1 { margin: 0; font-size: 18px; font-weight: 700; }
-    .sub { font-size: 12px; color: var(--muted); }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .brand h1 { margin: 0; font-size: 20px; }
+    .sub { color: var(--sub); font-size: 12px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
     button, select, input {
-      font: inherit;
-      color: var(--text);
       background: var(--card);
+      color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 7px 11px;
+      padding: 8px 12px;
       font-size: 13px;
     }
-    button {
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background .15s, border-color .15s;
-    }
-    button:hover { border-color: var(--accent); }
-    button.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      font-weight: 600;
-    }
-    button.danger { color: var(--danger); }
-    .container { max-width: 1200px; margin: 0 auto; padding: 16px; }
-    .filters {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .topics {
+    button { cursor: pointer; white-space: nowrap; }
+    button.primary { background: var(--accent); color: var(--accent-text); border-color: transparent; font-weight: 600; }
+    .topics, .filters {
       display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 14px;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
-    .topic-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 12px;
-      flex-shrink: 0;
-    }
-    .topic-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 600;
-    }
+    .topic-btn.active { background: var(--accent); color: var(--accent-text); border-color: transparent; }
+    .filters > * { flex: 1 1 160px; }
     .status-bar {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 8px;
+      gap: 12px;
+      flex-wrap: wrap;
       font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 12px;
+      color: var(--sub);
+      margin-bottom: 14px;
     }
     .grid {
       display: grid;
@@ -133,48 +75,22 @@
       flex-direction: column;
       gap: 8px;
     }
-    .card-title { margin: 0; font-size: 15px; font-weight: 650; }
-    .card-title a { color: inherit; text-decoration: none; }
-    .card-title a:hover { color: var(--accent); text-decoration: underline; }
-    .card-summary { margin: 0; font-size: 13px; color: var(--muted); }
-    .meta {
-      margin-top: auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .card h3 { margin: 0; font-size: 15px; line-height: 1.4; }
+    .card a { color: inherit; text-decoration: none; }
+    .card a:hover { text-decoration: underline; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
     .tag {
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 2px 7px;
+      font-size: 11px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-weight: 500;
-    }
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(2, 6, 23, 0.65);
-      padding: 16px;
-      overflow: auto;
-    }
-    .modal {
-      max-width: 720px;
-      margin: 36px auto;
-      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+      color: var(--sub);
     }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
+    .tag[data-status="active"] { color: #86efac; border-color: rgba(134, 239, 172, 0.35); }
+    .tag[data-status="pending"] { color: #fde047; border-color: rgba(253, 224, 71, 0.35); }
+    .tag[data-status="dispatch_failed"], .tag[data-status="invalid"] {
+      color: #fca5a5;
+      border-color: rgba(252, 165, 165, 0.35);
     }
     .form-grid {
       display: grid;
@@ -182,55 +98,28 @@
       gap: 8px;
       margin-bottom: 12px;
     }
-    @media (max-width: 640px) {
+    @media (max-width: 720px) {
       .form-grid { grid-template-columns: 1fr; }
-    }
-    .source-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-    .source-row .url {
-      font-size: 12px;
-      color: var(--muted);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      max-width: 440px;
-    }
-    .empty {
-      text-align: center;
-      padding: 40px 16px;
-      color: var(--muted);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
+  <div class="wrap">
+    <header>
       <div class="brand">
-        <img src="./icon.svg" alt="logo" width="28" height="28" style="border-radius:7px;" />
         <div>
           <h1>Daily News</h1>
-          <div id="geoLabel" class="sub">正在读取快照与边缘定位...</div>
+          <div id="geoText" class="sub">边缘定位：检测中...</div>
         </div>
       </div>
       <div class="actions">
-        <button id="locateBtn">📍 定位抓取</button>
-        <button id="refreshBtn">🔄 刷新快照</button>
+        <button id="geoTriggerBtn" class="primary">定位抓取</button>
+        <button id="refreshBtn">刷新快照</button>
         <button id="adminBtn">⚙️ 管理</button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="container">
-    <div class="topics" id="topicBar"></div>
+    <div id="topicBar" class="topics"></div>
 
     <div class="filters">
       <select id="countrySelect"><option value="">全部国家</option></select>
@@ -245,11 +134,12 @@
     </div>
 
     <div id="grid" class="grid"></div>
-  </main>
+  </div>
 
-  <div id="adminModal" class="modal-backdrop" aria-hidden="true">
-    <div class="modal">
-      <div class="modal-head">
+  <!-- 管理后台模态框 -->
+  <div id="adminModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:50;padding:16px;overflow:auto;">
+    <div style="max-width:740px;margin:36px auto;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <strong>新闻源管理后台（D1 + 自动补全）</strong>
         <div style="display:flex;gap:8px;">
           <button id="adminLogoutBtn" style="display:none;">退出</button>
@@ -277,247 +167,169 @@
   </div>
 
   <script>
-    const TRIGGER_WEBHOOK_URL = "https://daily-news-trigger.yantao-duan.workers.dev".replace(/\/+$/, "");
-    const TOKEN_KEY = "dn_admin_token";
+    const TRIGGER_WEBHOOK_URL = "https://daily-news-trigger.yantao-duan.workers.dev";
+    const baseUrl = () => String(TRIGGER_WEBHOOK_URL || "").replace(/\/+$/, "");
 
-    const TOPIC_LABELS = {
-      all: "全部",
-      breaking: "突发",
-      local: "本地",
-      tech: "科技",
-      ai: "AI",
-      finance: "金融",
-      stocks: "股市",
-      movies_tv: "影视",
-      music: "音乐",
-      travel: "旅行",
-      food: "美食",
-      shopping: "购物",
-      weather: "天气",
-    };
-
-    const state = {
-      articles: [],
-      catalog: [],
-      countries: [],
-      topic: "all",
-      country: "",
-      admin1: "",
-      city: "",
-      query: "",
-      edgeGeo: null,
-    };
-
-    const esc = (s) =>
-      String(s ?? "")
+    const esc = (v) =>
+      String(v ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
 
-    async function fetchWithTimeout(url, opts = {}, ms = 8000) {
+    const state = {
+      items: [],
+      topic: "all",
+      country: "",
+      admin1: "",
+      city: "",
+      q: "",
+      edgeGeo: null,
+    };
+
+    const topicBar = document.getElementById("topicBar");
+    const countrySelect = document.getElementById("countrySelect");
+    const admin1Select = document.getElementById("admin1Select");
+    const citySelect = document.getElementById("citySelect");
+    const searchInput = document.getElementById("searchInput");
+    const statusText = document.getElementById("statusText");
+    const updatedText = document.getElementById("updatedText");
+    const grid = document.getElementById("grid");
+    const geoText = document.getElementById("geoText");
+
+    function fetchWithTimeout(url, opts = {}, timeoutMs = 10000) {
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), ms);
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      return fetch(url, { ...opts, signal: ctrl.signal }).finally(() => clearTimeout(timer));
+    }
+
+    async function loadGeo() {
       try {
-        return await fetch(url, { ...opts, signal: ctrl.signal });
-      } finally {
-        clearTimeout(timer);
+        const res = await fetchWithTimeout(`${baseUrl()}/geo`, { cache: "no-store" }, 6000);
+        if (!res.ok) return;
+        const data = await res.json();
+        const g = data.geo || {};
+        state.edgeGeo = g;
+        const parts = [g.city, g.region, g.country].filter(Boolean);
+        geoText.textContent = `边缘定位：${parts.length ? parts.join(", ") : "未知"}`;
+      } catch {
+        geoText.textContent = "边缘定位：静态快照模式";
       }
     }
 
-    function formatErr(e, fallback = "请求失败") {
-      if (!e) return fallback;
-      if (e.name === "AbortError") return "请求超时，请稍后重试";
-      return e.message || fallback;
-    }
-
-    function renderTopics() {
-      const bar = document.getElementById("topicBar");
-      const keys = ["all", ...Object.keys(TOPIC_LABELS).filter((k) => k !== "all")];
-      bar.innerHTML = keys
-        .map(
-          (k) =>
-            `<button class="topic-btn ${state.topic === k ? "active" : ""}" data-topic="${k}">${TOPIC_LABELS[k] || k}</button>`
-        )
+    function buildTopics(items) {
+      const set = new Set(items.map((i) => i.topic).filter(Boolean));
+      const topics = ["all", ...set];
+      topicBar.innerHTML = topics
+        .map((t) => `<button class="topic-btn ${state.topic === t ? "active" : ""}" data-topic="${esc(t)}">${t === "all" ? "全部" : esc(t)}</button>`)
         .join("");
-      bar.querySelectorAll("[data-topic]").forEach((btn) => {
+      topicBar.querySelectorAll("[data-topic]").forEach((btn) => {
         btn.onclick = () => {
           state.topic = btn.dataset.topic;
-          renderTopics();
-          renderArticles();
+          buildTopics(state.items);
+          renderNews();
         };
       });
     }
 
-    function populateGeoSelects() {
-      const cSel = document.getElementById("countrySelect");
-      const aSel = document.getElementById("admin1Select");
-      const citySel = document.getElementById("citySelect");
-
-      cSel.innerHTML =
-        `<option value="">全部国家</option>` +
-        state.countries
-          .map((c) => `<option value="${esc(c.code)}">${esc(c.name || c.code)} (${esc(c.code)})</option>`)
-          .join("");
-      cSel.value = state.country;
-
-      const admin1s = [
-        ...new Set(
-          state.catalog
-            .filter((r) => !state.country || r.country === state.country)
-            .map((r) => r.admin1)
-            .filter(Boolean)
-        ),
-      ];
-      aSel.innerHTML =
-        `<option value="">全部大区/省</option>` +
-        admin1s.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
-      aSel.value = admin1s.includes(state.admin1) ? state.admin1 : "";
-      state.admin1 = aSel.value;
-
-      const cities = [
-        ...new Set(
-          state.catalog
-            .filter(
-              (r) =>
-                (!state.country || r.country === state.country) &&
-                (!state.admin1 || r.admin1 === state.admin1)
-            )
-            .map((r) => r.city)
-            .filter(Boolean)
-        ),
-      ];
-      citySel.innerHTML =
-        `<option value="">全部城市</option>` +
-        cities.map((ct) => `<option value="${esc(ct)}">${esc(ct)}</option>`).join("");
-      citySel.value = cities.includes(state.city) ? state.city : "";
-      state.city = citySel.value;
+    function populateFilters(items) {
+      const fill = (sel, values, current, label) => {
+        const list = [...new Set(values.filter(Boolean))].sort();
+        sel.innerHTML = `<option value="">${label}</option>` + list.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+        sel.value = list.includes(current) ? current : "";
+      };
+      fill(countrySelect, items.map((i) => i.country), state.country, "全部国家");
+      fill(admin1Select, items.map((i) => i.admin1), state.admin1, "全部大区/省");
+      fill(citySelect, items.map((i) => i.city), state.city, "全部城市");
     }
 
-    function filterArticles() {
-      const q = state.query.trim().toLowerCase();
-      const match = (list, { ignoreCity = false, ignoreAdmin1 = false, ignoreCountry = false } = {}) =>
-        list.filter((a) => {
-          if (state.topic !== "all" && a.topic !== state.topic) return false;
-          if (!ignoreCountry && state.country && a.country !== state.country) return false;
-          if (!ignoreAdmin1 && state.admin1 && a.admin1 !== state.admin1) return false;
-          if (!ignoreCity && state.city && a.city !== state.city) return false;
-          if (q) {
-            const hay = `${a.title || ""} ${a.summary || ""} ${a.source || ""}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
+    function renderNews() {
+      const q = state.q.trim().toLowerCase();
+      const filtered = state.items.filter((item) => {
+        if (state.topic !== "all" && item.topic !== state.topic) return false;
+        if (state.country && item.country !== state.country) return false;
+        if (state.admin1 && item.admin1 !== state.admin1) return false;
+        if (state.city && item.city !== state.city) return false;
+        if (q) {
+          const hay = `${item.title || ""} ${item.summary || ""} ${item.source || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
 
-      let rows = match(state.articles);
-      let fallbackNote = "";
-      if (!rows.length && state.city) {
-        rows = match(state.articles, { ignoreCity: true });
-        if (rows.length) fallbackNote = "当前城市暂无直达条目，已回退至同大区/同国";
-      }
-      if (!rows.length && (state.admin1 || state.country)) {
-        rows = match(state.articles, { ignoreCity: true, ignoreAdmin1: true });
-        if (rows.length) fallbackNote = "当前范围暂无匹配，已回退至同国条目";
-      }
-      return { rows, fallbackNote };
-    }
+      statusText.textContent = `显示 ${filtered.length} / ${state.items.length} 条`;
 
-    function renderArticles() {
-      const grid = document.getElementById("grid");
-      const statusText = document.getElementById("statusText");
-      const { rows, fallbackNote } = filterArticles();
-
-      statusText.textContent = fallbackNote
-        ? `显示 ${rows.length} 条 · ${fallbackNote}`
-        : `显示 ${rows.length} / ${state.articles.length} 条`;
-
-      if (!rows.length) {
-        grid.innerHTML = `<div class="empty">没有匹配的新闻，试试切换主题或点击「📍 定位抓取」。</div>`;
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="sub">没有匹配的新闻</div>`;
         return;
       }
 
-      grid.innerHTML = rows
-        .slice(0, 180)
+      grid.innerHTML = filtered
+        .slice(0, 120)
         .map(
-          (a) => `
+          (item) => `
           <article class="card">
-            <h2 class="card-title">
-              <a href="${esc(a.url || "#")}" target="_blank" rel="noopener noreferrer">${esc(a.title)}</a>
-            </h2>
-            ${a.summary ? `<p class="card-summary">${esc(a.summary)}</p>` : ""}
-            <div class="meta">
-              <span class="tag">${esc(TOPIC_LABELS[a.topic] || a.topic || "news")}</span>
-              <span>${esc(a.source || "")}</span>
-              ${a.city ? `<span>· ${esc(a.city)}</span>` : a.country ? `<span>· ${esc(a.country)}</span>` : ""}
+            <h3><a href="${esc(item.url || "#")}" target="_blank" rel="noopener noreferrer">${esc(item.title || "无标题")}</a></h3>
+            <div class="sub">${esc(item.summary || "")}</div>
+            <div class="tags">
+              ${item.topic ? `<span class="tag">${esc(item.topic)}</span>` : ""}
+              ${item.source ? `<span class="tag">${esc(item.source)}</span>` : ""}
+              ${item.country ? `<span class="tag">${esc(item.country)}</span>` : ""}
             </div>
-          </article>`
+          </article>
+        `
         )
         .join("");
     }
 
     async function loadSnapshot() {
-      const statusText = document.getElementById("statusText");
-      statusText.textContent = "正在拉取 latest.json...";
-      const res = await fetchWithTimeout(`./data/latest.json?t=${Date.now()}`, { cache: "no-store" }, 8000);
-      if (!res.ok) throw new Error(`快照读取失败 (${res.status})`);
-      const data = await res.json();
-      state.articles = Array.isArray(data.articles) ? data.articles : [];
-      state.catalog = Array.isArray(data.facets?.admin_catalog) ? data.facets.admin_catalog : [];
-      state.countries = Array.isArray(data.facets?.countries) ? data.facets.countries : [];
-      document.getElementById("updatedText").textContent = data.updated_at
-        ? `快照更新：${data.updated_at}`
-        : "";
-      populateGeoSelects();
-      renderArticles();
-    }
-
-    async function fetchEdgeGeo() {
+      statusText.textContent = "加载中...";
       try {
-        const res = await fetchWithTimeout(`${TRIGGER_WEBHOOK_URL}/geo`, { cache: "no-store" }, 6000);
+        const res = await fetch(`./data/latest.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        if (data?.geo) {
-          state.edgeGeo = data.geo;
-          const loc = [data.geo.city, data.geo.region, data.geo.country].filter(Boolean).join(", ");
-          document.getElementById("geoLabel").textContent = loc ? `边缘定位：${loc}` : "边缘定位已就绪";
-        } else {
-          document.getElementById("geoLabel").textContent = "静态快照模式";
-        }
-      } catch {
-        document.getElementById("geoLabel").textContent = "静态快照模式";
+        state.items = Array.isArray(data.items) ? data.items : [];
+        updatedText.textContent = data.updated_at ? `快照更新：${data.updated_at}` : "";
+        buildTopics(state.items);
+        populateFilters(state.items);
+        renderNews();
+      } catch (err) {
+        statusText.textContent = `快照加载失败：${err.message}`;
       }
     }
 
     async function triggerGeoWorkflow() {
-      const btn = document.getElementById("locateBtn");
-      btn.disabled = true;
-      try {
-        const payload = {
-          manual: Boolean(state.city || state.admin1 || state.country),
-          city: state.city || state.edgeGeo?.city || "",
-          region: state.admin1 || state.edgeGeo?.region || "",
-          country: state.country || state.edgeGeo?.country || "",
-        };
-        const res = await fetchWithTimeout(
-          TRIGGER_WEBHOOK_URL,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
-          },
-          10000
-        );
-        const data = await res.json().catch(() => ({}));
-        alert(res.ok ? "已触发后台定位抓取，约 1–2 分钟后点「刷新快照」" : `触发失败：${data.error || res.status}`);
-      } catch (e) {
-        alert(`请求异常：${formatErr(e)} (${TRIGGER_WEBHOOK_URL})`);
-      } finally {
-        btn.disabled = false;
-      }
+      const payload = {
+        manual: Boolean(state.country || state.city),
+        country: state.country || state.edgeGeo?.country || "FR",
+        region: state.admin1 || state.edgeGeo?.region || "",
+        city: state.city || state.edgeGeo?.city || "",
+      };
+      const res = await fetchWithTimeout(
+        `${baseUrl()}/`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        },
+        10000
+      );
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      alert(`已触发抓取工作流 (${data.workflow || "daily-news.yml"})`);
     }
 
-    // 管理员弹窗逻辑
+    countrySelect.onchange = () => { state.country = countrySelect.value; renderNews(); };
+    admin1Select.onchange = () => { state.admin1 = admin1Select.value; renderNews(); };
+    citySelect.onchange = () => { state.city = citySelect.value; renderNews(); };
+    searchInput.oninput = () => { state.q = searchInput.value; renderNews(); };
+    document.getElementById("refreshBtn").onclick = () => loadSnapshot();
+    document.getElementById("geoTriggerBtn").onclick = () =>
+      triggerGeoWorkflow().catch((e) => alert(`触发失败：${e.message}`));
+
+    // 管理后台（含状态标签、模糊候选提示、重试解析与 409 去重确认）
     (() => {
+      const TOKEN_KEY = "dn_admin_token";
       const modal = document.getElementById("adminModal");
       const loginBox = document.getElementById("adminLoginBox");
       const panelBox = document.getElementById("adminPanelBox");
@@ -528,64 +340,111 @@
       const getToken = () => sessionStorage.getItem(TOKEN_KEY) || "";
       const setToken = (t) => (t ? sessionStorage.setItem(TOKEN_KEY, t) : sessionStorage.removeItem(TOKEN_KEY));
 
+      const STATUS_META = {
+        pending: { label: "待解析", canRetry: true },
+        dispatch_failed: { label: "派发失败", canRetry: true },
+        active: { label: "生效中", canRetry: false },
+        disabled: { label: "已停用", canRetry: false },
+        invalid: { label: "解析失败", canRetry: true },
+        duplicate_review: { label: "待合并确认", canRetry: false },
+      };
+
+      function parseFuzzyCandidates(row) {
+        try {
+          const cfg = typeof row.config_json === "string" ? JSON.parse(row.config_json) : (row.config_json || {});
+          return Array.isArray(cfg.fuzzy_candidates) ? cfg.fuzzy_candidates : [];
+        } catch {
+          return [];
+        }
+      }
+
       async function api(path, opts = {}) {
         const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
         const t = getToken();
         if (t) headers.Authorization = `Bearer ${t}`;
-        let res;
-        try {
-          res = await fetchWithTimeout(`${TRIGGER_WEBHOOK_URL}${path}`, { ...opts, headers }, 10000);
-        } catch (e) {
-          throw new Error(`${formatErr(e)} (${TRIGGER_WEBHOOK_URL}${path})`);
-        }
+        const res = await fetch(`${baseUrl()}${path}`, { ...opts, headers });
         const data = await res.json().catch(() => ({}));
-        if (res.status === 401) {
+        if (res.status === 401 && path !== "/admin/login") {
           setToken("");
           syncView();
           throw new Error("登录已过期，请重新登录");
         }
-        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        if (!res.ok) {
+          const err = new Error(data.error || `HTTP ${res.status}`);
+          err.status = res.status;
+          err.data = data;
+          throw err;
+        }
         return data;
       }
 
-      async function loadSources() {
-        listEl.innerHTML = `<div class="sub">加载 D1 源列表中...</div>`;
+      async function retrySource(id) {
+        msgEl.textContent = `正在重新派发解析：${id}...`;
+        const data = await api(`/admin/sources/${encodeURIComponent(id)}/retry`, { method: "POST" });
+        msgEl.textContent = data.warning || `已重新派发解析 (${data.status || "pending"})`;
+        await loadAdminSources();
+      }
+
+      async function loadAdminSources() {
+        listEl.innerHTML = `<div class="sub">加载中...</div>`;
         const data = await api("/admin/sources");
-        const rows = Array.isArray(data.sources) ? data.sources : [];
+        const rows = data.sources || [];
+
         listEl.innerHTML =
           rows
-            .map(
-              (s) => `
-              <div class="source-row">
-                <div style="min-width:0;">
-                  <div style="font-weight:600;font-size:13px;">
-                    ${esc(s.name)} <span class="tag">${esc(s.topic)}</span> <span class="tag">${esc(s.status)}</span>
+            .map((s) => {
+              const meta = STATUS_META[s.status] || { label: s.status || "未知", canRetry: false };
+              const candidates = parseFuzzyCandidates(s);
+              const candidateHtml = candidates.length
+                ? `<div class="sub" style="margin-top:4px;">疑似已有源：${candidates
+                    .slice(0, 3)
+                    .map((c) => `${esc(c.name || c.id)} (${esc(c.status || "")}, ${Math.round((c.score || 0) * 100)}%)`)
+                    .join("、")}</div>`
+                : "";
+
+              const toggleStatus = s.status === "active" ? "disabled" : "active";
+              const toggleText = s.status === "active" ? "停用" : "启用";
+
+              return `
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px;">
+                  <div style="min-width:0;">
+                    <div style="font-weight:600;font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                      <span>${esc(s.name || s.id)}</span>
+                      ${s.topic ? `<span class="tag">${esc(s.topic)}</span>` : ""}
+                      ${s.country ? `<span class="tag">${esc(s.country)}</span>` : ""}
+                      <span class="tag" data-status="${esc(s.status)}">${esc(meta.label)}</span>
+                    </div>
+                    <div class="sub" style="word-break:break-all;">${esc(s.url || s.id)}</div>
+                    ${candidateHtml}
                   </div>
-                  <div class="url">${esc(s.url)}</div>
+                  <div style="display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;">
+                    ${meta.canRetry ? `<button data-retry="${esc(s.id)}">重试解析</button>` : ""}
+                    <button data-toggle="${esc(s.id)}" data-status="${toggleStatus}">${toggleText}</button>
+                    <button data-del="${esc(s.id)}">删除</button>
+                  </div>
                 </div>
-                <div style="display:flex;gap:6px;flex-shrink:0;">
-                  <button data-toggle="${esc(s.id)}" data-status="${s.status === "active" ? "disabled" : "active"}">
-                    ${s.status === "active" ? "停用" : "启用"}
-                  </button>
-                  <button class="danger" data-del="${esc(s.id)}">删除</button>
-                </div>
-              </div>`
-            )
+              `;
+            })
             .join("") || `<div class="sub">暂无数据库源</div>`;
 
-        listEl.querySelectorAll("[data-toggle]").forEach((b) => {
-          b.onclick = async () => {
-            await api(`/admin/sources/${encodeURIComponent(b.dataset.toggle)}`, {
+        listEl.querySelectorAll("[data-retry]").forEach((btn) => {
+          btn.onclick = () => retrySource(btn.dataset.retry).catch((e) => (msgEl.textContent = e.message));
+        });
+
+        listEl.querySelectorAll("[data-toggle]").forEach((btn) => {
+          btn.onclick = async () => {
+            await api(`/admin/sources/${encodeURIComponent(btn.dataset.toggle)}`, {
               method: "PATCH",
-              body: JSON.stringify({ status: b.dataset.status }),
+              body: JSON.stringify({ status: btn.dataset.status }),
             });
-            loadSources();
+            await loadAdminSources();
           };
         });
-        listEl.querySelectorAll("[data-del]").forEach((b) => {
-          b.onclick = async () => {
-            await api(`/admin/sources/${encodeURIComponent(b.dataset.del)}`, { method: "DELETE" });
-            loadSources();
+
+        listEl.querySelectorAll("[data-del]").forEach((btn) => {
+          btn.onclick = async () => {
+            await api(`/admin/sources/${encodeURIComponent(btn.dataset.del)}`, { method: "DELETE" });
+            await loadAdminSources();
           };
         });
       }
@@ -595,7 +454,7 @@
         loginBox.style.display = authed ? "none" : "grid";
         panelBox.style.display = authed ? "block" : "none";
         logoutBtn.style.display = authed ? "inline-block" : "none";
-        if (authed) loadSources().catch((e) => (msgEl.textContent = formatErr(e)));
+        if (authed) loadAdminSources().catch((e) => (msgEl.textContent = e.message));
       }
 
       document.getElementById("adminBtn").onclick = () => {
@@ -624,67 +483,54 @@
           msgEl.textContent = "登录成功";
           syncView();
         } catch (e) {
-          alert(formatErr(e));
+          alert(e.message);
         }
       };
 
       document.getElementById("srcAddBtn").onclick = async () => {
         const input = document.getElementById("srcInput").value.trim();
         if (!input) return;
+        const topic = document.getElementById("srcTopic").value.trim();
+        const country = document.getElementById("srcCountry").value.trim() || "FR";
+
         try {
-          await api("/admin/sources/enqueue", {
+          const data = await api("/admin/sources/enqueue", {
             method: "POST",
-            body: JSON.stringify({
-              input,
-              topic: document.getElementById("srcTopic").value.trim(),
-              country: document.getElementById("srcCountry").value.trim() || "FR",
-            }),
+            body: JSON.stringify({ input, topic, country }),
           });
           document.getElementById("srcInput").value = "";
-          msgEl.textContent = "已派发后台自动补全并同步 D1（约 30–90 秒后刷新列表可见）";
-          setTimeout(() => loadSources().catch(() => {}), 4000);
+          const hints = (data.fuzzy_candidates || [])
+            .slice(0, 2)
+            .map((c) => `${c.name || c.id}(${Math.round((c.score || 0) * 100)}%)`)
+            .join("、");
+          msgEl.textContent =
+            data.warning ||
+            `已写入待解析记录 (${data.source_id})，后台正在检索解析${hints ? `；模糊候选：${hints}` : ""}`;
+          await loadAdminSources();
         } catch (e) {
-          msgEl.textContent = formatErr(e);
+          if (e.status === 409 && e.data?.existing) {
+            const ex = e.data.existing;
+            const ok = confirm(`检测到已存在相同源「${ex.name || ex.id}」（状态：${ex.status}），是否仍要强制入队？`);
+            if (!ok) {
+              msgEl.textContent = `已取消：复用现有源 ${ex.name || ex.id}`;
+              return;
+            }
+            const forced = await api("/admin/sources/enqueue", {
+              method: "POST",
+              body: JSON.stringify({ input, topic, country, force: true }),
+            });
+            document.getElementById("srcInput").value = "";
+            msgEl.textContent = forced.warning || `已强制写入待解析记录 (${forced.source_id})`;
+            await loadAdminSources();
+            return;
+          }
+          msgEl.textContent = e.message;
         }
       };
     })();
 
-    document.getElementById("countrySelect").onchange = (e) => {
-      state.country = e.target.value;
-      state.admin1 = "";
-      state.city = "";
-      populateGeoSelects();
-      renderArticles();
-    };
-    document.getElementById("admin1Select").onchange = (e) => {
-      state.admin1 = e.target.value;
-      state.city = "";
-      populateGeoSelects();
-      renderArticles();
-    };
-    document.getElementById("citySelect").onchange = (e) => {
-      state.city = e.target.value;
-      renderArticles();
-    };
-    document.getElementById("searchInput").oninput = (e) => {
-      state.query = e.target.value;
-      renderArticles();
-    };
-    document.getElementById("refreshBtn").onclick = () =>
-      loadSnapshot().catch((e) => {
-        const msg = formatErr(e, "刷新失败");
-        document.getElementById("statusText").textContent = msg;
-        alert(msg);
-      });
-    document.getElementById("locateBtn").onclick = triggerGeoWorkflow;
-
-    renderTopics();
-    loadSnapshot().catch((e) => {
-      const msg = formatErr(e, "加载失败");
-      document.getElementById("statusText").textContent = msg;
-      document.getElementById("grid").innerHTML = `<div class="empty">${esc(msg)}</div>`;
-    });
-    fetchEdgeGeo();
+    loadGeo();
+    loadSnapshot();
   </script>
 </body>
 </html>
