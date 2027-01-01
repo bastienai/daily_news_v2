@@ -86,10 +86,10 @@
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Draguignan",
       "country": "FR",
-      "expires_at": 1798813935,
+      "expires_at": 1798813998,
       "fail_count": 0,
       "last_count": 15,
-      "last_fetched_at": 1798792335,
+      "last_fetched_at": 1798792398,
       "topic": "finance"
     },
     "dyn-2336c948a19a": {
@@ -126,20 +126,20 @@
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Draguignan",
       "country": "FR",
-      "expires_at": 1798813935,
+      "expires_at": 1798813998,
       "fail_count": 0,
       "last_count": 15,
-      "last_fetched_at": 1798792335,
+      "last_fetched_at": 1798792398,
       "topic": "weather"
     },
     "dyn-2ff1c88fcbfc": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Draguignan",
       "country": "FR",
-      "expires_at": 1798813935,
+      "expires_at": 1798813998,
       "fail_count": 0,
       "last_count": 15,
-      "last_fetched_at": 1798792335,
+      "last_fetched_at": 1798792398,
       "topic": "breaking"
     },
     "dyn-35dfc5433769": {
@@ -236,10 +236,10 @@
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Draguignan",
       "country": "FR",
-      "expires_at": 1798813935,
+      "expires_at": 1798813998,
       "fail_count": 0,
       "last_count": 15,
-      "last_fetched_at": 1798792335,
+      "last_fetched_at": 1798792398,
       "topic": "food"
     },
     "dyn-45b49835c073": {
@@ -306,10 +306,10 @@
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Draguignan",
       "country": "FR",
-      "expires_at": 1798813935,
+      "expires_at": 1798813998,
       "fail_count": 0,
       "last_count": 15,
-      "last_fetched_at": 1798792335,
+      "last_fetched_at": 1798792398,
       "topic": "shopping"
     },
     "dyn-57845bc8686b": {
@@ -396,20 +396,20 @@
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Draguignan",
       "country": "FR",
-      "expires_at": 1798813935,
+      "expires_at": 1798813998,
       "fail_count": 0,
       "last_count": 15,
-      "last_fetched_at": 1798792335,
+      "last_fetched_at": 1798792398,
       "topic": "tech"
     },
     "dyn-6b6bb5695bc5": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Draguignan",
       "country": "FR",
-      "expires_at": 1798813935,
+      "expires_at": 1798813998,
       "fail_count": 0,
       "last_count": 15,
-      "last_fetched_at": 1798792335,
+      "last_fetched_at": 1798792398,
       "topic": "ai"
     },
     "dyn-715401ef344a": {
@@ -486,20 +486,20 @@
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Draguignan",
       "country": "FR",
-      "expires_at": 1798813935,
+      "expires_at": 1798813998,
       "fail_count": 0,
       "last_count": 15,
-      "last_fetched_at": 1798792335,
+      "last_fetched_at": 1798792398,
       "topic": "music"
     },
     "dyn-9549116d8ab5": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Draguignan",
       "country": "FR",
-      "expires_at": 1798813935,
+      "expires_at": 1798813998,
       "fail_count": 0,
       "last_count": 15,
-      "last_fetched_at": 1798792335,
+      "last_fetched_at": 1798792398,
       "topic": "travel"
     },
     "dyn-96e450fe106f": {
@@ -646,10 +646,10 @@
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Draguignan",
       "country": "FR",
-      "expires_at": 1798813935,
+      "expires_at": 1798813998,
       "fail_count": 0,
       "last_count": 15,
-      "last_fetched_at": 1798792335,
+      "last_fetched_at": 1798792398,
       "topic": "movies_tv"
     },
     "dyn-c3afe703e2c0": {
@@ -696,10 +696,10 @@
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Draguignan",
       "country": "FR",
-      "expires_at": 1798813935,
+      "expires_at": 1798813998,
       "fail_count": 0,
       "last_count": 14,
-      "last_fetched_at": 1798792335,
+      "last_fetched_at": 1798792398,
       "topic": "stocks"
     },
     "dyn-ccda4368d608": {
@@ -776,14 +776,14 @@
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Draguignan",
       "country": "FR",
-      "expires_at": 1798813935,
+      "expires_at": 1798813998,
       "fail_count": 0,
       "last_count": 15,
-      "last_fetched_at": 1798792335,
+      "last_fetched_at": 1798792398,
       "topic": "local"
     }
   },
-  "last_run_at": "2027-01-01T08:32:16Z",
+  "last_run_at": "2027-01-01T08:33:19Z",
   "ttl_seconds": 21600,
   "version": 1
 }
