@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "batch_size": 30,
+  "ttl_seconds": 21600,
+  "cursor": 0,
+  "last_run_at": null,
+  "entries": {}
+}
