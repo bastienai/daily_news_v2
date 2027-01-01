@@ -2,21 +2,25 @@ name: Daily News Digest
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "0 * * * *"
   workflow_dispatch:
     inputs:
       city:
-        description: "Detected local city"
+        description: "Detected or focused city"
         required: false
         default: ""
       region:
-        description: "Detected region/admin1"
+        description: "Detected or focused admin1/region"
         required: false
         default: ""
       country:
-        description: "Detected ISO country code"
+        description: "ISO country code"
         required: false
         default: ""
+
+concurrency:
+  group: daily-news-update
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -24,6 +28,7 @@ permissions:
 jobs:
   update-news:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -33,7 +38,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch, summarize & translate news
+      - name: Syntax check
+        run: python -m py_compile scripts/geo_sources.py scripts/fetch_and_summarize.py
+
+      - name: Fetch batched news & merge cache
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
@@ -41,14 +49,13 @@ jobs:
           LOCAL_CITY_QUERY: ${{ inputs.city }}
           LOCAL_REGION_QUERY: ${{ inputs.region }}
           LOCAL_COUNTRY_QUERY: ${{ inputs.country }}
-        run: |
-          python scripts/fetch_and_summarize.py
+        run: python scripts/fetch_and_summarize.py
 
-      - name: Commit updated data and dynamic sources
+      - name: Commit data & ledger
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data config/dynamic_sources.json
-          git diff --staged --quiet || git commit -m "chore: update daily news & dynamic sources"
+          git add docs/data config/dynamic_sources.json config/fetch_ledger.json
+          git diff --staged --quiet || git commit -m "chore: update batched news digest & ledger"
           git pull --rebase --autostash origin main
           git push
