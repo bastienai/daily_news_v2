@@ -1,0 +1,82 @@
+{
+  "ai": {
+    "seeds": ["venturebeat.com", "huggingface.co", "01net.com", "techcrunch.com"],
+    "active": ["venturebeat.com", "huggingface.co", "01net.com", "techcrunch.com"],
+    "candidates": [],
+    "scores": {},
+    "health": {},
+    "updated_at": null
+  },
+  "finance": {
+    "seeds": ["reuters.com", "lesechos.fr", "cnbc.com", "ft.com"],
+    "active": ["reuters.com", "lesechos.fr", "cnbc.com", "ft.com"],
+    "candidates": [],
+    "scores": {},
+    "health": {},
+    "updated_at": null
+  },
+  "food": {
+    "seeds": ["eater.com", "guide.michelin.com", "marmiton.org", "750g.com"],
+    "active": ["eater.com", "guide.michelin.com", "marmiton.org", "750g.com"],
+    "candidates": [],
+    "scores": {},
+    "health": {},
+    "updated_at": null
+  },
+  "movies_tv": {
+    "seeds": ["allocine.fr", "imdb.com", "variety.com", "hollywoodreporter.com"],
+    "active": ["allocine.fr", "imdb.com", "variety.com", "hollywoodreporter.com"],
+    "candidates": [],
+    "scores": {},
+    "health": {},
+    "updated_at": null
+  },
+  "music": {
+    "seeds": ["billboard.com", "rollingstone.com", "pitchfork.com", "lesinrocks.com"],
+    "active": ["billboard.com", "rollingstone.com", "pitchfork.com", "lesinrocks.com"],
+    "candidates": [],
+    "scores": {},
+    "health": {},
+    "updated_at": null
+  },
+  "shopping": {
+    "seeds": ["wirecutter.com", "dealabs.com", "rtings.com", "quechoisir.org"],
+    "active": ["wirecutter.com", "dealabs.com", "rtings.com", "quechoisir.org"],
+    "candidates": [],
+    "scores": {},
+    "health": {},
+    "updated_at": null
+  },
+  "stocks": {
+    "seeds": ["finance.yahoo.com", "marketwatch.com", "boursorama.com", "investing.com"],
+    "active": ["finance.yahoo.com", "marketwatch.com", "boursorama.com", "investing.com"],
+    "candidates": [],
+    "scores": {},
+    "health": {},
+    "updated_at": null
+  },
+  "tech": {
+    "seeds": ["theverge.com", "arstechnica.com", "techcrunch.com", "numerama.com"],
+    "active": ["theverge.com", "arstechnica.com", "techcrunch.com", "numerama.com"],
+    "candidates": [],
+    "scores": {},
+    "health": {},
+    "updated_at": null
+  },
+  "travel": {
+    "seeds": ["lonelyplanet.com", "cntraveler.com", "lechotouristique.com", "skift.com"],
+    "active": ["lonelyplanet.com", "cntraveler.com", "lechotouristique.com", "skift.com"],
+    "candidates": [],
+    "scores": {},
+    "health": {},
+    "updated_at": null
+  },
+  "weather": {
+    "seeds": ["meteofrance.com", "accuweather.com", "weather.com", "ecmwf.int"],
+    "active": ["meteofrance.com", "accuweather.com", "weather.com", "ecmwf.int"],
+    "candidates": [],
+    "scores": {},
+    "health": {},
+    "updated_at": null
+  }
+}
