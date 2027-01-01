@@ -1,8 +1,309 @@
 {
-  "version": 1,
   "batch_size": 30,
-  "ttl_seconds": 21600,
   "cursor": 0,
-  "last_run_at": null,
-  "entries": {}
+  "entries": {
+    "dyn-05e4e273f551": {
+      "admin1": "Canary Islands",
+      "city": "Las Palmas",
+      "country": "ES",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-0ec6ac761bd3": {
+      "admin1": "Lazio",
+      "city": "Rome",
+      "country": "IT",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-130ba39bd2bf": {
+      "admin1": "Catalonia",
+      "city": "Barcelona",
+      "country": "ES",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-15f51d99b8b1": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 8,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-19d04e3344b5": {
+      "admin1": "Hauts-de-France",
+      "city": "Lille",
+      "country": "FR",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 8,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-2511f3a0b137": {
+      "admin1": "Basque Country",
+      "city": "Bilbao",
+      "country": "ES",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-281fcdc471f2": {
+      "admin1": "Île-de-France",
+      "city": "Paris",
+      "country": "FR",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 8,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-3b7da02530fe": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Marseille",
+      "country": "FR",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 8,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-3c6b08d9f897": {
+      "admin1": "Auvergne-Rhône-Alpes",
+      "city": "Lyon",
+      "country": "FR",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 8,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-416e342e7dd6": {
+      "admin1": "Grand Est",
+      "city": "Strasbourg",
+      "country": "FR",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 8,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-4fc6f3669769": {
+      "admin1": "Andalusia",
+      "city": "Málaga",
+      "country": "ES",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-530a43261ffa": {
+      "admin1": "Apulia",
+      "city": "Bari",
+      "country": "IT",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-57845bc8686b": {
+      "admin1": "Liguria",
+      "city": "Genoa",
+      "country": "IT",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-583f29833685": {
+      "admin1": "Lombardy",
+      "city": "Milan",
+      "country": "IT",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-5ad4eb87774a": {
+      "admin1": "Campania",
+      "city": "Naples",
+      "country": "IT",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-5d606a1f42e0": {
+      "admin1": "Pays de la Loire",
+      "city": "Nantes",
+      "country": "FR",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 8,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-715401ef344a": {
+      "admin1": "Andalusia",
+      "city": "Seville",
+      "country": "ES",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-71ce15c48444": {
+      "admin1": "Castile and León",
+      "city": "Valladolid",
+      "country": "ES",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-7ad0f1ac7a70": {
+      "admin1": "Region of Murcia",
+      "city": "Murcia",
+      "country": "ES",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-7fafc1b1b8ba": {
+      "admin1": "Aragon",
+      "city": "Zaragoza",
+      "country": "ES",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-995e670eb25e": {
+      "admin1": "Valencian Community",
+      "city": "Valencia",
+      "country": "ES",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-9ad236075173": {
+      "admin1": "Piedmont",
+      "city": "Turin",
+      "country": "IT",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-b6028cc63d27": {
+      "admin1": "Occitanie",
+      "city": "Toulouse",
+      "country": "FR",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 8,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-c0a1670688b2": {
+      "admin1": "Emilia-Romagna",
+      "city": "Bologna",
+      "country": "IT",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-c54465ada891": {
+      "admin1": "Nouvelle-Aquitaine",
+      "city": "Bordeaux",
+      "country": "FR",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 8,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-ccda4368d608": {
+      "admin1": "Community of Madrid",
+      "city": "Madrid",
+      "country": "ES",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-e4a092f82ea5": {
+      "admin1": "Occitanie",
+      "city": "Montpellier",
+      "country": "FR",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 8,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-f08410f62e38": {
+      "admin1": "Sicily",
+      "city": "Palermo",
+      "country": "IT",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-f5416a1e10bb": {
+      "admin1": "Sicily",
+      "city": "Catania",
+      "country": "IT",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-f82902d41544": {
+      "admin1": "Tuscany",
+      "city": "Florence",
+      "country": "IT",
+      "expires_at": 1798813184,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798791584,
+      "topic": "local"
+    }
+  },
+  "last_run_at": "2027-01-01T08:19:46Z",
+  "ttl_seconds": 21600,
+  "version": 1
 }
