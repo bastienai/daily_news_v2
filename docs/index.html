@@ -9,7 +9,7 @@
     body.dark { --bg:#0b1020; --card:#12192c; --text:#f3f4f6; --muted:#9ca3af; --border:#24304d; --accent:#3b82f6; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); }
-    .wrap { max-width:920px; margin:0 auto; padding:20px 16px 48px; }
+    .wrap { max-width:960px; margin:0 auto; padding:20px 16px 48px; }
     .meta { color:var(--muted); font-size:14px; margin:4px 0; }
     .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
     button, input, select {
@@ -18,7 +18,7 @@
     }
     button { cursor:pointer; }
     button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
-    .filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; margin-bottom:16px; }
+    .filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin-bottom:16px; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:12px; }
     .card h3 { margin:0 0 8px; font-size:18px; line-height:1.35; }
     .card h3 a { color:inherit; text-decoration:none; }
@@ -58,6 +58,7 @@
     const TRIGGER_WEBHOOK_URL = "https://daily-news-trigger.yantao-duan.workers.dev";
     const STORAGE_FAV = "daily_news_favs_v1";
     const STORAGE_DARK = "daily_news_dark_v1";
+    const STORAGE_GEO_OVERRIDE = "daily_news_geo_override_v1";
 
     let dataset = { articles: [], facets: {} };
     let geo = { city: "", region: "", country: "" };
@@ -74,69 +75,91 @@
       document.getElementById("darkBtn").textContent = isDark ? "☀️ Light" : "🌙 Dark";
     }
 
+    function setGeoDisplay(sourceLabel) {
+      const txt = [geo.city, geo.region, geo.country].filter(Boolean).join(" · ");
+      document.getElementById("geoLine").textContent = txt ? `Local IP (${sourceLabel}): ${txt}` : "Local IP: unavailable";
+    }
+
     async function detectGeo() {
-      try {
-        const res = await fetch("https://ipapi.co/json/");
-        if (!res.ok) throw new Error("geo failed");
-        const j = await res.json();
-        geo = {
-          city: j.city || "",
-          region: j.region || "",
-          country: j.country_code || ""
-        };
-        document.getElementById("geoLine").textContent =
-          `Local IP: ${[geo.city, geo.region, geo.country].filter(Boolean).join(" · ")}`;
-      } catch {
-        document.getElementById("geoLine").textContent = "Local IP: unavailable";
+      const saved = JSON.parse(localStorage.getItem(STORAGE_GEO_OVERRIDE) || "null");
+      if (saved && (saved.city || saved.country)) {
+        geo = saved;
+        setGeoDisplay("manual");
+        return;
       }
+      const providers = [
+        { url: "https://ipwho.is/", map: j => j.success ? ({ city: j.city, region: j.region, country: j.country_code }) : null },
+        { url: "https://ipapi.co/json/", map: j => ({ city: j.city, region: j.region, country: j.country_code }) },
+      ];
+      for (const p of providers) {
+        try {
+          const res = await fetch(p.url, { cache: "no-store" });
+          if (!res.ok) continue;
+          const mapped = p.map(await res.json());
+          if (mapped && (mapped.city || mapped.country)) {
+            geo = { city: mapped.city || "", region: mapped.region || "", country: mapped.country || "" };
+            setGeoDisplay("ip");
+            return;
+          }
+        } catch {}
+      }
+      setGeoDisplay("fallback");
     }
 
     function populateFilters() {
       const articles = dataset.articles || [];
       const facets = dataset.facets || {};
+      const catalog = facets.city_catalog || [];
 
       const regionSel = document.getElementById("regionFilter");
       const citySel = document.getElementById("cityFilter");
       const topicSel = document.getElementById("topicFilter");
       const langSel = document.getElementById("langFilter");
 
-      const prevRegion = regionSel.value;
-      const prevCity = citySel.value;
-      const prevTopic = topicSel.value;
-      const prevLang = langSel.value;
+      const prev = {
+        region: regionSel.value,
+        city: citySel.value,
+        topic: topicSel.value,
+        lang: langSel.value,
+      };
 
-      const regions = (facets.regions && facets.regions.length)
-        ? facets.regions
-        : [...new Set(articles.map(a => a.region).filter(Boolean))].sort();
+      const regions = [...new Set([
+        ...(facets.regions || []),
+        ...articles.map(a => a.region).filter(Boolean),
+      ])].sort();
 
-      const baseCities = (facets.cities && facets.cities.length)
-        ? facets.cities
-        : [...new Set(articles.map(a => a.city).filter(Boolean))].sort();
+      let cities = [...new Set([
+        ...(facets.cities || []),
+        ...articles.map(a => a.city).filter(Boolean),
+        geo.city,
+      ].filter(Boolean))];
 
-      const cities = prevRegion
-        ? [...new Set(articles.filter(a => a.region === prevRegion && a.city).map(a => a.city))].sort()
-        : baseCities;
+      if (prev.region && catalog.length) {
+        const byRegion = catalog.filter(c => c.region === prev.region).map(c => c.city);
+        const inArticles = articles.filter(a => a.region === prev.region && a.city).map(a => a.city);
+        const merged = [...new Set([...byRegion, ...inArticles])];
+        if (merged.length) cities = merged;
+      }
+      cities.sort();
 
-      const topics = (facets.topics && facets.topics.length)
-        ? facets.topics
-        : [...new Set(articles.map(a => a.topic).filter(Boolean))].sort();
-
-      const langs = (facets.languages && facets.languages.length)
-        ? facets.languages
-        : [...new Set(articles.map(a => a.lang).filter(Boolean))].sort();
+      const defaultTopics = ["breaking","tech","ai","finance","stocks","movies_tv","music","travel","food","shopping","weather","local"];
+      const topics = [...new Set([...defaultTopics, ...(facets.topics || []), ...articles.map(a => a.topic).filter(Boolean)])];
+      const langs = [...new Set([...(facets.languages || []), ...articles.map(a => a.lang).filter(Boolean)])].sort();
 
       regionSel.disabled = false;
       citySel.disabled = false;
+      topicSel.disabled = false;
+      langSel.disabled = false;
 
       regionSel.innerHTML = `<option value="">All regions</option>` + regions.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
       citySel.innerHTML = `<option value="">All cities</option>` + cities.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
       topicSel.innerHTML = `<option value="">All topics</option>` + topics.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
       langSel.innerHTML = `<option value="">All languages</option>` + langs.map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join("");
 
-      regionSel.value = regions.includes(prevRegion) ? prevRegion : "";
-      citySel.value = cities.includes(prevCity) ? prevCity : "";
-      topicSel.value = topics.includes(prevTopic) ? prevTopic : "";
-      langSel.value = langs.includes(prevLang) ? prevLang : "";
+      regionSel.value = regions.includes(prev.region) ? prev.region : "";
+      citySel.value = cities.includes(prev.city) ? prev.city : "";
+      topicSel.value = topics.includes(prev.topic) ? prev.topic : "";
+      langSel.value = langs.includes(prev.lang) ? prev.lang : "";
     }
 
     function render() {
@@ -154,7 +177,7 @@
         if (topic && a.topic !== topic) return false;
         if (lang && a.lang !== lang) return false;
         if (q) {
-          const hay = `${a.title || ""} ${a.summary || ""} ${a.source || ""} ${a.city || ""} ${a.region || ""}`.toLowerCase();
+          const hay = `${a.title || ""} ${a.summary || ""} ${a.source || ""} ${a.city || ""} ${a.region || ""} ${a.topic || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -185,6 +208,7 @@
             <div class="foot">
               <span>${escapeHtml(a.source || "")} · ${escapeHtml(a.published_at || "")}</span>
               <div class="tags">
+                ${a.topic ? `<span class="tag">${escapeHtml(a.topic)}</span>` : ""}
                 ${a.region ? `<span class="tag">${escapeHtml(a.region)}</span>` : ""}
                 ${a.city ? `<span class="tag">${escapeHtml(a.city)}</span>` : ""}
                 ${a.lang ? `<span class="tag">${escapeHtml(a.lang.toUpperCase())}</span>` : ""}
@@ -220,15 +244,19 @@
       const btn = document.getElementById("updateBtn");
       btn.disabled = true;
       document.getElementById("statusLine").textContent = "Workflow triggered. Polling for new data...";
-
       try {
         const res = await fetch(TRIGGER_WEBHOOK_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(geo)
+          body: JSON.stringify(geo),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
+        const payload = await res.json().catch(() => ({}));
+        if (payload.geo && (payload.geo.city || payload.geo.country)) {
+          geo = { ...geo, ...payload.geo };
+          setGeoDisplay("worker");
+          populateFilters();
+        }
         for (let i = 0; i < 24; i++) {
           await new Promise(r => setTimeout(r, 5000));
           const nextUpdated = await loadData();
@@ -258,14 +286,12 @@
     });
 
     ["searchInput", "regionFilter", "cityFilter", "topicFilter", "langFilter"].forEach(id => {
-      document.getElementById(id).addEventListener("input", () => {
+      const handler = () => {
         if (id === "regionFilter") populateFilters();
         render();
-      });
-      document.getElementById(id).addEventListener("change", () => {
-        if (id === "regionFilter") populateFilters();
-        render();
-      });
+      };
+      document.getElementById(id).addEventListener("input", handler);
+      document.getElementById(id).addEventListener("change", handler);
     });
 
     applyTheme();
