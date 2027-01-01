@@ -2,12 +2,19 @@ import concurrent.futures
 import datetime as dt
 import json
 import os
+import sys
 import time
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.dirname(SCRIPT_DIR)
+for _p in (ROOT_DIR, SCRIPT_DIR):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 from connectors import fetch_with_fallback, fingerprint
 from d1_client import fetch_active_sources_from_d1, sync_ledger_to_d1
 from geo_sources import (
-    ROOT_DIR,
+    ROOT_DIR as GEO_ROOT_DIR,
     TOPICS,
     build_mode_plan,
     get_admin_catalog,
@@ -15,9 +22,9 @@ from geo_sources import (
     save_dynamic_state,
 )
 
-LEDGER_PATH = os.path.join(ROOT_DIR, "config", "fetch_ledger.json")
-EXT_PATH = os.path.join(ROOT_DIR, "config", "external_sources.json")
-DATA_DIR = os.path.join(ROOT_DIR, "docs", "data")
+LEDGER_PATH = os.path.join(GEO_ROOT_DIR, "config", "fetch_ledger.json")
+EXT_PATH = os.path.join(GEO_ROOT_DIR, "config", "external_sources.json")
+DATA_DIR = os.path.join(GEO_ROOT_DIR, "docs", "data")
 HISTORY_DIR = os.path.join(DATA_DIR, "history")
 LATEST_PATH = os.path.join(DATA_DIR, "latest.json")
 
