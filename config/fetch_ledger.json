@@ -82,6 +82,16 @@
       "last_fetched_at": 1798791584,
       "topic": "local"
     },
+    "dyn-22e3416d6095": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "expires_at": 1798813935,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792335,
+      "topic": "finance"
+    },
     "dyn-2336c948a19a": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Nice",
@@ -111,6 +121,26 @@
       "last_count": 8,
       "last_fetched_at": 1798791584,
       "topic": "local"
+    },
+    "dyn-2e2bb4bdfe0c": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "expires_at": 1798813935,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792335,
+      "topic": "weather"
+    },
+    "dyn-2ff1c88fcbfc": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "expires_at": 1798813935,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792335,
+      "topic": "breaking"
     },
     "dyn-35dfc5433769": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -202,6 +232,16 @@
       "last_fetched_at": 1798792293,
       "topic": "weather"
     },
+    "dyn-439e887b45e2": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "expires_at": 1798813935,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792335,
+      "topic": "food"
+    },
     "dyn-45b49835c073": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Aix-en-Provence",
@@ -261,6 +301,16 @@
       "last_count": 6,
       "last_fetched_at": 1798791584,
       "topic": "local"
+    },
+    "dyn-54c868e6e8f8": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "expires_at": 1798813935,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792335,
+      "topic": "shopping"
     },
     "dyn-57845bc8686b": {
       "admin1": "Liguria",
@@ -342,6 +392,26 @@
       "last_fetched_at": 1798792293,
       "topic": "finance"
     },
+    "dyn-6b1d90e3225f": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "expires_at": 1798813935,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792335,
+      "topic": "tech"
+    },
+    "dyn-6b6bb5695bc5": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "expires_at": 1798813935,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792335,
+      "topic": "ai"
+    },
     "dyn-715401ef344a": {
       "admin1": "Andalusia",
       "city": "Seville",
@@ -411,6 +481,26 @@
       "last_count": 15,
       "last_fetched_at": 1798792256,
       "topic": "stocks"
+    },
+    "dyn-944103568e12": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "expires_at": 1798813935,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792335,
+      "topic": "music"
+    },
+    "dyn-9549116d8ab5": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "expires_at": 1798813935,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792335,
+      "topic": "travel"
     },
     "dyn-96e450fe106f": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -552,6 +642,16 @@
       "last_fetched_at": 1798791584,
       "topic": "local"
     },
+    "dyn-c0d8fe184751": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "expires_at": 1798813935,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792335,
+      "topic": "movies_tv"
+    },
     "dyn-c3afe703e2c0": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Aix-en-Provence",
@@ -591,6 +691,16 @@
       "last_count": 15,
       "last_fetched_at": 1798792293,
       "topic": "ai"
+    },
+    "dyn-c685e1b677b9": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "expires_at": 1798813935,
+      "fail_count": 0,
+      "last_count": 14,
+      "last_fetched_at": 1798792335,
+      "topic": "stocks"
     },
     "dyn-ccda4368d608": {
       "admin1": "Community of Madrid",
@@ -661,9 +771,19 @@
       "last_count": 6,
       "last_fetched_at": 1798791584,
       "topic": "local"
+    },
+    "dyn-ff218569ebc5": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "expires_at": 1798813935,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792335,
+      "topic": "local"
     }
   },
-  "last_run_at": "2027-01-01T08:31:34Z",
+  "last_run_at": "2027-01-01T08:32:16Z",
   "ttl_seconds": 21600,
   "version": 1
 }

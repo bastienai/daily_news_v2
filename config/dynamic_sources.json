@@ -375,6 +375,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Rome%22&hl=it&gl=IT&ceid=IT%3Ait"
     },
+    "dyn-22e3416d6095": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-22e3416d6095",
+      "lang": "fr",
+      "last_fetched": 1798792336,
+      "max_items": 15,
+      "name": "Focus Draguignan · Finance",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "finance",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Draguignan%22+%28finance+OR+%C3%A9conomie+OR+banque%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-2336c948a19a": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Nice",
@@ -494,6 +511,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Mumbai%22&hl=en&gl=IN&ceid=IN%3Aen"
     },
+    "dyn-2e2bb4bdfe0c": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-2e2bb4bdfe0c",
+      "lang": "fr",
+      "last_fetched": 1798792336,
+      "max_items": 15,
+      "name": "Focus Draguignan · Weather",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "weather",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Draguignan%22+%28m%C3%A9t%C3%A9o+OR+pr%C3%A9visions+OR+climat%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-2e8ffe526978": {
       "admin1": null,
       "city": "New York",
@@ -510,6 +544,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22New+York%22&hl=en&gl=US&ceid=US%3Aen"
+    },
+    "dyn-2ff1c88fcbfc": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-2ff1c88fcbfc",
+      "lang": "fr",
+      "last_fetched": 1798792336,
+      "max_items": 15,
+      "name": "Focus Draguignan · Breaking",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "breaking",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Draguignan%22+%28alerte+info+OR+en+direct%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-30534aca5388": {
       "admin1": null,
@@ -783,6 +834,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22France%22+%28voyage+OR+tourisme+OR+aviation+OR+destinations%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
+    "dyn-439e887b45e2": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-439e887b45e2",
+      "lang": "fr",
+      "last_fetched": 1798792336,
+      "max_items": 15,
+      "name": "Focus Draguignan · Food",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "food",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Draguignan%22+%28gastronomie+OR+restaurants+OR+cuisine%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-445243f17ac0": {
       "admin1": null,
       "city": "Rio de Janeiro",
@@ -1037,6 +1105,23 @@
       "topic": "breaking",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22United+Kingdom%22&hl=en&gl=GB&ceid=GB%3Aen"
+    },
+    "dyn-54c868e6e8f8": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-54c868e6e8f8",
+      "lang": "fr",
+      "last_fetched": 1798792336,
+      "max_items": 15,
+      "name": "Focus Draguignan · Shopping",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "shopping",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Draguignan%22+%28shopping+OR+commerce+OR+promotions%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-57845bc8686b": {
       "admin1": "Liguria",
@@ -1343,6 +1428,40 @@
       "topic": "finance",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Cannes%22+%28finance+OR+%C3%A9conomie+OR+banque%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-6b1d90e3225f": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-6b1d90e3225f",
+      "lang": "fr",
+      "last_fetched": 1798792336,
+      "max_items": 15,
+      "name": "Focus Draguignan · Tech",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "tech",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Draguignan%22+%28technologie+OR+num%C3%A9rique%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-6b6bb5695bc5": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-6b6bb5695bc5",
+      "lang": "fr",
+      "last_fetched": 1798792336,
+      "max_items": 15,
+      "name": "Focus Draguignan · AI",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "ai",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Draguignan%22+%28intelligence+artificielle+OR+IA%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-6bdbf16221c5": {
       "admin1": "",
@@ -1717,6 +1836,40 @@
       "topic": "breaking",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Canada%22&hl=en&gl=CA&ceid=CA%3Aen"
+    },
+    "dyn-944103568e12": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-944103568e12",
+      "lang": "fr",
+      "last_fetched": 1798792336,
+      "max_items": 15,
+      "name": "Focus Draguignan · Music",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "music",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Draguignan%22+%28musique+OR+chansons+OR+album%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-9549116d8ab5": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-9549116d8ab5",
+      "lang": "fr",
+      "last_fetched": 1798792336,
+      "max_items": 15,
+      "name": "Focus Draguignan · Travel",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "travel",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Draguignan%22+%28voyage+OR+tourisme+OR+aviation%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-95ba8ee0f28c": {
       "admin1": null,
@@ -2313,6 +2466,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Bologna%22+Italy&hl=it&gl=IT&ceid=IT%3Ait"
     },
+    "dyn-c0d8fe184751": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-c0d8fe184751",
+      "lang": "fr",
+      "last_fetched": 1798792336,
+      "max_items": 15,
+      "name": "Focus Draguignan · Movies & TV",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "movies_tv",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Draguignan%22+%28cin%C3%A9ma+OR+films+OR+s%C3%A9ries+TV%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-c3afe703e2c0": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Aix-en-Provence",
@@ -2397,6 +2567,23 @@
       "topic": "breaking",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22France%22+%28alerte+info+OR+en+direct+OR+actualit%C3%A9s%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-c685e1b677b9": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-c685e1b677b9",
+      "lang": "fr",
+      "last_fetched": 1798792336,
+      "max_items": 15,
+      "name": "Focus Draguignan · Stocks",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "stocks",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Draguignan%22+%28bourse+OR+actions+OR+CAC+40%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-c7c05e6b847c": {
       "admin1": null,
@@ -2924,6 +3111,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22France%22+local+news&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-ff218569ebc5": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Draguignan",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-ff218569ebc5",
+      "lang": "fr",
+      "last_fetched": 1798792336,
+      "max_items": 15,
+      "name": "Focus Draguignan · Local",
+      "region": "Europe",
+      "tier": "L3",
+      "topic": "local",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Draguignan%22+%28actualit%C3%A9s+locales+OR+mairie%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-ffeaee8d99cc": {
       "admin1": null,
