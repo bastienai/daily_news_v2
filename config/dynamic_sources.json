@@ -18,6 +18,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Toulon%22+%28shopping+OR+commerce+OR+promotions%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
+    "dyn-0345b23a7a93": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-0345b23a7a93",
+      "lang": "en",
+      "last_fetched": 1798795462,
+      "max_items": 20,
+      "name": "Focus Nice · Travel (en)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "travel",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28site%3Alonelyplanet.com+OR+site%3Acntraveler.com+OR+site%3Alechotouristique.com+OR+site%3Askift.com%29+%28travel+OR+tourism+OR+airlines+OR+hotels%29&hl=en&gl=US&ceid=US%3Aen"
+    },
     "dyn-034b078f26d1": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Cannes",
@@ -69,6 +86,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Las+Palmas%22+Spain&hl=es&gl=ES&ceid=ES%3Aes"
     },
+    "dyn-061993966575": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-061993966575",
+      "lang": "fr",
+      "last_fetched": 1798795462,
+      "max_items": 20,
+      "name": "Focus Nice · Tech (fr)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "tech",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28site%3Atheverge.com+OR+site%3Aarstechnica.com+OR+site%3Atechcrunch.com+OR+site%3Anumerama.com%29+%28technologie+OR+num%C3%A9rique%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-066cdc705e6b": {
       "admin1": null,
       "city": null,
@@ -102,6 +136,23 @@
       "topic": "travel",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%28site%3Acntraveler.com+OR+site%3Alechotouristique.com+OR+site%3Askift.com%29+%28travel+OR+tourism+OR+airlines+OR+hotels%29&hl=en&gl=US&ceid=US%3Aen"
+    },
+    "dyn-0a9abdd9b0d9": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-0a9abdd9b0d9",
+      "lang": "en",
+      "last_fetched": 1798795463,
+      "max_items": 20,
+      "name": "Focus Nice · Shopping (en)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "shopping",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28site%3Awirecutter.com+OR+site%3Adealabs.com+OR+site%3Artings.com+OR+site%3Aquechoisir.org%29+%28shopping+OR+retail+OR+deals+OR+e-commerce%29&hl=en&gl=US&ceid=US%3Aen"
     },
     "dyn-0aeb1c9ad0d6": {
       "admin1": null,
@@ -170,6 +221,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Rome%22+Italy&hl=it&gl=IT&ceid=IT%3Ait"
+    },
+    "dyn-114523d8cbea": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-114523d8cbea",
+      "lang": "en",
+      "last_fetched": 1798795462,
+      "max_items": 20,
+      "name": "Focus Nice · Local (en)",
+      "region": "Europe",
+      "tier": "L3",
+      "topic": "local",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28local+news+OR+city+council%29&hl=en&gl=US&ceid=US%3Aen"
     },
     "dyn-11822272f22f": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -375,6 +443,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Lille%22+France&hl=fr&gl=FR&ceid=FR%3Afr"
     },
+    "dyn-1da855bfd362": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-1da855bfd362",
+      "lang": "en",
+      "last_fetched": 1798795462,
+      "max_items": 20,
+      "name": "Focus Nice · Stocks (en)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "stocks",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28site%3Afinance.yahoo.com+OR+site%3Amarketwatch.com+OR+site%3Aboursorama.com+OR+site%3Ainvesting.com%29+%28stocks+OR+Wall+Street+OR+Nasdaq+OR+earnings%29&hl=en&gl=US&ceid=US%3Aen"
+    },
     "dyn-20077bebaf8d": {
       "admin1": null,
       "city": "Beijing",
@@ -459,6 +544,23 @@
       "topic": "movies_tv",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Nice%22+%28cin%C3%A9ma+OR+films+OR+s%C3%A9ries+TV%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-2349a05a3dbb": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-2349a05a3dbb",
+      "lang": "en",
+      "last_fetched": 1798795462,
+      "max_items": 20,
+      "name": "Focus Nice · Tech (en)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "tech",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28site%3Atheverge.com+OR+site%3Aarstechnica.com+OR+site%3Atechcrunch.com+OR+site%3Anumerama.com%29+%28technology+OR+software+OR+cybersecurity%29&hl=en&gl=US&ceid=US%3Aen"
     },
     "dyn-2367f68687da": {
       "admin1": "",
@@ -867,6 +969,23 @@
       "topic": "tech",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Aix-en-Provence%22+%28technologie+OR+num%C3%A9rique%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-413a8dcf74dd": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-413a8dcf74dd",
+      "lang": "fr",
+      "last_fetched": 1798795462,
+      "max_items": 20,
+      "name": "Focus Nice · Finance (fr)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "finance",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28site%3Areuters.com+OR+site%3Alesechos.fr+OR+site%3Acnbc.com+OR+site%3Aft.com%29+%28finance+OR+%C3%A9conomie+OR+banque%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-415fa24fda69": {
       "admin1": null,
@@ -1327,6 +1446,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Milan%22+Italy&hl=it&gl=IT&ceid=IT%3Ait"
     },
+    "dyn-5861fbe3b8fa": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-5861fbe3b8fa",
+      "lang": "fr",
+      "last_fetched": 1798795462,
+      "max_items": 20,
+      "name": "Focus Nice · Local (fr)",
+      "region": "Europe",
+      "tier": "L3",
+      "topic": "local",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28actualit%C3%A9s+locales+OR+mairie%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-58cc11f13fa2": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Cannes",
@@ -1463,6 +1599,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Cannes%22&hl=fr&gl=FR&ceid=FR%3Afr"
     },
+    "dyn-5eee1a9347dd": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-5eee1a9347dd",
+      "lang": "en",
+      "last_fetched": 1798795462,
+      "max_items": 20,
+      "name": "Focus Nice · Breaking (en)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "breaking",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28breaking+news+OR+live+updates%29&hl=en&gl=US&ceid=US%3Aen"
+    },
     "dyn-5f16d67bb1e6": {
       "admin1": "North Rhine-Westphalia",
       "city": "Düsseldorf",
@@ -1479,6 +1632,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22D%C3%BCsseldorf%22+Germany&hl=de&gl=DE&ceid=DE%3Ade"
+    },
+    "dyn-604aaa8fab52": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-604aaa8fab52",
+      "lang": "fr",
+      "last_fetched": 1798795462,
+      "max_items": 20,
+      "name": "Focus Nice · Travel (fr)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "travel",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28site%3Alonelyplanet.com+OR+site%3Acntraveler.com+OR+site%3Alechotouristique.com+OR+site%3Askift.com%29+%28voyage+OR+tourisme+OR+aviation%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-6231ce350a71": {
       "admin1": null,
@@ -1581,6 +1751,23 @@
       "topic": "shopping",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22France%22+%28shopping+OR+commerce+OR+promotions+OR+e-commerce%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-65c76cba86e3": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-65c76cba86e3",
+      "lang": "en",
+      "last_fetched": 1798795462,
+      "max_items": 20,
+      "name": "Focus Nice · Finance (en)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "finance",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28site%3Areuters.com+OR+site%3Alesechos.fr+OR+site%3Acnbc.com+OR+site%3Aft.com%29+%28finance+OR+central+bank+OR+economy%29&hl=en&gl=US&ceid=US%3Aen"
     },
     "dyn-66652ea9f9d3": {
       "admin1": null,
@@ -1735,6 +1922,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22France%22+%28en+direct+OR+alerte+info+OR+breaking+news%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
+    "dyn-6ddd6023b7b9": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-6ddd6023b7b9",
+      "lang": "fr",
+      "last_fetched": 1798795463,
+      "max_items": 20,
+      "name": "Focus Nice · Weather (fr)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "weather",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28site%3Ameteofrance.com+OR+site%3Aaccuweather.com+OR+site%3Aweather.com+OR+site%3Aecmwf.int%29+%28m%C3%A9t%C3%A9o+OR+pr%C3%A9visions+OR+climat%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-701c3a8966c7": {
       "admin1": null,
       "city": null,
@@ -1853,6 +2057,23 @@
       "topic": "food",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%28site%3Aguide.michelin.com+OR+site%3Amarmiton.org+OR+site%3A750g.com%29+%28food+OR+restaurants+OR+cuisine+OR+chefs%29&hl=en&gl=US&ceid=US%3Aen"
+    },
+    "dyn-788fa9679dd5": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-788fa9679dd5",
+      "lang": "fr",
+      "last_fetched": 1798795463,
+      "max_items": 20,
+      "name": "Focus Nice · Shopping (fr)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "shopping",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28site%3Awirecutter.com+OR+site%3Adealabs.com+OR+site%3Artings.com+OR+site%3Aquechoisir.org%29+%28shopping+OR+commerce+OR+promotions%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-7abaecc703bf": {
       "admin1": null,
@@ -2074,6 +2295,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Barcelona%22&hl=es&gl=ES&ceid=ES%3Aes"
+    },
+    "dyn-8893d6fca8d6": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-8893d6fca8d6",
+      "lang": "fr",
+      "last_fetched": 1798795462,
+      "max_items": 20,
+      "name": "Focus Nice · Food (fr)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "food",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28site%3Aeater.com+OR+site%3Aguide.michelin.com+OR+site%3Amarmiton.org+OR+site%3A750g.com%29+%28gastronomie+OR+restaurants+OR+cuisine%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-88f39fdd59ce": {
       "admin1": "",
@@ -2483,6 +2721,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Montreal%22&hl=en&gl=CA&ceid=CA%3Aen"
     },
+    "dyn-9da5b5d761e9": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-9da5b5d761e9",
+      "lang": "en",
+      "last_fetched": 1798795462,
+      "max_items": 20,
+      "name": "Focus Nice · AI (en)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "ai",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28site%3Aventurebeat.com+OR+site%3Ahuggingface.co+OR+site%3A01net.com+OR+site%3Atechcrunch.com%29+%28artificial+intelligence+OR+LLM+OR+OpenAI+OR+Gemini%29&hl=en&gl=US&ceid=US%3Aen"
+    },
     "dyn-9e43996d8c6c": {
       "admin1": "",
       "city": "",
@@ -2652,6 +2907,23 @@
       "topic": "music",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Aix-en-Provence%22+%28musique+OR+chansons+OR+album%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-aa3b4e2d2e17": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-aa3b4e2d2e17",
+      "lang": "en",
+      "last_fetched": 1798795463,
+      "max_items": 20,
+      "name": "Focus Nice · Music (en)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "music",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28site%3Abillboard.com+OR+site%3Arollingstone.com+OR+site%3Apitchfork.com+OR+site%3Alesinrocks.com%29+%28music+OR+songs+OR+album+OR+concerts%29&hl=en&gl=US&ceid=US%3Aen"
     },
     "dyn-aa6a8bad576f": {
       "admin1": null,
@@ -2959,6 +3231,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Nice%22+%28finance+OR+%C3%A9conomie+OR+banque%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
+    "dyn-bb420551b6a2": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-bb420551b6a2",
+      "lang": "fr",
+      "last_fetched": 1798795462,
+      "max_items": 20,
+      "name": "Focus Nice · Music (fr)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "music",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28site%3Abillboard.com+OR+site%3Arollingstone.com+OR+site%3Apitchfork.com+OR+site%3Alesinrocks.com%29+%28musique+OR+chansons+OR+album%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-bd2157b60082": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Aix-en-Provence",
@@ -2975,6 +3264,23 @@
       "topic": "weather",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Aix-en-Provence%22+%28m%C3%A9t%C3%A9o+OR+pr%C3%A9visions+OR+climat%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-bfc81075ad5c": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-bfc81075ad5c",
+      "lang": "fr",
+      "last_fetched": 1798795462,
+      "max_items": 20,
+      "name": "Focus Nice · Breaking (fr)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "breaking",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28alerte+info+OR+en+direct%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-c0a1670688b2": {
       "admin1": "Emilia-Romagna",
@@ -3010,6 +3316,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Draguignan%22+%28cin%C3%A9ma+OR+films+OR+s%C3%A9ries+TV%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
+    "dyn-c24d52107df4": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-c24d52107df4",
+      "lang": "fr",
+      "last_fetched": 1798795462,
+      "max_items": 20,
+      "name": "Focus Nice · AI (fr)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "ai",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28site%3Aventurebeat.com+OR+site%3Ahuggingface.co+OR+site%3A01net.com+OR+site%3Atechcrunch.com%29+%28intelligence+artificielle+OR+IA%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-c3afe703e2c0": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Aix-en-Provence",
@@ -3026,6 +3349,23 @@
       "topic": "finance",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Aix-en-Provence%22+%28finance+OR+%C3%A9conomie+OR+banque%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-c40258e01671": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-c40258e01671",
+      "lang": "fr",
+      "last_fetched": 1798795462,
+      "max_items": 20,
+      "name": "Focus Nice · Stocks (fr)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "stocks",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28site%3Afinance.yahoo.com+OR+site%3Amarketwatch.com+OR+site%3Aboursorama.com+OR+site%3Ainvesting.com%29+%28bourse+OR+actions+OR+CAC+40%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-c487934d2ff2": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -3094,6 +3434,23 @@
       "topic": "breaking",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22France%22+%28alerte+info+OR+en+direct+OR+actualit%C3%A9s%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-c662168e2e5e": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-c662168e2e5e",
+      "lang": "en",
+      "last_fetched": 1798795462,
+      "max_items": 20,
+      "name": "Focus Nice · Food (en)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "food",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28site%3Aeater.com+OR+site%3Aguide.michelin.com+OR+site%3Amarmiton.org+OR+site%3A750g.com%29+%28food+OR+restaurants+OR+cuisine+OR+chefs%29&hl=en&gl=US&ceid=US%3Aen"
     },
     "dyn-c685e1b677b9": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -3214,6 +3571,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Europe%22+%28site%3Afinance.yahoo.com+OR+site%3Amarketwatch.com+OR+site%3Aboursorama.com%29+%28bourse+OR+actions+OR+CAC+40%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
+    "dyn-d0c18306117e": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-d0c18306117e",
+      "lang": "fr",
+      "last_fetched": 1798795462,
+      "max_items": 20,
+      "name": "Focus Nice · Movies & TV (fr)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "movies_tv",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28site%3Aallocine.fr+OR+site%3Aimdb.com+OR+site%3Avariety.com+OR+site%3Ahollywoodreporter.com%29+%28cin%C3%A9ma+OR+films+OR+s%C3%A9ries+TV%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-d1c45c1029a4": {
       "admin1": "",
       "city": "",
@@ -3298,6 +3672,23 @@
       "topic": "breaking",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22France%22&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-d561ff629512": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-d561ff629512",
+      "lang": "en",
+      "last_fetched": 1798795463,
+      "max_items": 20,
+      "name": "Focus Nice · Weather (en)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "weather",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28site%3Ameteofrance.com+OR+site%3Aaccuweather.com+OR+site%3Aweather.com+OR+site%3Aecmwf.int%29+%28weather+OR+forecast+OR+storm+OR+climate%29&hl=en&gl=US&ceid=US%3Aen"
     },
     "dyn-d7373df8d897": {
       "admin1": null,
@@ -3485,6 +3876,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Montpellier%22+France&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-ea28b1f7a667": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-ea28b1f7a667",
+      "lang": "en",
+      "last_fetched": 1798795462,
+      "max_items": 20,
+      "name": "Focus Nice · Movies & TV (en)",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "movies_tv",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Nice%22+%28site%3Aallocine.fr+OR+site%3Aimdb.com+OR+site%3Avariety.com+OR+site%3Ahollywoodreporter.com%29+%28movies+OR+cinema+OR+TV+series+OR+streaming%29&hl=en&gl=US&ceid=US%3Aen"
     },
     "dyn-eb87e0d092d5": {
       "admin1": null,

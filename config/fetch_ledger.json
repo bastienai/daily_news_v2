@@ -12,6 +12,16 @@
       "last_fetched_at": 1798792479,
       "topic": "shopping"
     },
+    "dyn-0345b23a7a93": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
+      "topic": "travel"
+    },
     "dyn-034b078f26d1": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Cannes",
@@ -32,6 +42,16 @@
       "last_fetched_at": 1798794428,
       "topic": "local"
     },
+    "dyn-061993966575": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
+      "topic": "tech"
+    },
     "dyn-08aa8f9a5ce5": {
       "admin1": "",
       "city": "",
@@ -41,6 +61,16 @@
       "last_count": 25,
       "last_fetched_at": 1798794428,
       "topic": "travel"
+    },
+    "dyn-0a9abdd9b0d9": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
+      "topic": "shopping"
     },
     "dyn-0d264a9de7e3": {
       "admin1": "Baden-Württemberg",
@@ -70,6 +100,16 @@
       "fail_count": 0,
       "last_count": 8,
       "last_fetched_at": 1798794428,
+      "topic": "local"
+    },
+    "dyn-114523d8cbea": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
       "topic": "local"
     },
     "dyn-11822272f22f": {
@@ -142,6 +182,16 @@
       "last_fetched_at": 1798794428,
       "topic": "local"
     },
+    "dyn-1da855bfd362": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
+      "topic": "stocks"
+    },
     "dyn-22e3416d6095": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Draguignan",
@@ -161,6 +211,16 @@
       "last_count": 15,
       "last_fetched_at": 1798792603,
       "topic": "movies_tv"
+    },
+    "dyn-2349a05a3dbb": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
+      "topic": "tech"
     },
     "dyn-2367f68687da": {
       "admin1": "",
@@ -322,6 +382,16 @@
       "last_fetched_at": 1798792256,
       "topic": "tech"
     },
+    "dyn-413a8dcf74dd": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
+      "topic": "finance"
+    },
     "dyn-416e342e7dd6": {
       "admin1": "Grand Est",
       "city": "Strasbourg",
@@ -472,6 +542,16 @@
       "last_fetched_at": 1798794428,
       "topic": "local"
     },
+    "dyn-5861fbe3b8fa": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
+      "topic": "local"
+    },
     "dyn-58cc11f13fa2": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Cannes",
@@ -532,6 +612,16 @@
       "last_fetched_at": 1798792968,
       "topic": "local"
     },
+    "dyn-5eee1a9347dd": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
+      "topic": "breaking"
+    },
     "dyn-5f16d67bb1e6": {
       "admin1": "North Rhine-Westphalia",
       "city": "Düsseldorf",
@@ -542,6 +632,16 @@
       "last_fetched_at": 1798792968,
       "topic": "local"
     },
+    "dyn-604aaa8fab52": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
+      "topic": "travel"
+    },
     "dyn-63f5b793a7d1": {
       "admin1": "",
       "city": "",
@@ -551,6 +651,16 @@
       "last_count": 25,
       "last_fetched_at": 1798794428,
       "topic": "shopping"
+    },
+    "dyn-65c76cba86e3": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
+      "topic": "finance"
     },
     "dyn-683b2f682929": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -622,6 +732,16 @@
       "last_fetched_at": 1798794428,
       "topic": "breaking"
     },
+    "dyn-6ddd6023b7b9": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
+      "topic": "weather"
+    },
     "dyn-70b1e96e1c40": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Toulon",
@@ -671,6 +791,16 @@
       "last_count": 25,
       "last_fetched_at": 1798794428,
       "topic": "food"
+    },
+    "dyn-788fa9679dd5": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
+      "topic": "shopping"
     },
     "dyn-7ad0f1ac7a70": {
       "admin1": "Region of Murcia",
@@ -741,6 +871,16 @@
       "last_count": 25,
       "last_fetched_at": 1798794428,
       "topic": "finance"
+    },
+    "dyn-8893d6fca8d6": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
+      "topic": "food"
     },
     "dyn-88f39fdd59ce": {
       "admin1": "",
@@ -902,6 +1042,16 @@
       "last_fetched_at": 1798792603,
       "topic": "weather"
     },
+    "dyn-9da5b5d761e9": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
+      "topic": "ai"
+    },
     "dyn-9e43996d8c6c": {
       "admin1": "",
       "city": "",
@@ -950,6 +1100,16 @@
       "fail_count": 0,
       "last_count": 15,
       "last_fetched_at": 1798792256,
+      "topic": "music"
+    },
+    "dyn-aa3b4e2d2e17": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
       "topic": "music"
     },
     "dyn-aa74ab3c2234": {
@@ -1042,6 +1202,16 @@
       "last_fetched_at": 1798792603,
       "topic": "finance"
     },
+    "dyn-bb420551b6a2": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
+      "topic": "music"
+    },
     "dyn-bd2157b60082": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Aix-en-Provence",
@@ -1051,6 +1221,16 @@
       "last_count": 15,
       "last_fetched_at": 1798792256,
       "topic": "weather"
+    },
+    "dyn-bfc81075ad5c": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
+      "topic": "breaking"
     },
     "dyn-c0a1670688b2": {
       "admin1": "Emilia-Romagna",
@@ -1072,6 +1252,16 @@
       "last_fetched_at": 1798792398,
       "topic": "movies_tv"
     },
+    "dyn-c24d52107df4": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
+      "topic": "ai"
+    },
     "dyn-c3afe703e2c0": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Aix-en-Provence",
@@ -1081,6 +1271,16 @@
       "last_count": 15,
       "last_fetched_at": 1798792256,
       "topic": "finance"
+    },
+    "dyn-c40258e01671": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
+      "topic": "stocks"
     },
     "dyn-c487934d2ff2": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -1111,6 +1311,16 @@
       "last_count": 15,
       "last_fetched_at": 1798792293,
       "topic": "ai"
+    },
+    "dyn-c662168e2e5e": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
+      "topic": "food"
     },
     "dyn-c685e1b677b9": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -1152,6 +1362,16 @@
       "last_fetched_at": 1798794428,
       "topic": "stocks"
     },
+    "dyn-d0c18306117e": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
+      "topic": "movies_tv"
+    },
     "dyn-d1c45c1029a4": {
       "admin1": "",
       "city": "",
@@ -1181,6 +1401,16 @@
       "last_count": 25,
       "last_fetched_at": 1798794428,
       "topic": "breaking"
+    },
+    "dyn-d561ff629512": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
+      "topic": "weather"
     },
     "dyn-d883cb167c86": {
       "admin1": "",
@@ -1241,6 +1471,16 @@
       "last_count": 8,
       "last_fetched_at": 1798792968,
       "topic": "local"
+    },
+    "dyn-ea28b1f7a667": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Nice",
+      "country": "FR",
+      "expires_at": 1798817061,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798795461,
+      "topic": "movies_tv"
     },
     "dyn-f08410f62e38": {
       "admin1": "Sicily",
@@ -1353,7 +1593,7 @@
       "topic": "food"
     }
   },
-  "last_run_at": "2027-01-01T09:07:11Z",
+  "last_run_at": "2027-01-01T09:24:23Z",
   "ttl_seconds": 21600,
   "version": 1
 }
