@@ -2,24 +2,28 @@ name: Daily News Fetch & Snapshot
 
 on:
   schedule:
-    - cron: "15 * * * *"
+    - cron: "0 */3 * * *"
   workflow_dispatch:
     inputs:
-      city:
-        description: "Focus city"
-        required: false
-        default: ""
       region:
-        description: "Focus region/admin1"
+        description: "Optional region filter"
         required: false
         default: ""
       country:
-        description: "Focus ISO country code"
+        description: "Optional country code"
         required: false
         default: ""
+      city:
+        description: "Optional city name"
+        required: false
+        default: ""
+  repository_dispatch:
+    types:
+      - fetch-news
+      - add-source
 
 concurrency:
-  group: daily-news-fetch
+  group: daily-news-data-writer
   cancel-in-progress: false
 
 permissions:
@@ -28,31 +32,92 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
 
-      - name: Run parallel ingestion & write snapshot
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          fi
+
+      - name: Sync latest remote state before fetching
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B main origin/main
+
+      - name: Fetch and summarize news
         env:
-          PYTHONPATH: .
-          LOCAL_CITY_QUERY: ${{ inputs.city }}
-          LOCAL_REGION_QUERY: ${{ inputs.region }}
-          LOCAL_COUNTRY_QUERY: ${{ inputs.country }}
-          WORKER_URL: ${{ secrets.WORKER_URL }}
-          WORKER_TRIGGER_KEY: ${{ secrets.WORKER_TRIGGER_KEY }}
-        run: python scripts/fetch_and_summarize.py
+          TRIGGER_KEY: ${{ secrets.TRIGGER_KEY }}
+          WORKER_INTERNAL_SOURCES_URL: ${{ vars.WORKER_INTERNAL_SOURCES_URL }}
+          FETCH_REGION: ${{ github.event.inputs.region || github.event.client_payload.region || '' }}
+          FETCH_COUNTRY: ${{ github.event.inputs.country || github.event.client_payload.country || '' }}
+          FETCH_CITY: ${{ github.event.inputs.city || github.event.client_payload.city || '' }}
+        run: |
+          python scripts/fetch_and_summarize.py
 
       - name: Commit snapshot & ledger backup
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/latest.json docs/data/history config/fetch_ledger.json config/dynamic_sources.json
-          git diff --staged --quiet || git commit -m "chore(data): update news snapshot and ledger"
-          git pull --rebase --autostash origin main
-          git push
+
+          DATA_PATHS=(
+            config/dynamic_sources.json
+            config/fetch_ledger.json
+            docs/data/latest.json
+            docs/data/history
+          )
+
+          git add "${DATA_PATHS[@]}"
+
+          if git diff --cached --quiet; then
+            echo "No snapshot changes to commit."
+            exit 0
+          fi
+
+          git commit -m "chore(data): update news snapshot [skip ci]"
+
+          # 推送前先同步远端可能新增的提交；若数据文件冲突，优先保留本次抓取产物
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if git rebase origin/main; then
+              if git push origin HEAD:main; then
+                echo "Pushed snapshot successfully on attempt ${attempt}."
+                exit 0
+              fi
+            else
+              echo "Rebase conflict detected on attempt ${attempt}, resolving with current run's snapshot..."
+              CONFLICTED=$(git diff --name-only --diff-filter=U || true)
+              if [ -n "$CONFLICTED" ]; then
+                for f in $CONFLICTED; do
+                  git checkout --theirs -- "$f" 2>/dev/null || true
+                  git add "$f"
+                done
+                git rebase --continue || {
+                  git rebase --abort || true
+                  git reset --soft HEAD~1
+                  git checkout -B main origin/main
+                  git add "${DATA_PATHS[@]}"
+                  git commit -m "chore(data): update news snapshot [skip ci]"
+                }
+              else
+                git rebase --abort || true
+              fi
+            fi
+            sleep 2
+          done
+
+          echo "Failed to push snapshot after retries."
+          exit 1
