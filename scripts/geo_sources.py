@@ -5,137 +5,281 @@ import time
 from urllib.parse import quote_plus
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-ROOT_DIR = os.path.dirname(SCRIPT_DIR) if os.path.basename(SCRIPT_DIR) == "scripts" else SCRIPT_DIR
+ROOT_DIR = (
+    os.path.dirname(SCRIPT_DIR)
+    if os.path.basename(SCRIPT_DIR) == "scripts"
+    else SCRIPT_DIR
+)
 CONFIG_DIR = os.path.join(ROOT_DIR, "config")
 DYNAMIC_SOURCES_PATH = os.path.join(CONFIG_DIR, "dynamic_sources.json")
 
 TOPICS = {
     "breaking": {
-        "label": "Breaking / Live",
-        "query_en": "(breaking news OR live updates OR latest news)",
-        "query_fr": "(alerte info OR en direct OR actualités)",
+        "label": "Breaking",
+        "q_en": "(breaking news OR live updates)",
+        "q_fr": "(alerte info OR en direct)",
     },
     "tech": {
         "label": "Tech",
-        "query_en": "(technology OR gadgets OR software OR cybersecurity)",
-        "query_fr": "(technologie OR numérique OR cybersécurité)",
+        "q_en": "(technology OR software OR cybersecurity)",
+        "q_fr": "(technologie OR numérique)",
     },
     "ai": {
         "label": "AI",
-        "query_en": "(artificial intelligence OR LLM OR OpenAI OR Gemini OR robotics)",
-        "query_fr": "(intelligence artificielle OR IA OR robotique)",
+        "q_en": "(artificial intelligence OR LLM OR OpenAI OR Gemini)",
+        "q_fr": "(intelligence artificielle OR IA)",
     },
     "finance": {
         "label": "Finance",
-        "query_en": "(finance OR central bank OR interest rates OR macroeconomy)",
-        "query_fr": "(finance OR banque centrale OR économie OR taux)",
+        "q_en": "(finance OR central bank OR economy)",
+        "q_fr": "(finance OR économie OR banque)",
     },
     "stocks": {
         "label": "Stocks",
-        "query_en": "(stock market OR Wall Street OR earnings OR Nasdaq OR IPO)",
-        "query_fr": "(bourse OR actions OR CAC 40 OR marchés)",
+        "q_en": "(stocks OR Wall Street OR Nasdaq OR earnings)",
+        "q_fr": "(bourse OR actions OR CAC 40)",
     },
     "movies_tv": {
         "label": "Movies & TV",
-        "query_en": "(movies OR cinema OR TV series OR streaming OR Netflix)",
-        "query_fr": "(cinéma OR films OR séries TV OR streaming)",
+        "q_en": "(movies OR cinema OR TV series OR streaming)",
+        "q_fr": "(cinéma OR films OR séries TV)",
     },
     "music": {
         "label": "Music",
-        "query_en": "(music OR album OR songs OR concerts OR Billboard)",
-        "query_fr": "(musique OR chansons OR album OR concerts)",
+        "q_en": "(music OR songs OR album OR concerts)",
+        "q_fr": "(musique OR chansons OR album)",
     },
     "travel": {
         "label": "Travel",
-        "query_en": "(travel OR airlines OR tourism OR hotels OR destinations)",
-        "query_fr": "(voyage OR tourisme OR aviation OR destinations)",
+        "q_en": "(travel OR tourism OR airlines OR hotels)",
+        "q_fr": "(voyage OR tourisme OR aviation)",
     },
     "food": {
         "label": "Food",
-        "query_en": "(food OR restaurants OR cuisine OR chefs OR gastronomy)",
-        "query_fr": "(gastronomie OR restaurants OR cuisine OR chefs)",
+        "q_en": "(food OR restaurants OR cuisine OR chefs)",
+        "q_fr": "(gastronomie OR restaurants OR cuisine)",
     },
     "shopping": {
         "label": "Shopping",
-        "query_en": "(shopping OR retail OR deals OR e-commerce OR consumer)",
-        "query_fr": "(shopping OR commerce OR promotions OR e-commerce)",
+        "q_en": "(shopping OR retail OR deals OR e-commerce)",
+        "q_fr": "(shopping OR commerce OR promotions)",
     },
     "weather": {
         "label": "Weather",
-        "query_en": "(weather OR forecast OR storm OR heatwave OR climate)",
-        "query_fr": "(météo OR prévisions OR tempête OR climat)",
+        "q_en": "(weather OR forecast OR storm OR climate)",
+        "q_fr": "(météo OR prévisions OR climat)",
     },
     "local": {
         "label": "Local",
-        "query_en": "(local news OR city council OR community)",
-        "query_fr": "(actualités locales OR mairie OR département)",
+        "q_en": "(local news OR city council)",
+        "q_fr": "(actualités locales OR mairie)",
     },
 }
 
-WORLD_COUNTRIES = [
-    {"code": "FR", "name": "France", "region": "Europe", "hl": "fr", "gl": "FR", "ceid": "FR:fr",
-     "cities": ["Paris", "Nice", "Marseille", "Lyon", "Toulon", "Cannes", "Draguignan", "Aix-en-Provence", "Bordeaux", "Toulouse", "Lille", "Strasbourg", "Nantes"]},
-    {"code": "DE", "name": "Germany", "region": "Europe", "hl": "de", "gl": "DE", "ceid": "DE:de",
-     "cities": ["Berlin", "Munich", "Hamburg", "Frankfurt", "Cologne", "Stuttgart"]},
-    {"code": "GB", "name": "United Kingdom", "region": "Europe", "hl": "en", "gl": "GB", "ceid": "GB:en",
-     "cities": ["London", "Manchester", "Birmingham", "Edinburgh", "Bristol", "Leeds"]},
-    {"code": "IT", "name": "Italy", "region": "Europe", "hl": "it", "gl": "IT", "ceid": "IT:it",
-     "cities": ["Rome", "Milan", "Naples", "Turin", "Florence", "Venice"]},
-    {"code": "ES", "name": "Spain", "region": "Europe", "hl": "es", "gl": "ES", "ceid": "ES:es",
-     "cities": ["Madrid", "Barcelona", "Valencia", "Seville", "Bilbao", "Malaga"]},
-    {"code": "CH", "name": "Switzerland", "region": "Europe", "hl": "fr", "gl": "CH", "ceid": "CH:fr",
-     "cities": ["Zurich", "Geneva", "Basel", "Lausanne", "Bern"]},
-    {"code": "US", "name": "United States", "region": "North America", "hl": "en", "gl": "US", "ceid": "US:en",
-     "cities": ["New York", "San Francisco", "Los Angeles", "Seattle", "Chicago", "Austin", "Boston", "Miami", "Washington"]},
-    {"code": "CA", "name": "Canada", "region": "North America", "hl": "en", "gl": "CA", "ceid": "CA:en",
-     "cities": ["Toronto", "Vancouver", "Montreal", "Calgary", "Ottawa"]},
-    {"code": "JP", "name": "Japan", "region": "Asia", "hl": "ja", "gl": "JP", "ceid": "JP:ja",
-     "cities": ["Tokyo", "Osaka", "Kyoto", "Yokohama", "Fukuoka", "Sapporo"]},
-    {"code": "KR", "name": "South Korea", "region": "Asia", "hl": "ko", "gl": "KR", "ceid": "KR:ko",
-     "cities": ["Seoul", "Busan", "Incheon", "Daegu"]},
-    {"code": "CN", "name": "China", "region": "Asia", "hl": "zh-CN", "gl": "CN", "ceid": "CN:zh-Hans",
-     "cities": ["Shanghai", "Beijing", "Shenzhen", "Guangzhou", "Hangzhou", "Chengdu"]},
-    {"code": "SG", "name": "Singapore", "region": "Asia", "hl": "en", "gl": "SG", "ceid": "SG:en",
-     "cities": ["Singapore"]},
-    {"code": "IN", "name": "India", "region": "Asia", "hl": "en", "gl": "IN", "ceid": "IN:en",
-     "cities": ["Mumbai", "Bengaluru", "New Delhi", "Hyderabad", "Chennai"]},
-    {"code": "AE", "name": "United Arab Emirates", "region": "Middle East", "hl": "en", "gl": "AE", "ceid": "AE:en",
-     "cities": ["Dubai", "Abu Dhabi"]},
-    {"code": "AU", "name": "Australia", "region": "Oceania", "hl": "en", "gl": "AU", "ceid": "AU:en",
-     "cities": ["Sydney", "Melbourne", "Brisbane", "Perth"]},
-    {"code": "BR", "name": "Brazil", "region": "South America", "hl": "pt-419", "gl": "BR", "ceid": "BR:pt-419",
-     "cities": ["São Paulo", "Rio de Janeiro", "Brasília"]},
-    {"code": "ZA", "name": "South Africa", "region": "Africa", "hl": "en", "gl": "ZA", "ceid": "ZA:en",
-     "cities": ["Johannesburg", "Cape Town"]},
+ADMIN_TREE = [
+    {
+        "code": "FR",
+        "name": "France",
+        "macro": "Europe",
+        "hl": "fr",
+        "gl": "FR",
+        "ceid": "FR:fr",
+        "mode1_top10": [
+            "Paris",
+            "Marseille",
+            "Lyon",
+            "Toulouse",
+            "Nice",
+            "Nantes",
+            "Montpellier",
+            "Strasbourg",
+            "Bordeaux",
+            "Lille",
+        ],
+        "admins": {
+            "Île-de-France": ["Paris", "Versailles", "Boulogne-Billancourt"],
+            "Provence-Alpes-Côte d'Azur": [
+                "Marseille",
+                "Nice",
+                "Toulon",
+                "Cannes",
+                "Aix-en-Provence",
+                "Salernes",
+                "Draguignan",
+            ],
+            "Auvergne-Rhône-Alpes": ["Lyon", "Grenoble", "Saint-Étienne", "Annecy"],
+            "Occitanie": ["Toulouse", "Montpellier", "Nîmes", "Perpignan"],
+            "Grand Est": ["Strasbourg", "Reims", "Metz", "Nancy"],
+            "Nouvelle-Aquitaine": ["Bordeaux", "Limoges", "Poitiers", "La Rochelle"],
+            "Hauts-de-France": ["Lille", "Amiens", "Roubaix"],
+            "Pays de la Loire": ["Nantes", "Angers", "Le Mans"],
+            "Bretagne": ["Rennes", "Brest", "Quimper"],
+            "Normandie": ["Rouen", "Le Havre", "Caen"],
+        },
+    },
+    {
+        "code": "ES",
+        "name": "Spain",
+        "macro": "Europe",
+        "hl": "es",
+        "gl": "ES",
+        "ceid": "ES:es",
+        "mode1_top10": [
+            "Madrid",
+            "Barcelona",
+            "Valencia",
+            "Seville",
+            "Zaragoza",
+            "Málaga",
+            "Las Palmas",
+            "Bilbao",
+            "Murcia",
+            "Valladolid",
+        ],
+        "admins": {
+            "Community of Madrid": ["Madrid", "Móstoles", "Alcalá de Henares"],
+            "Catalonia": ["Barcelona", "Hospitalet de Llobregat", "Badalona", "Tarragona"],
+            "Valencian Community": ["Valencia", "Alicante", "Elche"],
+            "Andalusia": ["Seville", "Málaga", "Córdoba", "Granada"],
+            "Aragon": ["Zaragoza"],
+            "Canary Islands": ["Las Palmas", "Santa Cruz de Tenerife"],
+            "Basque Country": ["Bilbao", "San Sebastián", "Vitoria-Gasteiz"],
+            "Region of Murcia": ["Murcia", "Cartagena"],
+            "Castile and León": ["Valladolid", "Salamanca", "Burgos"],
+        },
+    },
+    {
+        "code": "IT",
+        "name": "Italy",
+        "macro": "Europe",
+        "hl": "it",
+        "gl": "IT",
+        "ceid": "IT:it",
+        "mode1_top10": [
+            "Rome",
+            "Milan",
+            "Naples",
+            "Turin",
+            "Palermo",
+            "Genoa",
+            "Bologna",
+            "Florence",
+            "Bari",
+            "Catania",
+        ],
+        "admins": {
+            "Lazio": ["Rome", "Latina"],
+            "Lombardy": ["Milan", "Brescia", "Bergamo", "Monza"],
+            "Campania": ["Naples", "Salerno"],
+            "Piedmont": ["Turin", "Novara"],
+            "Sicily": ["Palermo", "Catania", "Messina"],
+            "Liguria": ["Genoa", "La Spezia"],
+            "Emilia-Romagna": ["Bologna", "Parma", "Modena"],
+            "Tuscany": ["Florence", "Prato", "Livorno", "Pisa"],
+            "Apulia": ["Bari", "Taranto", "Lecce"],
+            "Veneto": ["Venice", "Verona", "Padua"],
+        },
+    },
+    {
+        "code": "DE",
+        "name": "Germany",
+        "macro": "Europe",
+        "hl": "de",
+        "gl": "DE",
+        "ceid": "DE:de",
+        "mode1_top10": [
+            "Berlin",
+            "Hamburg",
+            "Munich",
+            "Cologne",
+            "Frankfurt",
+            "Stuttgart",
+            "Düsseldorf",
+            "Leipzig",
+            "Dortmund",
+            "Essen",
+        ],
+        "admins": {
+            "Berlin": ["Berlin"],
+            "Hamburg": ["Hamburg"],
+            "Bavaria": ["Munich", "Nuremberg", "Augsburg"],
+            "North Rhine-Westphalia": ["Cologne", "Düsseldorf", "Dortmund", "Essen", "Bonn"],
+            "Hesse": ["Frankfurt", "Wiesbaden"],
+            "Baden-Württemberg": ["Stuttgart", "Mannheim", "Karlsruhe", "Freiburg"],
+            "Saxony": ["Leipzig", "Dresden"],
+            "Lower Saxony": ["Hanover", "Bremen"],
+        },
+    },
+    {
+        "code": "SE",
+        "name": "Sweden",
+        "macro": "Nordics",
+        "hl": "sv",
+        "gl": "SE",
+        "ceid": "SE:sv",
+        "mode1_top10": ["Stockholm", "Gothenburg", "Malmö", "Uppsala"],
+        "admins": {
+            "Stockholm County": ["Stockholm"],
+            "Västra Götaland": ["Gothenburg"],
+            "Skåne": ["Malmö", "Lund"],
+            "Uppsala County": ["Uppsala"],
+        },
+    },
+    {
+        "code": "NO",
+        "name": "Norway",
+        "macro": "Nordics",
+        "hl": "no",
+        "gl": "NO",
+        "ceid": "NO:no",
+        "mode1_top10": ["Oslo", "Bergen", "Trondheim", "Stavanger"],
+        "admins": {
+            "Oslo": ["Oslo"],
+            "Vestland": ["Bergen"],
+            "Trøndelag": ["Trondheim"],
+            "Rogaland": ["Stavanger"],
+        },
+    },
+    {
+        "code": "DK",
+        "name": "Denmark",
+        "macro": "Nordics",
+        "hl": "da",
+        "gl": "DK",
+        "ceid": "DK:da",
+        "mode1_top10": ["Copenhagen", "Aarhus", "Odense", "Aalborg"],
+        "admins": {
+            "Capital Region": ["Copenhagen"],
+            "Central Denmark": ["Aarhus"],
+            "Southern Denmark": ["Odense"],
+            "North Denmark": ["Aalborg"],
+        },
+    },
+    {
+        "code": "FI",
+        "name": "Finland",
+        "macro": "Nordics",
+        "hl": "fi",
+        "gl": "FI",
+        "ceid": "FI:fi",
+        "mode1_top10": ["Helsinki", "Espoo", "Tampere", "Turku"],
+        "admins": {
+            "Uusimaa": ["Helsinki", "Espoo"],
+            "Pirkanmaa": ["Tampere"],
+            "Southwest Finland": ["Turku"],
+        },
+    },
 ]
 
-NATIONAL_MAINSTREAM_RSS = {
-    "FR": [
-        ("france24-en", "France 24 EN", "https://www.france24.com/en/rss", "en", "breaking"),
-        ("franceinfo-fr", "franceinfo", "https://www.francetvinfo.fr/titres.rss", "fr", "breaking"),
-        ("lemonde-fr", "Le Monde", "https://www.lemonde.fr/rss/une.xml", "fr", "finance"),
-    ],
-    "GB": [
-        ("bbc-world", "BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml", "en", "breaking"),
-        ("bbc-tech", "BBC Tech", "https://feeds.bbci.co.uk/news/technology/rss.xml", "en", "tech"),
-        ("bbc-business", "BBC Business", "https://feeds.bbci.co.uk/news/business/rss.xml", "en", "finance"),
-    ],
-    "US": [
-        ("npr-news", "NPR News", "https://feeds.npr.org/1001/rss.xml", "en", "breaking"),
-        ("verge-rss", "The Verge", "https://www.theverge.com/rss/index.xml", "en", "tech"),
-        ("cnbc-top", "CNBC Top News", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114", "en", "stocks"),
-    ],
-}
 
-
-def build_gnews_url(query: str, hl: str = "en", gl: str = "US", ceid: str = "US:en") -> str:
+def build_gnews_url(query: str, hl: str, gl: str, ceid: str) -> str:
     return (
         f"https://news.google.com/rss/search"
         f"?q={quote_plus(query)}&hl={quote_plus(hl)}&gl={quote_plus(gl)}&ceid={quote_plus(ceid)}"
     )
 
 
-def _source_id(key: str) -> str:
+def _sid(key: str) -> str:
     return "dyn-" + hashlib.sha1(key.encode("utf-8")).hexdigest()[:12]
 
 
@@ -144,10 +288,9 @@ def load_dynamic_state() -> dict:
         with open(DYNAMIC_SOURCES_PATH, "r", encoding="utf-8") as f:
             data = json.load(f)
             data.setdefault("sources", {})
-            data.setdefault("cursor", 0)
             data.setdefault("topic_cursor", 0)
             return data
-    return {"sources": {}, "cursor": 0, "topic_cursor": 0}
+    return {"sources": {}, "topic_cursor": 0}
 
 
 def save_dynamic_state(state: dict) -> None:
@@ -156,31 +299,46 @@ def save_dynamic_state(state: dict) -> None:
         json.dump(state, f, ensure_ascii=False, indent=2, sort_keys=True)
 
 
-def find_country(country_code: str | None = None, region_hint: str | None = None) -> dict:
-    if country_code:
-        code = country_code.strip().upper()
-        for c in WORLD_COUNTRIES:
-            if c["code"] == code:
-                return c
-    if region_hint:
-        low = region_hint.lower()
-        for c in WORLD_COUNTRIES:
-            if c["name"].lower() in low or c["region"].lower() in low:
-                return c
-            if any(city.lower() in low for city in c.get("cities", [])):
-                return c
-    return WORLD_COUNTRIES[0]
+def get_admin_catalog() -> list[dict]:
+    rows = []
+    for c in ADMIN_TREE:
+        for admin1, cities in c["admins"].items():
+            for city in cities:
+                rows.append(
+                    {
+                        "country": c["code"],
+                        "country_name": c["name"],
+                        "macro": c["macro"],
+                        "admin1": admin1,
+                        "city": city,
+                        "is_top10": city in c["mode1_top10"],
+                    }
+                )
+    return rows
 
 
-def register_source(state: dict, src: dict) -> dict:
+def _find_country_by_code(code: str) -> dict:
+    for c in ADMIN_TREE:
+        if c["code"] == code:
+            return c
+    return ADMIN_TREE[0]
+
+
+def _register(state: dict, src: dict) -> dict:
     sid = src["id"]
-    existing = state["sources"].get(sid)
-    if existing:
-        existing.update({k: v for k, v in src.items() if k not in {"fail_count", "last_fetched", "enabled"}})
-        existing.setdefault("fail_count", 0)
-        existing.setdefault("last_fetched", 0)
-        existing.setdefault("enabled", True)
-        return existing
+    cur = state["sources"].get(sid)
+    if cur:
+        cur.update(
+            {
+                k: v
+                for k, v in src.items()
+                if k not in {"fail_count", "last_fetched", "enabled"}
+            }
+        )
+        cur.setdefault("fail_count", 0)
+        cur.setdefault("last_fetched", 0)
+        cur.setdefault("enabled", True)
+        return cur
     src.setdefault("fail_count", 0)
     src.setdefault("last_fetched", 0)
     src.setdefault("enabled", True)
@@ -188,191 +346,206 @@ def register_source(state: dict, src: dict) -> dict:
     return src
 
 
-def get_city_catalog() -> list[dict]:
-    catalog = []
-    for c in WORLD_COUNTRIES:
-        for city in c.get("cities", []):
-            catalog.append({"city": city, "country": c["code"], "region": c["region"]})
-    return catalog
-
-
-def build_dual_channel_plan(
-    static_sources: list[dict],
+def build_mode_plan(
     local_city: str | None = None,
-    local_region: str | None = None,
+    local_admin1: str | None = None,
     local_country: str | None = None,
-    rotation_batch: int = 4,
-    topic_batch: int = 6,
-    max_national: int = 48,
-    max_local: int = 32,
-) -> tuple[dict, list[dict], list[dict]]:
+) -> tuple[dict, str, list[dict], list[dict]]:
     state = load_dynamic_state()
-    country_meta = find_country(local_country, local_region)
-
     national_pool: list[dict] = []
     local_pool: list[dict] = []
 
-    for s in static_sources:
-        if not s.get("enabled", True):
-            continue
-        if s.get("tier") == "L3":
-            local_pool.append(s)
-        else:
-            national_pool.append(s)
+    focused = bool(
+        (local_city and local_city.strip()) or (local_admin1 and local_admin1.strip())
+    )
 
-    # 1. 国家主流 RSS
-    for sid, name, url, lang, topic in NATIONAL_MAINSTREAM_RSS.get(country_meta["code"], []):
-        national_pool.append(
-            register_source(
-                state,
-                {
-                    "id": sid,
-                    "name": name,
-                    "tier": "L2",
-                    "type": "rss",
-                    "url": url,
-                    "region": country_meta["region"],
-                    "country": country_meta["code"],
-                    "admin1": None,
-                    "city": None,
-                    "topic": topic,
-                    "lang": lang,
-                    "max_items": 20,
-                },
-            )
-        )
+    if focused:
+        country = _find_country_by_code((local_country or "").strip().upper())
+        if not local_country and local_admin1:
+            for c in ADMIN_TREE:
+                if any(local_admin1.lower() in a.lower() for a in c["admins"].keys()):
+                    country = c
+                    break
+        if not local_country and local_city:
+            for c in ADMIN_TREE:
+                if any(
+                    local_city.lower() == x.lower()
+                    for cities in c["admins"].values()
+                    for x in cities
+                ):
+                    country = c
+                    break
 
-    # 2. 主题轮转动态建源（科技、实时、金融、股票、影视、音乐、旅游、AI、美食、购物、天气）
-    topic_keys = [k for k in TOPICS.keys() if k != "local"]
-    t_cursor = state.get("topic_cursor", 0) % len(topic_keys)
-    selected_topics = [topic_keys[(t_cursor + i) % len(topic_keys)] for i in range(min(topic_batch, len(topic_keys)))]
-    state["topic_cursor"] = (t_cursor + topic_batch) % len(topic_keys)
+        target_label = (local_city or local_admin1 or country["name"]).strip()
+        scope_q = f'"{local_city}"' if local_city else f'"{local_admin1}"'
 
-    for tk in selected_topics:
-        t_cfg = TOPICS[tk]
-        q_base = t_cfg["query_fr"] if country_meta["hl"] == "fr" else t_cfg["query_en"]
-        query = f'"{country_meta["name"]}" {q_base}'
-        national_pool.append(
-            register_source(
-                state,
-                {
-                    "id": _source_id(f"TOPIC:{country_meta['code']}:{tk}"),
-                    "name": f"Auto GNews {country_meta['name']} · {t_cfg['label']}",
-                    "tier": "L2",
-                    "type": "rss",
-                    "url": build_gnews_url(query, country_meta["hl"], country_meta["gl"], country_meta["ceid"]),
-                    "region": country_meta["region"],
-                    "country": country_meta["code"],
-                    "admin1": None,
-                    "city": None,
-                    "topic": tk,
-                    "lang": country_meta["hl"],
-                    "max_items": 15,
-                },
-            )
-        )
-
-    # 3. 全球国家轮转 + 同国城市扩展
-    total_c = len(WORLD_COUNTRIES)
-    cursor = state.get("cursor", 0) % max(total_c, 1)
-    for i in range(min(rotation_batch, total_c)):
-        c = WORLD_COUNTRIES[(cursor + i) % total_c]
-        national_pool.append(
-            register_source(
-                state,
-                {
-                    "id": _source_id(f"L2-ROT:{c['code']}"),
-                    "name": f"Auto GNews {c['name']}",
-                    "tier": "L2",
-                    "type": "rss",
-                    "url": build_gnews_url(f'"{c["name"]}"', c["hl"], c["gl"], c["ceid"]),
-                    "region": c["region"],
-                    "country": c["code"],
-                    "admin1": None,
-                    "city": None,
-                    "topic": "breaking",
-                    "lang": c["hl"],
-                    "max_items": 12,
-                },
-            )
-        )
-        for city in c.get("cities", [])[:3]:
-            local_pool.append(
-                register_source(
+        for tk, tcfg in TOPICS.items():
+            q_topic = tcfg["q_fr"] if country["hl"] == "fr" else tcfg["q_en"]
+            pool = local_pool if tk == "local" else national_pool
+            pool.append(
+                _register(
                     state,
                     {
-                        "id": _source_id(f"L3-CITY:{c['code']}:{city}"),
-                        "name": f"Auto City: {city}",
-                        "tier": "L3",
+                        "id": _sid(
+                            f"M2:{country['code']}:{local_admin1}:{local_city}:{tk}"
+                        ),
+                        "name": f"Focus {target_label} · {tcfg['label']}",
+                        "tier": "L3" if tk == "local" else "L4",
                         "type": "rss",
-                        "url": build_gnews_url(f'"{city}"', c["hl"], c["gl"], c["ceid"]),
-                        "region": c["region"],
-                        "country": c["code"],
-                        "admin1": None,
-                        "city": city,
-                        "topic": "local",
-                        "lang": c["hl"],
-                        "max_items": 10,
+                        "url": build_gnews_url(
+                            f"{scope_q} {q_topic}",
+                            country["hl"],
+                            country["gl"],
+                            country["ceid"],
+                        ),
+                        "region": country["macro"],
+                        "country": country["code"],
+                        "admin1": local_admin1 or "",
+                        "city": local_city or "",
+                        "topic": tk,
+                        "lang": country["hl"],
+                        "max_items": 15,
                     },
                 )
             )
-    state["cursor"] = (cursor + rotation_batch) % max(total_c, 1)
+        return state, "focused", national_pool[:36], local_pool[:16]
 
-    # 4. 当前触发城市 + 同国城市池 + 大区/国家兜底
-    target_cities = []
-    if local_city:
-        target_cities.append(local_city)
-    for city in country_meta.get("cities", [])[:6]:
-        if city.lower() not in {x.lower() for x in target_cities}:
-            target_cities.append(city)
-
-    for city in target_cities:
-        q_city = f'"{city}"' + (f' OR "{local_region}"' if (city == local_city and local_region) else "")
+    # 模式一：默认统计新闻清单（核心保底）
+    fr = _find_country_by_code("FR")
+    national_pool.append(
+        _register(
+            state,
+            {
+                "id": _sid("M1:FR:breaking"),
+                "name": "France Live / Breaking",
+                "tier": "L2",
+                "type": "rss",
+                "url": build_gnews_url(
+                    '"France" (en direct OR alerte info OR breaking news)',
+                    "fr",
+                    "FR",
+                    "FR:fr",
+                ),
+                "region": "Europe",
+                "country": "FR",
+                "admin1": "",
+                "city": "",
+                "topic": "breaking",
+                "lang": "fr",
+                "max_items": 20,
+            },
+        )
+    )
+    for city in fr["mode1_top10"]:
         local_pool.append(
-            register_source(
+            _register(
                 state,
                 {
-                    "id": _source_id(f"L3:{country_meta['code']}:{city}"),
-                    "name": f"Auto Local: {city}",
+                    "id": _sid(f"M1:FR:{city}"),
+                    "name": f"FR Top10 · {city}",
                     "tier": "L3",
                     "type": "rss",
-                    "url": build_gnews_url(q_city, country_meta["hl"], country_meta["gl"], country_meta["ceid"]),
-                    "region": country_meta["region"],
-                    "country": country_meta["code"],
-                    "admin1": local_region,
+                    "url": build_gnews_url(f'"{city}" France', "fr", "FR", "FR:fr"),
+                    "region": "Europe",
+                    "country": "FR",
+                    "admin1": next(
+                        (k for k, v in fr["admins"].items() if city in v), ""
+                    ),
                     "city": city,
                     "topic": "local",
-                    "lang": country_meta["hl"],
-                    "max_items": 15,
+                    "lang": "fr",
+                    "max_items": 8,
                 },
             )
         )
 
-    def filter_active(pool: list[dict], limit: int) -> list[dict]:
-        seen = set()
-        out = []
-        for s in pool:
-            if s["id"] in seen:
-                continue
-            seen.add(s["id"])
-            if not s.get("enabled", True) or s.get("fail_count", 0) >= 5:
-                continue
-            out.append(s)
-            if len(out) >= limit:
-                break
-        return out
+    for code in ("ES", "IT", "DE"):
+        c = _find_country_by_code(code)
+        for city in c["mode1_top10"]:
+            local_pool.append(
+                _register(
+                    state,
+                    {
+                        "id": _sid(f"M1:{code}:{city}"),
+                        "name": f"{code} Top10 · {city}",
+                        "tier": "L3",
+                        "type": "rss",
+                        "url": build_gnews_url(
+                            f'"{city}" {c["name"]}', c["hl"], c["gl"], c["ceid"]
+                        ),
+                        "region": "Europe",
+                        "country": code,
+                        "admin1": next(
+                            (k for k, v in c["admins"].items() if city in v), ""
+                        ),
+                        "city": city,
+                        "topic": "local",
+                        "lang": c["hl"],
+                        "max_items": 6,
+                    },
+                )
+            )
 
-    return state, filter_active(national_pool, max_national), filter_active(local_pool, max_local)
+    for code in ("SE", "NO", "DK", "FI"):
+        c = _find_country_by_code(code)
+        national_pool.append(
+            _register(
+                state,
+                {
+                    "id": _sid(f"M1:NORDIC:{code}"),
+                    "name": f"Nordics · {c['name']}",
+                    "tier": "L2",
+                    "type": "rss",
+                    "url": build_gnews_url(
+                        f'"{c["name"]}"', c["hl"], c["gl"], c["ceid"]
+                    ),
+                    "region": "Nordics",
+                    "country": code,
+                    "admin1": "",
+                    "city": c["mode1_top10"][0],
+                    "topic": "breaking",
+                    "lang": c["hl"],
+                    "max_items": 10,
+                },
+            )
+        )
+
+    # 模式一补充：分类轻配额轮转
+    topic_keys = [k for k in TOPICS.keys() if k != "local"]
+    t_cursor = int(state.get("topic_cursor", 0)) % len(topic_keys)
+    topic_batch = 6
+    selected_topics = [
+        topic_keys[(t_cursor + i) % len(topic_keys)]
+        for i in range(min(topic_batch, len(topic_keys)))
+    ]
+    state["topic_cursor"] = (t_cursor + topic_batch) % len(topic_keys)
+
+    for tk in selected_topics:
+        tcfg = TOPICS[tk]
+        query = f'"France" OR "Europe" {tcfg["q_fr"]}'
+        national_pool.append(
+            _register(
+                state,
+                {
+                    "id": _sid(f"M1:TOPIC:{tk}"),
+                    "name": f"Digest Topic · {tcfg['label']}",
+                    "tier": "L4",
+                    "type": "rss",
+                    "url": build_gnews_url(query, "fr", "FR", "FR:fr"),
+                    "region": "Europe",
+                    "country": "FR",
+                    "admin1": "",
+                    "city": "",
+                    "topic": tk,
+                    "lang": "fr",
+                    "max_items": 10,
+                },
+            )
+        )
+
+    return state, "default_digest", national_pool[:42], local_pool[:48]
 
 
 def mark_source_result(state: dict, source_id: str, ok: bool) -> None:
     src = state["sources"].get(source_id)
     if not src:
-        return
-    src["last_fetched"] = int(time.time())
-    if ok:
-        src["fail_count"] = 0
-    else:
-        src["fail_count"] = src.get("fail_count", 0) + 1
-        if src["fail_count"] >= 8:
-            src["enabled"] = False
