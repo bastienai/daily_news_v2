@@ -1,6 +1,7 @@
 import hashlib
 import json
 import os
+import sys
 import time
 from urllib.parse import quote_plus
 
@@ -10,6 +11,10 @@ ROOT_DIR = (
     if os.path.basename(SCRIPT_DIR) == "scripts"
     else SCRIPT_DIR
 )
+for _p in (ROOT_DIR, SCRIPT_DIR):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
 CONFIG_DIR = os.path.join(ROOT_DIR, "config")
 DYNAMIC_SOURCES_PATH = os.path.join(CONFIG_DIR, "dynamic_sources.json")
 TOPIC_SITES_PATH = os.path.join(CONFIG_DIR, "topic_sites.json")
@@ -145,10 +150,13 @@ def _sid(key: str) -> str:
 
 def load_dynamic_state() -> dict:
     if os.path.exists(DYNAMIC_SOURCES_PATH):
-        with open(DYNAMIC_SOURCES_PATH, "r", encoding="utf-8") as f:
-            data = json.load(f)
-            data.setdefault("sources", {})
-            return data
+        try:
+            with open(DYNAMIC_SOURCES_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                data.setdefault("sources", {})
+                return data
+        except Exception:
+            pass
     return {"sources": {}}
 
 
@@ -211,7 +219,11 @@ def build_mode_plan(local_city: str | None = None, local_admin1: str | None = No
         for tk, tcfg in TOPICS.items():
             doms = topic_sites.get(tk, [])
             for lang, hl, gl, ceid in ((country["hl"], country["hl"], country["gl"], country["ceid"]), ("en", "en", "US", "US:en")):
-                query = build_topic_site_query(tk, lang=lang, scope=scope, domains=doms) if doms else f'"{scope}" {tcfg["q_fr"] if lang == "fr" else tcfg["q_en"]}'
+                query = (
+                    build_topic_site_query(tk, lang=lang, scope=scope, domains=doms)
+                    if doms
+                    else f'"{scope}" {tcfg["q_fr"] if lang == "fr" else tcfg["q_en"]}'
+                )
                 pool = local_pool if tk == "local" else national_pool
                 pool.append(_register(state, {
                     "id": _sid(f"M2:{country['code']}:{scope}:{tk}:{lang}"),
