@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 from geo_sources import (
     ROOT_DIR,
     build_dual_channel_plan,
+    get_city_catalog,
     mark_source_result,
     save_dynamic_state,
 )
@@ -21,7 +22,7 @@ HISTORY_DIR = os.path.join(DATA_DIR, "history")
 CITIES_DIR = os.path.join(DATA_DIR, "cities")
 LATEST_PATH = os.path.join(DATA_DIR, "latest.json")
 
-MAX_TOTAL_ARTICLES = 300
+MAX_TOTAL_ARTICLES = 450
 HISTORY_MAX_DAYS = 7
 REQUEST_TIMEOUT = 15
 
@@ -35,9 +36,7 @@ def load_static_sources() -> list[dict]:
         return []
     with open(SOURCES_PATH, "r", encoding="utf-8") as f:
         data = json.load(f)
-    if isinstance(data, list):
-        return data
-    return data.get("sources", [])
+    return data if isinstance(data, list) else data.get("sources", [])
 
 
 def strip_html(text: str) -> str:
@@ -57,7 +56,7 @@ def fetch_rss_items(src: dict) -> list[dict]:
     req = urllib.request.Request(
         src["url"],
         headers={
-            "User-Agent": "Mozilla/5.0 (compatible; DailyNewsBot/2.0)",
+            "User-Agent": "Mozilla/5.0 (compatible; DailyNewsBot/2.1)",
             "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*",
         },
     )
@@ -89,7 +88,7 @@ def fetch_rss_items(src: dict) -> list[dict]:
                 "country": src.get("country") or "INTL",
                 "admin1": src.get("admin1"),
                 "city": src.get("city"),
-                "topic": src.get("topic") or "general",
+                "topic": src.get("topic") or "breaking",
                 "lang": src.get("lang") or "en",
                 "tier": src.get("tier") or "L1",
             }
@@ -97,8 +96,7 @@ def fetch_rss_items(src: dict) -> list[dict]:
             results.append(item)
         return results
 
-    ns = {"atom": "http://www.w3.org/2005/Atom"}
-    entries = root.findall(".//atom:entry", ns) or root.findall(".//{http://www.w3.org/2005/Atom}entry")
+    entries = root.findall(".//{http://www.w3.org/2005/Atom}entry")
     for entry in entries[:max_items]:
         title = strip_html(entry.findtext("{http://www.w3.org/2005/Atom}title") or "")
         link_el = entry.find("{http://www.w3.org/2005/Atom}link")
@@ -125,7 +123,7 @@ def fetch_rss_items(src: dict) -> list[dict]:
             "country": src.get("country") or "INTL",
             "admin1": src.get("admin1"),
             "city": src.get("city"),
-            "topic": src.get("topic") or "general",
+            "topic": src.get("topic") or "breaking",
             "lang": src.get("lang") or "en",
             "tier": src.get("tier") or "L1",
         }
@@ -134,7 +132,7 @@ def fetch_rss_items(src: dict) -> list[dict]:
     return results
 
 
-def fetch_channel(sources: list[dict], state: dict, workers: int = 8) -> list[dict]:
+def fetch_channel(sources: list[dict], state: dict, workers: int = 10) -> list[dict]:
     collected: list[dict] = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
         futures = {pool.submit(fetch_rss_items, src): src for src in sources}
@@ -144,14 +142,13 @@ def fetch_channel(sources: list[dict], state: dict, workers: int = 8) -> list[di
                 rows = fut.result()
                 mark_source_result(state, src["id"], ok=True)
                 collected.extend(rows)
-                print(f"[OK] {src.get('tier')} {src.get('name')}: {len(rows)}")
             except Exception as exc:
                 mark_source_result(state, src["id"], ok=False)
                 print(f"[WARN] {src.get('id')} ({src.get('name')}): {exc}")
     return collected
 
 
-def maybe_summarize_batch(articles: list[dict], limit: int = 20) -> None:
+def maybe_summarize_batch(articles: list[dict], limit: int = 15) -> None:
     if not (LLM_API_KEY and LLM_BASE_URL and LLM_MODEL):
         return
     endpoint = f"{LLM_BASE_URL}/chat/completions"
@@ -193,14 +190,22 @@ def load_previous_articles() -> list[dict]:
         return []
     try:
         with open(LATEST_PATH, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        return data.get("articles", [])
+            return json.load(f).get("articles", [])
     except Exception:
         return []
 
 
-def build_facets(articles: list[dict]) -> dict:
+def build_facets(articles: list[dict], local_city: str | None) -> dict:
     regions, cities, topics, languages = set(), set(), set(), set()
+    catalog = get_city_catalog()
+    for c in catalog:
+        if c.get("region"):
+            regions.add(c["region"])
+        if c.get("city"):
+            cities.add(c["city"])
+    if local_city:
+        cities.add(local_city)
+
     for a in articles:
         if a.get("region"):
             regions.add(a["region"])
@@ -210,11 +215,13 @@ def build_facets(articles: list[dict]) -> dict:
             topics.add(a["topic"])
         if a.get("lang"):
             languages.add(a["lang"])
+
     return {
         "regions": sorted(regions),
         "cities": sorted(cities),
         "topics": sorted(topics),
         "languages": sorted(languages),
+        "city_catalog": catalog,
     }
 
 
@@ -223,10 +230,7 @@ def prune_history_files(now_utc: dt.datetime) -> None:
         return
     cutoff = (now_utc - dt.timedelta(days=HISTORY_MAX_DAYS)).strftime("%Y-%m-%d")
     for fname in os.listdir(HISTORY_DIR):
-        if not fname.endswith(".json"):
-            continue
-        day = fname[:-5]
-        if day < cutoff:
+        if fname.endswith(".json") and fname[:-5] < cutoff:
             try:
                 os.remove(os.path.join(HISTORY_DIR, fname))
             except OSError:
@@ -244,7 +248,7 @@ def write_outputs(articles: list[dict], local_city: str | None) -> str:
     payload = {
         "updated_at": updated_at,
         "count": len(articles),
-        "facets": build_facets(articles),
+        "facets": build_facets(articles, local_city),
         "articles": articles,
     }
     with open(LATEST_PATH, "w", encoding="utf-8") as f:
@@ -259,12 +263,7 @@ def write_outputs(articles: list[dict], local_city: str | None) -> str:
         slug = re.sub(r"[^a-z0-9]+", "-", local_city.lower()).strip("-") or "local"
         city_rows = [a for a in articles if (a.get("city") or "").lower() == local_city.lower()]
         with open(os.path.join(CITIES_DIR, f"{slug}.json"), "w", encoding="utf-8") as f:
-            json.dump(
-                {"city": local_city, "updated_at": updated_at, "articles": city_rows},
-                f,
-                ensure_ascii=False,
-                indent=2,
-            )
+            json.dump({"city": local_city, "updated_at": updated_at, "articles": city_rows}, f, ensure_ascii=False, indent=2)
     return updated_at
 
 
@@ -281,8 +280,8 @@ def main() -> None:
         local_country=local_country,
     )
 
-    national_items = fetch_channel(national_sources, state, workers=8)
-    local_items = fetch_channel(local_sources, state, workers=6)
+    national_items = fetch_channel(national_sources, state, workers=10)
+    local_items = fetch_channel(local_sources, state, workers=8)
     save_dynamic_state(state)
 
     merged_map: dict[str, dict] = {}
@@ -296,10 +295,7 @@ def main() -> None:
     maybe_summarize_batch(merged_articles, limit=15)
 
     updated_at = write_outputs(merged_articles, local_city)
-    print(
-        f"[DONE] total={len(merged_articles)} local={len(local_items)} "
-        f"national={len(national_items)} updated_at={updated_at}"
-    )
+    print(f"[DONE] total={len(merged_articles)} local={len(local_items)} national={len(national_items)} updated_at={updated_at}")
 
 
 if __name__ == "__main__":
