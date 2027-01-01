@@ -32,6 +32,16 @@
       "last_fetched_at": 1798791584,
       "topic": "local"
     },
+    "dyn-0d264a9de7e3": {
+      "admin1": "Baden-Württemberg",
+      "city": "Stuttgart",
+      "country": "DE",
+      "expires_at": 1798814568,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798792968,
+      "topic": "local"
+    },
     "dyn-0d67c0456f4a": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Toulon",
@@ -72,14 +82,34 @@
       "last_fetched_at": 1798791584,
       "topic": "local"
     },
+    "dyn-1326f9b4f149": {
+      "admin1": "",
+      "city": "Stockholm",
+      "country": "SE",
+      "expires_at": 1798814568,
+      "fail_count": 0,
+      "last_count": 10,
+      "last_fetched_at": 1798792968,
+      "topic": "breaking"
+    },
+    "dyn-13de266baf75": {
+      "admin1": "",
+      "city": "Copenhagen",
+      "country": "DK",
+      "expires_at": 1798814568,
+      "fail_count": 0,
+      "last_count": 10,
+      "last_fetched_at": 1798792968,
+      "topic": "breaking"
+    },
     "dyn-15f51d99b8b1": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Nice",
       "country": "FR",
-      "expires_at": 1798813184,
+      "expires_at": 1798814568,
       "fail_count": 0,
       "last_count": 8,
-      "last_fetched_at": 1798791584,
+      "last_fetched_at": 1798792968,
       "topic": "local"
     },
     "dyn-186b5daf071d": {
@@ -122,6 +152,16 @@
       "last_fetched_at": 1798792603,
       "topic": "movies_tv"
     },
+    "dyn-2367f68687da": {
+      "admin1": "",
+      "city": "",
+      "country": "FR",
+      "expires_at": 1798814568,
+      "fail_count": 0,
+      "last_count": 10,
+      "last_fetched_at": 1798792968,
+      "topic": "finance"
+    },
     "dyn-2511f3a0b137": {
       "admin1": "Basque Country",
       "city": "Bilbao",
@@ -136,11 +176,21 @@
       "admin1": "Île-de-France",
       "city": "Paris",
       "country": "FR",
-      "expires_at": 1798813184,
+      "expires_at": 1798814568,
       "fail_count": 0,
       "last_count": 8,
-      "last_fetched_at": 1798791584,
+      "last_fetched_at": 1798792968,
       "topic": "local"
+    },
+    "dyn-298c37e4f4cd": {
+      "admin1": "",
+      "city": "",
+      "country": "FR",
+      "expires_at": 1798814568,
+      "fail_count": 0,
+      "last_count": 10,
+      "last_fetched_at": 1798792968,
+      "topic": "breaking"
     },
     "dyn-2ae7ed84d336": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -151,6 +201,26 @@
       "last_count": 15,
       "last_fetched_at": 1798792479,
       "topic": "ai"
+    },
+    "dyn-2ba25328dcd3": {
+      "admin1": "",
+      "city": "",
+      "country": "FR",
+      "expires_at": 1798814568,
+      "fail_count": 0,
+      "last_count": 10,
+      "last_fetched_at": 1798792968,
+      "topic": "weather"
+    },
+    "dyn-2c0c16b76fc2": {
+      "admin1": "",
+      "city": "",
+      "country": "FR",
+      "expires_at": 1798814568,
+      "fail_count": 0,
+      "last_count": 10,
+      "last_fetched_at": 1798792968,
+      "topic": "stocks"
     },
     "dyn-2e2bb4bdfe0c": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -206,20 +276,20 @@
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Marseille",
       "country": "FR",
-      "expires_at": 1798813184,
+      "expires_at": 1798814568,
       "fail_count": 0,
       "last_count": 8,
-      "last_fetched_at": 1798791584,
+      "last_fetched_at": 1798792968,
       "topic": "local"
     },
     "dyn-3c6b08d9f897": {
       "admin1": "Auvergne-Rhône-Alpes",
       "city": "Lyon",
       "country": "FR",
-      "expires_at": 1798813184,
+      "expires_at": 1798814568,
       "fail_count": 0,
       "last_count": 8,
-      "last_fetched_at": 1798791584,
+      "last_fetched_at": 1798792968,
       "topic": "local"
     },
     "dyn-3deced336449": {
@@ -236,10 +306,10 @@
       "admin1": "Grand Est",
       "city": "Strasbourg",
       "country": "FR",
-      "expires_at": 1798813184,
+      "expires_at": 1798814568,
       "fail_count": 0,
       "last_count": 8,
-      "last_fetched_at": 1798791584,
+      "last_fetched_at": 1798792968,
       "topic": "local"
     },
     "dyn-41bdc1e18ec8": {
@@ -426,10 +496,20 @@
       "admin1": "Pays de la Loire",
       "city": "Nantes",
       "country": "FR",
-      "expires_at": 1798813184,
+      "expires_at": 1798814568,
       "fail_count": 0,
       "last_count": 8,
-      "last_fetched_at": 1798791584,
+      "last_fetched_at": 1798792968,
+      "topic": "local"
+    },
+    "dyn-5f16d67bb1e6": {
+      "admin1": "North Rhine-Westphalia",
+      "city": "Düsseldorf",
+      "country": "DE",
+      "expires_at": 1798814568,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798792968,
       "topic": "local"
     },
     "dyn-683b2f682929": {
@@ -481,6 +561,16 @@
       "last_count": 15,
       "last_fetched_at": 1798792398,
       "topic": "ai"
+    },
+    "dyn-6bdbf16221c5": {
+      "admin1": "",
+      "city": "",
+      "country": "FR",
+      "expires_at": 1798814568,
+      "fail_count": 0,
+      "last_count": 20,
+      "last_fetched_at": 1798792968,
+      "topic": "breaking"
     },
     "dyn-70b1e96e1c40": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -552,6 +642,16 @@
       "last_fetched_at": 1798792603,
       "topic": "tech"
     },
+    "dyn-8a1af466b42a": {
+      "admin1": "Hamburg",
+      "city": "Hamburg",
+      "country": "DE",
+      "expires_at": 1798814568,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798792968,
+      "topic": "local"
+    },
     "dyn-90be29f26abb": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Nice",
@@ -561,6 +661,16 @@
       "last_count": 15,
       "last_fetched_at": 1798792603,
       "topic": "stocks"
+    },
+    "dyn-918fb93ae627": {
+      "admin1": "Berlin",
+      "city": "Berlin",
+      "country": "DE",
+      "expires_at": 1798814568,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798792968,
+      "topic": "local"
     },
     "dyn-932f14787310": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -682,6 +792,36 @@
       "last_fetched_at": 1798792256,
       "topic": "music"
     },
+    "dyn-aaf68e54291e": {
+      "admin1": "",
+      "city": "",
+      "country": "FR",
+      "expires_at": 1798814568,
+      "fail_count": 0,
+      "last_count": 10,
+      "last_fetched_at": 1798792968,
+      "topic": "ai"
+    },
+    "dyn-abd9c10502d0": {
+      "admin1": "",
+      "city": "Oslo",
+      "country": "NO",
+      "expires_at": 1798814568,
+      "fail_count": 0,
+      "last_count": 10,
+      "last_fetched_at": 1798792968,
+      "topic": "breaking"
+    },
+    "dyn-ad4346441c03": {
+      "admin1": "Hesse",
+      "city": "Frankfurt",
+      "country": "DE",
+      "expires_at": 1798814568,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798792968,
+      "topic": "local"
+    },
     "dyn-af373638007a": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Aix-en-Provence",
@@ -696,10 +836,20 @@
       "admin1": "Occitanie",
       "city": "Toulouse",
       "country": "FR",
-      "expires_at": 1798813184,
+      "expires_at": 1798814568,
       "fail_count": 0,
       "last_count": 8,
-      "last_fetched_at": 1798791584,
+      "last_fetched_at": 1798792968,
+      "topic": "local"
+    },
+    "dyn-b7feb1cf65a5": {
+      "admin1": "North Rhine-Westphalia",
+      "city": "Cologne",
+      "country": "DE",
+      "expires_at": 1798814568,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798792968,
       "topic": "local"
     },
     "dyn-baf7fb6ad31f": {
@@ -766,10 +916,10 @@
       "admin1": "Nouvelle-Aquitaine",
       "city": "Bordeaux",
       "country": "FR",
-      "expires_at": 1798813184,
+      "expires_at": 1798814568,
       "fail_count": 0,
       "last_count": 8,
-      "last_fetched_at": 1798791584,
+      "last_fetched_at": 1798792968,
       "topic": "local"
     },
     "dyn-c5f94bdcd404": {
@@ -792,6 +942,16 @@
       "last_fetched_at": 1798792398,
       "topic": "stocks"
     },
+    "dyn-c858715ed5fb": {
+      "admin1": "",
+      "city": "Helsinki",
+      "country": "FI",
+      "expires_at": 1798814568,
+      "fail_count": 0,
+      "last_count": 10,
+      "last_fetched_at": 1798792968,
+      "topic": "breaking"
+    },
     "dyn-ccda4368d608": {
       "admin1": "Community of Madrid",
       "city": "Madrid",
@@ -800,6 +960,16 @@
       "fail_count": 0,
       "last_count": 6,
       "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-d3aa5cb5c9aa": {
+      "admin1": "Saxony",
+      "city": "Leipzig",
+      "country": "DE",
+      "expires_at": 1798814568,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798792968,
       "topic": "local"
     },
     "dyn-ddd401717ee6": {
@@ -822,14 +992,24 @@
       "last_fetched_at": 1798792256,
       "topic": "ai"
     },
+    "dyn-e3d6ef75f6b2": {
+      "admin1": "North Rhine-Westphalia",
+      "city": "Dortmund",
+      "country": "DE",
+      "expires_at": 1798814568,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798792968,
+      "topic": "local"
+    },
     "dyn-e4a092f82ea5": {
       "admin1": "Occitanie",
       "city": "Montpellier",
       "country": "FR",
-      "expires_at": 1798813184,
+      "expires_at": 1798814568,
       "fail_count": 0,
       "last_count": 8,
-      "last_fetched_at": 1798791584,
+      "last_fetched_at": 1798792968,
       "topic": "local"
     },
     "dyn-f08410f62e38": {
@@ -841,6 +1021,36 @@
       "last_count": 6,
       "last_fetched_at": 1798791584,
       "topic": "local"
+    },
+    "dyn-f0b9c22ef561": {
+      "admin1": "North Rhine-Westphalia",
+      "city": "Essen",
+      "country": "DE",
+      "expires_at": 1798814568,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798792968,
+      "topic": "local"
+    },
+    "dyn-f2cd0d6ea64e": {
+      "admin1": "Bavaria",
+      "city": "Munich",
+      "country": "DE",
+      "expires_at": 1798814568,
+      "fail_count": 0,
+      "last_count": 6,
+      "last_fetched_at": 1798792968,
+      "topic": "local"
+    },
+    "dyn-f4268dcdcb6f": {
+      "admin1": "",
+      "city": "",
+      "country": "FR",
+      "expires_at": 1798814568,
+      "fail_count": 0,
+      "last_count": 10,
+      "last_fetched_at": 1798792968,
+      "topic": "tech"
     },
     "dyn-f4a63bb9ffa3": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -903,7 +1113,7 @@
       "topic": "food"
     }
   },
-  "last_run_at": "2027-01-01T08:36:44Z",
+  "last_run_at": "2027-01-01T08:42:51Z",
   "ttl_seconds": 21600,
   "version": 1
 }
