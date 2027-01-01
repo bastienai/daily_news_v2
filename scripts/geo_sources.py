@@ -12,6 +12,7 @@ ROOT_DIR = (
 )
 CONFIG_DIR = os.path.join(ROOT_DIR, "config")
 DYNAMIC_SOURCES_PATH = os.path.join(CONFIG_DIR, "dynamic_sources.json")
+TOPIC_SITES_PATH = os.path.join(CONFIG_DIR, "topic_sites.json")
 
 TOPICS = {
     "breaking": {
@@ -76,6 +77,25 @@ TOPICS = {
     },
 }
 
+DEFAULT_TOPIC_SITES: dict[str, list[str]] = {
+    "movies_tv": ["allocine.fr", "imdb.com", "variety.com", "hollywoodreporter.com"],
+    "music": ["billboard.com", "rollingstone.com", "pitchfork.com", "lesinrocks.com"],
+    "tech": ["theverge.com", "arstechnica.com", "techcrunch.com", "numerama.com"],
+    "ai": ["venturebeat.com", "huggingface.co", "01net.com", "techcrunch.com"],
+    "finance": ["reuters.com", "lesechos.fr", "cnbc.com", "ft.com"],
+    "stocks": ["finance.yahoo.com", "marketwatch.com", "boursorama.com", "investing.com"],
+    "travel": ["lonelyplanet.com", "cntraveler.com", "lechotouristique.com", "skift.com"],
+    "food": ["eater.com", "guide.michelin.com", "marmiton.org", "750g.com"],
+    "shopping": ["wirecutter.com", "dealabs.com", "rtings.com", "quechoisir.org"],
+    "weather": ["meteofrance.com", "accuweather.com", "weather.com", "ecmwf.int"],
+}
+
+# 可选：官方 YouTube 频道 Feed（免费无配额，适合音乐/影视补充）
+YOUTUBE_CHANNEL_FEEDS: list[dict] = [
+    {"name": "YouTube Music", "channel_id": "UC-9-kyTW8ZkZNDHQJ6FgpwQ", "topic": "music"},
+    {"name": "YouTube Movies", "channel_id": "UClgRkhTG3ZKwrpcV0OJ7pWQ", "topic": "movies_tv"},
+]
+
 ADMIN_TREE = [
     {
         "code": "FR",
@@ -85,27 +105,14 @@ ADMIN_TREE = [
         "gl": "FR",
         "ceid": "FR:fr",
         "mode1_top10": [
-            "Paris",
-            "Marseille",
-            "Lyon",
-            "Toulouse",
-            "Nice",
-            "Nantes",
-            "Montpellier",
-            "Strasbourg",
-            "Bordeaux",
-            "Lille",
+            "Paris", "Marseille", "Lyon", "Toulouse", "Nice",
+            "Nantes", "Montpellier", "Strasbourg", "Bordeaux", "Lille",
         ],
         "admins": {
             "Île-de-France": ["Paris", "Versailles", "Boulogne-Billancourt"],
             "Provence-Alpes-Côte d'Azur": [
-                "Marseille",
-                "Nice",
-                "Toulon",
-                "Cannes",
-                "Aix-en-Provence",
-                "Salernes",
-                "Draguignan",
+                "Marseille", "Nice", "Toulon", "Cannes",
+                "Aix-en-Provence", "Salernes", "Draguignan",
             ],
             "Auvergne-Rhône-Alpes": ["Lyon", "Grenoble", "Saint-Étienne", "Annecy"],
             "Occitanie": ["Toulouse", "Montpellier", "Nîmes", "Perpignan"],
@@ -125,16 +132,8 @@ ADMIN_TREE = [
         "gl": "ES",
         "ceid": "ES:es",
         "mode1_top10": [
-            "Madrid",
-            "Barcelona",
-            "Valencia",
-            "Seville",
-            "Zaragoza",
-            "Málaga",
-            "Las Palmas",
-            "Bilbao",
-            "Murcia",
-            "Valladolid",
+            "Madrid", "Barcelona", "Valencia", "Seville", "Zaragoza",
+            "Málaga", "Las Palmas", "Bilbao", "Murcia", "Valladolid",
         ],
         "admins": {
             "Community of Madrid": ["Madrid", "Móstoles", "Alcalá de Henares"],
@@ -156,16 +155,8 @@ ADMIN_TREE = [
         "gl": "IT",
         "ceid": "IT:it",
         "mode1_top10": [
-            "Rome",
-            "Milan",
-            "Naples",
-            "Turin",
-            "Palermo",
-            "Genoa",
-            "Bologna",
-            "Florence",
-            "Bari",
-            "Catania",
+            "Rome", "Milan", "Naples", "Turin", "Palermo",
+            "Genoa", "Bologna", "Florence", "Bari", "Catania",
         ],
         "admins": {
             "Lazio": ["Rome", "Latina"],
@@ -188,16 +179,8 @@ ADMIN_TREE = [
         "gl": "DE",
         "ceid": "DE:de",
         "mode1_top10": [
-            "Berlin",
-            "Hamburg",
-            "Munich",
-            "Cologne",
-            "Frankfurt",
-            "Stuttgart",
-            "Düsseldorf",
-            "Leipzig",
-            "Dortmund",
-            "Essen",
+            "Berlin", "Hamburg", "Munich", "Cologne", "Frankfurt",
+            "Stuttgart", "Düsseldorf", "Leipzig", "Dortmund", "Essen",
         ],
         "admins": {
             "Berlin": ["Berlin"],
@@ -272,11 +255,40 @@ ADMIN_TREE = [
 ]
 
 
+def load_topic_sites() -> dict[str, list[str]]:
+    merged = {k: list(v) for k, v in DEFAULT_TOPIC_SITES.items()}
+    if os.path.exists(TOPIC_SITES_PATH):
+        try:
+            with open(TOPIC_SITES_PATH, "r", encoding="utf-8") as f:
+                raw = json.load(f)
+            for k, v in raw.items():
+                active = v.get("active") if isinstance(v, dict) else v
+                if isinstance(active, list) and active:
+                    merged[k] = list(dict.fromkeys(active))
+        except Exception:
+            pass
+    return merged
+
+
 def build_gnews_url(query: str, hl: str, gl: str, ceid: str) -> str:
     return (
         f"https://news.google.com/rss/search"
         f"?q={quote_plus(query)}&hl={quote_plus(hl)}&gl={quote_plus(gl)}&ceid={quote_plus(ceid)}"
     )
+
+
+def build_topic_site_query(
+    topic_key: str,
+    lang: str = "fr",
+    scope: str | None = None,
+    domains: list[str] | None = None,
+) -> str:
+    tcfg = TOPICS.get(topic_key, TOPICS["breaking"])
+    q_topic = tcfg["q_fr"] if lang == "fr" else tcfg["q_en"]
+    doms = domains or []
+    site_expr = "(" + " OR ".join(f"site:{d}" for d in doms[:6]) + ")" if doms else ""
+    parts = [p for p in [f'"{scope}"' if scope else "", site_expr, q_topic] if p]
+    return " ".join(parts)
 
 
 def _sid(key: str) -> str:
@@ -352,6 +364,7 @@ def build_mode_plan(
     local_country: str | None = None,
 ) -> tuple[dict, str, list[dict], list[dict]]:
     state = load_dynamic_state()
+    topic_sites = load_topic_sites()
     national_pool: list[dict] = []
     local_pool: list[dict] = []
 
@@ -377,38 +390,40 @@ def build_mode_plan(
                     break
 
         target_label = (local_city or local_admin1 or country["name"]).strip()
-        scope_q = f'"{local_city}"' if local_city else f'"{local_admin1}"'
+        scope = local_city or local_admin1
 
         for tk, tcfg in TOPICS.items():
-            q_topic = tcfg["q_fr"] if country["hl"] == "fr" else tcfg["q_en"]
-            pool = local_pool if tk == "local" else national_pool
-            pool.append(
-                _register(
-                    state,
-                    {
-                        "id": _sid(
-                            f"M2:{country['code']}:{local_admin1}:{local_city}:{tk}"
-                        ),
-                        "name": f"Focus {target_label} · {tcfg['label']}",
-                        "tier": "L3" if tk == "local" else "L4",
-                        "type": "rss",
-                        "url": build_gnews_url(
-                            f"{scope_q} {q_topic}",
-                            country["hl"],
-                            country["gl"],
-                            country["ceid"],
-                        ),
-                        "region": country["macro"],
-                        "country": country["code"],
-                        "admin1": local_admin1 or "",
-                        "city": local_city or "",
-                        "topic": tk,
-                        "lang": country["hl"],
-                        "max_items": 15,
-                    },
+            doms = topic_sites.get(tk, [])
+            for lang, hl, gl, ceid in (
+                (country["hl"], country["hl"], country["gl"], country["ceid"]),
+                ("en", "en", "US", "US:en"),
+            ):
+                query = (
+                    build_topic_site_query(tk, lang=lang, scope=scope, domains=doms)
+                    if doms
+                    else f'"{scope}" {tcfg["q_fr"] if lang == "fr" else tcfg["q_en"]}'
                 )
-            )
-        return state, "focused", national_pool[:36], local_pool[:16]
+                pool = local_pool if tk == "local" else national_pool
+                pool.append(
+                    _register(
+                        state,
+                        {
+                            "id": _sid(f"M2:{country['code']}:{scope}:{tk}:{lang}"),
+                            "name": f"Focus {target_label} · {tcfg['label']} ({lang})",
+                            "tier": "L3" if tk == "local" else "L4",
+                            "type": "rss",
+                            "url": build_gnews_url(query, hl, gl, ceid),
+                            "region": country["macro"],
+                            "country": country["code"],
+                            "admin1": local_admin1 or "",
+                            "city": local_city or "",
+                            "topic": tk,
+                            "lang": lang,
+                            "max_items": 20,
+                        },
+                    )
+                )
+        return state, "focused", national_pool[:48], local_pool[:24]
 
     fr = _find_country_by_code("FR")
     national_pool.append(
@@ -421,9 +436,7 @@ def build_mode_plan(
                 "type": "rss",
                 "url": build_gnews_url(
                     '"France" (en direct OR alerte info OR breaking news)',
-                    "fr",
-                    "FR",
-                    "FR:fr",
+                    "fr", "FR", "FR:fr",
                 ),
                 "region": "Europe",
                 "country": "FR",
@@ -431,7 +444,7 @@ def build_mode_plan(
                 "city": "",
                 "topic": "breaking",
                 "lang": "fr",
-                "max_items": 20,
+                "max_items": 25,
             },
         )
     )
@@ -447,13 +460,11 @@ def build_mode_plan(
                     "url": build_gnews_url(f'"{city}" France', "fr", "FR", "FR:fr"),
                     "region": "Europe",
                     "country": "FR",
-                    "admin1": next(
-                        (k for k, v in fr["admins"].items() if city in v), ""
-                    ),
+                    "admin1": next((k for k, v in fr["admins"].items() if city in v), ""),
                     "city": city,
                     "topic": "local",
                     "lang": "fr",
-                    "max_items": 8,
+                    "max_items": 10,
                 },
             )
         )
@@ -474,13 +485,11 @@ def build_mode_plan(
                         ),
                         "region": "Europe",
                         "country": code,
-                        "admin1": next(
-                            (k for k, v in c["admins"].items() if city in v), ""
-                        ),
+                        "admin1": next((k for k, v in c["admins"].items() if city in v), ""),
                         "city": city,
                         "topic": "local",
                         "lang": c["hl"],
-                        "max_items": 6,
+                        "max_items": 8,
                     },
                 )
             )
@@ -495,53 +504,87 @@ def build_mode_plan(
                     "name": f"Nordics · {c['name']}",
                     "tier": "L2",
                     "type": "rss",
-                    "url": build_gnews_url(
-                        f'"{c["name"]}"', c["hl"], c["gl"], c["ceid"]
-                    ),
+                    "url": build_gnews_url(f'"{c["name"]}"', c["hl"], c["gl"], c["ceid"]),
                     "region": "Nordics",
                     "country": code,
                     "admin1": "",
                     "city": c["mode1_top10"][0],
                     "topic": "breaking",
                     "lang": c["hl"],
-                    "max_items": 10,
+                    "max_items": 12,
                 },
             )
         )
 
-    topic_keys = [k for k in TOPICS.keys() if k != "local"]
-    t_cursor = int(state.get("topic_cursor", 0)) % len(topic_keys)
-    topic_batch = 6
-    selected_topics = [
-        topic_keys[(t_cursor + i) % len(topic_keys)]
-        for i in range(min(topic_batch, len(topic_keys)))
-    ]
-    state["topic_cursor"] = (t_cursor + topic_batch) % len(topic_keys)
-
-    for tk in selected_topics:
-        tcfg = TOPICS[tk]
-        query = f'"France" OR "Europe" {tcfg["q_fr"]}'
+    # 全分类双语（FR + EN）+ 站点增强，避免单分类条数过少
+    for tk, tcfg in TOPICS.items():
+        if tk == "local":
+            continue
+        doms = topic_sites.get(tk, [])
+        q_fr = build_topic_site_query(tk, lang="fr", scope="Europe", domains=doms[:3])
+        q_en = build_topic_site_query(tk, lang="en", scope=None, domains=doms[1:5])
         national_pool.append(
             _register(
                 state,
                 {
-                    "id": _sid(f"M1:TOPIC:{tk}"),
-                    "name": f"Digest Topic · {tcfg['label']}",
+                    "id": _sid(f"M1:TOPIC:{tk}:fr"),
+                    "name": f"Digest · {tcfg['label']} (FR)",
                     "tier": "L4",
                     "type": "rss",
-                    "url": build_gnews_url(query, "fr", "FR", "FR:fr"),
+                    "url": build_gnews_url(q_fr, "fr", "FR", "FR:fr"),
                     "region": "Europe",
                     "country": "FR",
                     "admin1": "",
                     "city": "",
                     "topic": tk,
                     "lang": "fr",
-                    "max_items": 10,
+                    "max_items": 25,
+                },
+            )
+        )
+        national_pool.append(
+            _register(
+                state,
+                {
+                    "id": _sid(f"M1:TOPIC:{tk}:en"),
+                    "name": f"Digest · {tcfg['label']} (EN)",
+                    "tier": "L4",
+                    "type": "rss",
+                    "url": build_gnews_url(q_en, "en", "US", "US:en"),
+                    "region": "Europe",
+                    "country": "FR",
+                    "admin1": "",
+                    "city": "",
+                    "topic": tk,
+                    "lang": "en",
+                    "max_items": 25,
                 },
             )
         )
 
-    return state, "default_digest", national_pool[:42], local_pool[:48]
+    # YouTube 频道 Feed（音乐/影视无配额补充）
+    for yc in YOUTUBE_CHANNEL_FEEDS:
+        national_pool.append(
+            _register(
+                state,
+                {
+                    "id": _sid(f"YT:{yc['channel_id']}"),
+                    "name": f"YT · {yc['name']}",
+                    "tier": "L4",
+                    "type": "rss",
+                    "url": f"https://www.youtube.com/feeds/videos.xml?channel_id={yc['channel_id']}",
+                    "region": "Europe",
+                    "country": "FR",
+                    "admin1": "",
+                    "city": "",
+                    "topic": yc["topic"],
+                    "lang": "en",
+                    "max_items": 15,
+                },
+            )
+        )
+
+    return state, "default_digest", national_pool[:64], local_pool[:48]
 
 
 def mark_source_result(state: dict, source_id: str, ok: bool) -> None:
