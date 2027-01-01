@@ -92,6 +92,16 @@
       "last_fetched_at": 1798791584,
       "topic": "local"
     },
+    "dyn-36620f4604c2": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "expires_at": 1798813856,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792256,
+      "topic": "food"
+    },
     "dyn-3b7da02530fe": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Marseille",
@@ -112,6 +122,16 @@
       "last_fetched_at": 1798791584,
       "topic": "local"
     },
+    "dyn-3deced336449": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "expires_at": 1798813856,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792256,
+      "topic": "tech"
+    },
     "dyn-416e342e7dd6": {
       "admin1": "Grand Est",
       "city": "Strasbourg",
@@ -121,6 +141,16 @@
       "last_count": 8,
       "last_fetched_at": 1798791584,
       "topic": "local"
+    },
+    "dyn-45b49835c073": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "expires_at": 1798813856,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792256,
+      "topic": "movies_tv"
     },
     "dyn-4fb3b833e2d4": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -190,6 +220,16 @@
       "fail_count": 0,
       "last_count": 6,
       "last_fetched_at": 1798791584,
+      "topic": "local"
+    },
+    "dyn-5b79b44456cf": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "expires_at": 1798794056,
+      "fail_count": 1,
+      "last_count": 0,
+      "last_fetched_at": 1798792256,
       "topic": "local"
     },
     "dyn-5d606a1f42e0": {
@@ -262,6 +302,16 @@
       "last_fetched_at": 1798792004,
       "topic": "stocks"
     },
+    "dyn-932f14787310": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "expires_at": 1798813856,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792256,
+      "topic": "stocks"
+    },
     "dyn-96e450fe106f": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Nice",
@@ -292,6 +342,16 @@
       "last_fetched_at": 1798791584,
       "topic": "local"
     },
+    "dyn-9a6cc685037d": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "expires_at": 1798813856,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792256,
+      "topic": "breaking"
+    },
     "dyn-9ad236075173": {
       "admin1": "Piedmont",
       "city": "Turin",
@@ -311,6 +371,36 @@
       "last_count": 15,
       "last_fetched_at": 1798792004,
       "topic": "weather"
+    },
+    "dyn-a2c72f201348": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "expires_at": 1798813856,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792256,
+      "topic": "shopping"
+    },
+    "dyn-a8452c19c699": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "expires_at": 1798813856,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792256,
+      "topic": "music"
+    },
+    "dyn-af373638007a": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "expires_at": 1798813856,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792256,
+      "topic": "travel"
     },
     "dyn-b6028cc63d27": {
       "admin1": "Occitanie",
@@ -332,6 +422,16 @@
       "last_fetched_at": 1798792004,
       "topic": "finance"
     },
+    "dyn-bd2157b60082": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "expires_at": 1798813856,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792256,
+      "topic": "weather"
+    },
     "dyn-c0a1670688b2": {
       "admin1": "Emilia-Romagna",
       "city": "Bologna",
@@ -341,6 +441,16 @@
       "last_count": 6,
       "last_fetched_at": 1798791584,
       "topic": "local"
+    },
+    "dyn-c3afe703e2c0": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "expires_at": 1798813856,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792256,
+      "topic": "finance"
     },
     "dyn-c487934d2ff2": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -381,6 +491,16 @@
       "last_count": 15,
       "last_fetched_at": 1798792004,
       "topic": "local"
+    },
+    "dyn-dff916b4f863": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "expires_at": 1798813856,
+      "fail_count": 0,
+      "last_count": 15,
+      "last_fetched_at": 1798792256,
+      "topic": "ai"
     },
     "dyn-e4a092f82ea5": {
       "admin1": "Occitanie",
@@ -423,7 +543,7 @@
       "topic": "local"
     }
   },
-  "last_run_at": "2027-01-01T08:26:45Z",
+  "last_run_at": "2027-01-01T08:30:57Z",
   "ttl_seconds": 21600,
   "version": 1
 }

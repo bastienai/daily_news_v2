@@ -528,6 +528,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Brisbane%22&hl=en&gl=AU&ceid=AU%3Aen"
     },
+    "dyn-36620f4604c2": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-36620f4604c2",
+      "lang": "fr",
+      "last_fetched": 1798792257,
+      "max_items": 15,
+      "name": "Focus Aix-en-Provence · Food",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "food",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Aix-en-Provence%22+%28gastronomie+OR+restaurants+OR+cuisine%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-3b7da02530fe": {
       "admin1": "Provence-Alpes-Côte d'Azur",
       "city": "Marseille",
@@ -578,6 +595,23 @@
       "topic": "breaking",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Switzerland%22&hl=fr&gl=CH&ceid=CH%3Afr"
+    },
+    "dyn-3deced336449": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-3deced336449",
+      "lang": "fr",
+      "last_fetched": 1798792256,
+      "max_items": 15,
+      "name": "Focus Aix-en-Provence · Tech",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "tech",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Aix-en-Provence%22+%28technologie+OR+num%C3%A9rique%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-415fa24fda69": {
       "admin1": null,
@@ -663,6 +697,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Rio+de+Janeiro%22&hl=pt-419&gl=BR&ceid=BR%3Apt-419"
+    },
+    "dyn-45b49835c073": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-45b49835c073",
+      "lang": "fr",
+      "last_fetched": 1798792256,
+      "max_items": 15,
+      "name": "Focus Aix-en-Provence · Movies & TV",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "movies_tv",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Aix-en-Provence%22+%28cin%C3%A9ma+OR+films+OR+s%C3%A9ries+TV%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-46836ece2b7a": {
       "admin1": null,
@@ -918,6 +969,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Naples%22+Italy&hl=it&gl=IT&ceid=IT%3Ait"
+    },
+    "dyn-5b79b44456cf": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 1,
+      "id": "dyn-5b79b44456cf",
+      "lang": "fr",
+      "last_fetched": 1798792256,
+      "max_items": 15,
+      "name": "Focus Aix-en-Provence · Local",
+      "region": "Europe",
+      "tier": "L3",
+      "topic": "local",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Aix-en-Provence%22+%28actualit%C3%A9s+locales+OR+mairie%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-5c305b85572f": {
       "admin1": null,
@@ -1446,6 +1514,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Paris%22&hl=fr&gl=FR&ceid=FR%3Afr"
     },
+    "dyn-932f14787310": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-932f14787310",
+      "lang": "fr",
+      "last_fetched": 1798792256,
+      "max_items": 15,
+      "name": "Focus Aix-en-Provence · Stocks",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "stocks",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Aix-en-Provence%22+%28bourse+OR+actions+OR+CAC+40%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-9436a21764e9": {
       "admin1": null,
       "city": null,
@@ -1565,6 +1650,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Valencia%22+Spain&hl=es&gl=ES&ceid=ES%3Aes"
     },
+    "dyn-9a6cc685037d": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-9a6cc685037d",
+      "lang": "fr",
+      "last_fetched": 1798792256,
+      "max_items": 15,
+      "name": "Focus Aix-en-Provence · Breaking",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "breaking",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Aix-en-Provence%22+%28alerte+info+OR+en+direct%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-9ad236075173": {
       "admin1": "Piedmont",
       "city": "Turin",
@@ -1615,6 +1717,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Montreal%22&hl=en&gl=CA&ceid=CA%3Aen"
+    },
+    "dyn-a2c72f201348": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-a2c72f201348",
+      "lang": "fr",
+      "last_fetched": 1798792257,
+      "max_items": 15,
+      "name": "Focus Aix-en-Provence · Shopping",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "shopping",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Aix-en-Provence%22+%28shopping+OR+commerce+OR+promotions%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-a308c8004385": {
       "admin1": null,
@@ -1700,6 +1819,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Naples%22&hl=it&gl=IT&ceid=IT%3Ait"
+    },
+    "dyn-a8452c19c699": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-a8452c19c699",
+      "lang": "fr",
+      "last_fetched": 1798792256,
+      "max_items": 15,
+      "name": "Focus Aix-en-Provence · Music",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "music",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Aix-en-Provence%22+%28musique+OR+chansons+OR+album%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-aa6a8bad576f": {
       "admin1": null,
@@ -1802,6 +1938,23 @@
       "topic": "music",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22France%22+%28musique+OR+chansons+OR+album+OR+concerts%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
+    "dyn-af373638007a": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-af373638007a",
+      "lang": "fr",
+      "last_fetched": 1798792257,
+      "max_items": 15,
+      "name": "Focus Aix-en-Provence · Travel",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "travel",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Aix-en-Provence%22+%28voyage+OR+tourisme+OR+aviation%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-b5ac2bfde08e": {
       "admin1": null,
@@ -1939,6 +2092,23 @@
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Nice%22+%28finance+OR+%C3%A9conomie+OR+banque%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
+    "dyn-bd2157b60082": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-bd2157b60082",
+      "lang": "fr",
+      "last_fetched": 1798792257,
+      "max_items": 15,
+      "name": "Focus Aix-en-Provence · Weather",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "weather",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Aix-en-Provence%22+%28m%C3%A9t%C3%A9o+OR+pr%C3%A9visions+OR+climat%29&hl=fr&gl=FR&ceid=FR%3Afr"
+    },
     "dyn-c0a1670688b2": {
       "admin1": "Emilia-Romagna",
       "city": "Bologna",
@@ -1955,6 +2125,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Bologna%22+Italy&hl=it&gl=IT&ceid=IT%3Ait"
+    },
+    "dyn-c3afe703e2c0": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-c3afe703e2c0",
+      "lang": "fr",
+      "last_fetched": 1798792256,
+      "max_items": 15,
+      "name": "Focus Aix-en-Provence · Finance",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "finance",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Aix-en-Provence%22+%28finance+OR+%C3%A9conomie+OR+banque%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-c487934d2ff2": {
       "admin1": "Provence-Alpes-Côte d'Azur",
@@ -2210,6 +2397,23 @@
       "topic": "local",
       "type": "rss",
       "url": "https://news.google.com/rss/search?q=%22Bengaluru%22&hl=en&gl=IN&ceid=IN%3Aen"
+    },
+    "dyn-dff916b4f863": {
+      "admin1": "Provence-Alpes-Côte d'Azur",
+      "city": "Aix-en-Provence",
+      "country": "FR",
+      "enabled": true,
+      "fail_count": 0,
+      "id": "dyn-dff916b4f863",
+      "lang": "fr",
+      "last_fetched": 1798792256,
+      "max_items": 15,
+      "name": "Focus Aix-en-Provence · AI",
+      "region": "Europe",
+      "tier": "L4",
+      "topic": "ai",
+      "type": "rss",
+      "url": "https://news.google.com/rss/search?q=%22Aix-en-Provence%22+%28intelligence+artificielle+OR+IA%29&hl=fr&gl=FR&ceid=FR%3Afr"
     },
     "dyn-e1860c53c4c4": {
       "admin1": null,
