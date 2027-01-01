@@ -1,297 +1,481 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Daily News Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Daily News" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="./manifest.json" />
+  <link id="appleIcon" rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <title>Daily News</title>
   <style>
-    :root { --bg:#f6f7fb; --card:#fff; --text:#111827; --muted:#6b7280; --border:#e5e7eb; --accent:#2563eb; }
-    body.dark { --bg:#0b1020; --card:#12192c; --text:#f3f4f6; --muted:#9ca3af; --border:#24304d; --accent:#3b82f6; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); }
-    .wrap { max-width:960px; margin:0 auto; padding:20px 16px 48px; }
-    .meta { color:var(--muted); font-size:14px; margin:4px 0; }
-    .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
-    button, input, select {
-      border:1px solid var(--border); background:var(--card); color:var(--text);
-      border-radius:10px; padding:9px 12px; font-size:14px;
+    :root {
+      --bg: #f3f5fa;
+      --surface: rgba(255, 255, 255, 0.88);
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
     }
-    button { cursor:pointer; }
-    button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
-    .filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin-bottom:16px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:12px; }
-    .card h3 { margin:0 0 8px; font-size:18px; line-height:1.35; }
-    .card h3 a { color:inherit; text-decoration:none; }
-    .card p { margin:0 0 10px; color:var(--muted); line-height:1.5; }
-    .foot { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
-    .tags { display:flex; gap:6px; flex-wrap:wrap; }
-    .tag { background:rgba(37,99,235,.1); color:var(--accent); padding:2px 8px; border-radius:999px; }
-    .row-top { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
-    .star { border:none; background:none; font-size:18px; padding:0 4px; }
+    body.dark {
+      --bg: #0b1120;
+      --surface: rgba(15, 23, 42, 0.82);
+      --card: #111b2e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 48px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+    }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .actions { display: flex; gap: 6px; align-items: center; }
+    button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .main { max-width: 1000px; margin: 14px auto 0; padding: 0 16px; }
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      margin-bottom: 12px;
+    }
+    .segmented button { border: none; background: transparent; padding: 8px 10px; border-radius: 9px; font-size: 13px; }
+    .segmented button.active { background: var(--accent); color: #fff; }
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    input, select {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      outline: none;
+    }
+    .pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 0 10px;
+      scrollbar-width: none;
+    }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      white-space: nowrap;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .pill.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+    .card h3 { margin: 0; font-size: 15px; line-height: 1.4; }
+    .card h3 a { color: inherit; text-decoration: none; }
+    .card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; flex: 1; }
+    .star { border: none; background: none; padding: 0; font-size: 18px; line-height: 1; color: #f59e0b; }
+    .meta-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
+    .tags { display: flex; gap: 5px; flex-wrap: wrap; }
+    .tag { background: var(--accent-soft); color: var(--accent); padding: 2px 7px; border-radius: 999px; font-size: 11px; }
+    .empty { background: var(--card); border: 1px dashed var(--border); border-radius: 16px; padding: 28px; text-align: center; color: var(--muted); }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>Daily News Dashboard</h1>
-    <div id="statusLine" class="meta">Loading...</div>
-    <div id="geoLine" class="meta">Detecting IP location...</div>
+  <header>
+    <div class="container">
+      <div class="top-row">
+        <div>
+          <h1>Daily News</h1>
+          <div id="statusLine" class="sub">Loading...</div>
+          <div id="geoLine" class="sub">Locating...</div>
+        </div>
+        <div class="actions">
+          <button id="gpsBtn" title="Use precise GPS">📍 GPS</button>
+          <button id="updateBtn" class="primary">↻ 更新</button>
+          <button id="darkBtn">🌙</button>
+        </div>
+      </div>
+    </div>
+  </header>
 
-    <div class="toolbar">
-      <button id="updateBtn" class="primary">↻ Update Now</button>
-      <button id="localBtn">📍 Local News</button>
-      <button id="favBtn">☆ Favorites</button>
-      <button id="darkBtn">🌙 Dark</button>
+  <main class="main">
+    <div class="segmented">
+      <button id="mode1Btn" class="active">模式一 · 默认精选</button>
+      <button id="mode2Btn">模式二 · 地区聚焦</button>
     </div>
 
     <div class="filters">
-      <input id="searchInput" placeholder="Search title, summary, or source.." />
-      <select id="regionFilter"><option value="">All regions</option></select>
-      <select id="cityFilter"><option value="">All cities</option></select>
-      <select id="topicFilter"><option value="">All topics</option></select>
-      <select id="langFilter"><option value="">All languages</option></select>
+      <input id="searchInput" list="placeList" placeholder="搜索城市、大区、国家或关键词..." />
+      <datalist id="placeList"></datalist>
+      <select id="countryFilter"><option value="">全部国家</option></select>
+      <select id="adminFilter"><option value="">全部大区 / 州</option></select>
+      <select id="cityFilter"><option value="">全部城市</option></select>
     </div>
 
-    <div id="list"></div>
-  </div>
+    <div id="topicPills" class="pills"></div>
+    <div id="list" class="grid"></div>
+  </main>
 
   <script>
     const TRIGGER_WEBHOOK_URL = "https://daily-news-trigger.yantao-duan.workers.dev";
-    const STORAGE_FAV = "daily_news_favs_v1";
-    const STORAGE_DARK = "daily_news_dark_v1";
-    const STORAGE_GEO_OVERRIDE = "daily_news_geo_override_v1";
+    const STORAGE_FAV = "dn_favs_v2";
+    const STORAGE_DARK = "dn_dark_v2";
+    const STORAGE_GEO = "dn_geo_override_v2";
+
+    const TOPIC_LABELS = {
+      "": "全部主题",
+      breaking: "实时",
+      tech: "科技",
+      ai: "AI",
+      finance: "金融",
+      stocks: "股票",
+      movies_tv: "影视",
+      music: "音乐",
+      travel: "旅游",
+      food: "美食",
+      shopping: "购物",
+      weather: "天气",
+      local: "本地",
+    };
 
     let dataset = { articles: [], facets: {} };
+    let catalog = [];
     let geo = { city: "", region: "", country: "" };
+    let activeTopic = "";
     let onlyFavs = false;
-    let localMode = false;
+    let mode = "default";
 
-    const escapeHtml = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     const getFavs = () => new Set(JSON.parse(localStorage.getItem(STORAGE_FAV) || "[]"));
     const saveFavs = set => localStorage.setItem(STORAGE_FAV, JSON.stringify([...set]));
 
+    // 生成高清 180x180 PNG apple-touch-icon（确保 iPhone 桌面图标锐利美观）
+    (function makeAppleIcon() {
+      try {
+        const c = document.createElement("canvas");
+        c.width = 180; c.height = 180;
+        const ctx = c.getContext("2d");
+        const g = ctx.createLinearGradient(0, 0, 180, 180);
+        g.addColorStop(0, "#0f172a");
+        g.addColorStop(0.55, "#1e3a8a");
+        g.addColorStop(1, "#2563eb");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 180, 180);
+        ctx.fillStyle = "#ef4444";
+        ctx.beginPath(); ctx.arc(140, 42, 13, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(34, 48, 76, 16);
+        ctx.fillStyle = "#bfdbfe";
+        ctx.fillRect(34, 78, 112, 12);
+        ctx.fillRect(34, 102, 112, 12);
+        ctx.fillStyle = "#93c5fd";
+        ctx.fillRect(34, 126, 72, 12);
+        document.getElementById("appleIcon").href = c.toDataURL("image/png");
+      } catch {}
+    })();
+
     function applyTheme() {
-      const isDark = localStorage.getItem(STORAGE_DARK) === "1";
-      document.body.classList.toggle("dark", isDark);
-      document.getElementById("darkBtn").textContent = isDark ? "☀️ Light" : "🌙 Dark";
+      const dark = localStorage.getItem(STORAGE_DARK) === "1";
+      document.body.classList.toggle("dark", dark);
+      document.getElementById("darkBtn").textContent = dark ? "☀️" : "🌙";
     }
 
-    function setGeoDisplay(sourceLabel) {
-      const txt = [geo.city, geo.region, geo.country].filter(Boolean).join(" · ");
-      document.getElementById("geoLine").textContent = txt ? `Local IP (${sourceLabel}): ${txt}` : "Local IP: unavailable";
+    function setGeoLine(src) {
+      const text = [geo.city, geo.region, geo.country].filter(Boolean).join(" · ");
+      document.getElementById("geoLine").textContent = text ? `位置 (${src})：${text}` : "位置：未识别";
     }
 
     async function detectGeo() {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_GEO_OVERRIDE) || "null");
+      const saved = JSON.parse(localStorage.getItem(STORAGE_GEO) || "null");
       if (saved && (saved.city || saved.country)) {
         geo = saved;
-        setGeoDisplay("manual");
+        setGeoLine("GPS/已保存");
         return;
       }
-      const providers = [
-        { url: "https://ipwho.is/", map: j => j.success ? ({ city: j.city, region: j.region, country: j.country_code }) : null },
-        { url: "https://ipapi.co/json/", map: j => ({ city: j.city, region: j.region, country: j.country_code }) },
-      ];
-      for (const p of providers) {
-        try {
-          const res = await fetch(p.url, { cache: "no-store" });
-          if (!res.ok) continue;
-          const mapped = p.map(await res.json());
-          if (mapped && (mapped.city || mapped.country)) {
-            geo = { city: mapped.city || "", region: mapped.region || "", country: mapped.country || "" };
-            setGeoDisplay("ip");
+      try {
+        const res = await fetch(`${TRIGGER_WEBHOOK_URL}/geo`, { cache: "no-store" });
+        if (res.ok) {
+          const j = await res.json();
+          if (j.geo && (j.geo.city || j.geo.country)) {
+            geo = j.geo;
+            setGeoLine("Edge IP");
             return;
           }
-        } catch {}
-      }
-      setGeoDisplay("fallback");
-    }
-
-    function populateFilters() {
-      const articles = dataset.articles || [];
-      const facets = dataset.facets || {};
-      const catalog = facets.city_catalog || [];
-
-      const regionSel = document.getElementById("regionFilter");
-      const citySel = document.getElementById("cityFilter");
-      const topicSel = document.getElementById("topicFilter");
-      const langSel = document.getElementById("langFilter");
-
-      const prev = {
-        region: regionSel.value,
-        city: citySel.value,
-        topic: topicSel.value,
-        lang: langSel.value,
-      };
-
-      const regions = [...new Set([
-        ...(facets.regions || []),
-        ...articles.map(a => a.region).filter(Boolean),
-      ])].sort();
-
-      let cities = [...new Set([
-        ...(facets.cities || []),
-        ...articles.map(a => a.city).filter(Boolean),
-        geo.city,
-      ].filter(Boolean))];
-
-      if (prev.region && catalog.length) {
-        const byRegion = catalog.filter(c => c.region === prev.region).map(c => c.city);
-        const inArticles = articles.filter(a => a.region === prev.region && a.city).map(a => a.city);
-        const merged = [...new Set([...byRegion, ...inArticles])];
-        if (merged.length) cities = merged;
-      }
-      cities.sort();
-
-      const defaultTopics = ["breaking","tech","ai","finance","stocks","movies_tv","music","travel","food","shopping","weather","local"];
-      const topics = [...new Set([...defaultTopics, ...(facets.topics || []), ...articles.map(a => a.topic).filter(Boolean)])];
-      const langs = [...new Set([...(facets.languages || []), ...articles.map(a => a.lang).filter(Boolean)])].sort();
-
-      regionSel.disabled = false;
-      citySel.disabled = false;
-      topicSel.disabled = false;
-      langSel.disabled = false;
-
-      regionSel.innerHTML = `<option value="">All regions</option>` + regions.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
-      citySel.innerHTML = `<option value="">All cities</option>` + cities.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
-      topicSel.innerHTML = `<option value="">All topics</option>` + topics.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
-      langSel.innerHTML = `<option value="">All languages</option>` + langs.map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join("");
-
-      regionSel.value = regions.includes(prev.region) ? prev.region : "";
-      citySel.value = cities.includes(prev.city) ? prev.city : "";
-      topicSel.value = topics.includes(prev.topic) ? prev.topic : "";
-      langSel.value = langs.includes(prev.lang) ? prev.lang : "";
-    }
-
-    function render() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const region = document.getElementById("regionFilter").value;
-      const city = document.getElementById("cityFilter").value;
-      const topic = document.getElementById("topicFilter").value;
-      const lang = document.getElementById("langFilter").value;
-      const favs = getFavs();
-
-      let rows = (dataset.articles || []).filter(a => {
-        if (onlyFavs && !favs.has(a.id)) return false;
-        if (region && a.region !== region) return false;
-        if (city && a.city !== city) return false;
-        if (topic && a.topic !== topic) return false;
-        if (lang && a.lang !== lang) return false;
-        if (q) {
-          const hay = `${a.title || ""} ${a.summary || ""} ${a.source || ""} ${a.city || ""} ${a.region || ""} ${a.topic || ""}`.toLowerCase();
-          if (!hay.includes(q)) return false;
         }
-        return true;
-      });
+      } catch {}
+      setGeoLine("不可用，可点 GPS");
+    }
 
-      if (localMode && !rows.length && (geo.region || geo.country)) {
-        rows = (dataset.articles || []).filter(a =>
-          (geo.region && (a.admin1 === geo.region || a.region === geo.region)) ||
-          (geo.country && a.country === geo.country)
-        );
-      }
+    function requestGps() {
+      if (!navigator.geolocation) return alert("当前浏览器不支持 GPS 定位");
+      document.getElementById("geoLine").textContent = "正在通过 GPS 获取精确位置...";
+      navigator.geolocation.getCurrentPosition(async pos => {
+        try {
+          const { latitude, longitude } = pos.coords;
+          const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&accept-language=fr,en`);
+          const j = await r.json();
+          const a = j.address || {};
+          geo = {
+            city: a.city || a.town || a.village || a.municipality || "",
+            region: a.state || a.region || "",
+            country: (a.country_code || "").toUpperCase(),
+          };
+          localStorage.setItem(STORAGE_GEO, JSON.stringify(geo));
+          setGeoLine("GPS");
+          applyGeoToFilters();
+        } catch {
+          setGeoLine("GPS 解析失败");
+        }
+      }, () => setGeoLine("已取消 GPS 授权"), { enableHighAccuracy: true, timeout: 10000 });
+    }
 
-      const list = document.getElementById("list");
-      if (!rows.length) {
-        list.innerHTML = `<div class="card">No matching news articles found.</div>`;
-        return;
-      }
+    function applyGeoToFilters() {
+      if (geo.country) document.getElementById("countryFilter").value = geo.country;
+      populateDropdowns();
+      if (geo.region) document.getElementById("adminFilter").value = geo.region;
+      populateDropdowns();
+      if (geo.city) document.getElementById("cityFilter").value = geo.city;
+      mode = (geo.city || geo.region) ? "focus" : "default";
+      syncModeButtons();
+      render();
+    }
 
-      list.innerHTML = rows.map(a => {
-        const starred = favs.has(a.id) ? "★" : "☆";
-        return `
-          <article class="card">
-            <div class="row-top">
-              <h3><a href="${escapeHtml(a.url || "#")}" target="_blank" rel="noopener">${escapeHtml(a.title)}</a></h3>
-              <button class="star" data-id="${escapeHtml(a.id)}" title="Favorite">${starred}</button>
-            </div>
-            <p>${escapeHtml(a.summary || "")}</p>
-            <div class="foot">
-              <span>${escapeHtml(a.source || "")} · ${escapeHtml(a.published_at || "")}</span>
-              <div class="tags">
-                ${a.topic ? `<span class="tag">${escapeHtml(a.topic)}</span>` : ""}
-                ${a.region ? `<span class="tag">${escapeHtml(a.region)}</span>` : ""}
-                ${a.city ? `<span class="tag">${escapeHtml(a.city)}</span>` : ""}
-                ${a.lang ? `<span class="tag">${escapeHtml(a.lang.toUpperCase())}</span>` : ""}
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
+    function syncModeButtons() {
+      document.getElementById("mode1Btn").classList.toggle("active", mode === "default");
+      document.getElementById("mode2Btn").classList.toggle("active", mode === "focus");
+    }
 
-      list.querySelectorAll(".star").forEach(btn => {
+    function populateDropdowns() {
+      const cSel = document.getElementById("countryFilter");
+      const aSel = document.getElementById("adminFilter");
+      const ciSel = document.getElementById("cityFilter");
+
+      const prev = { c: cSel.value, a: aSel.value, ci: ciSel.value };
+      const countries = (dataset.facets && dataset.facets.countries) || [];
+
+      const admins = [...new Set(
+        catalog.filter(x => !prev.c || x.country === prev.c).map(x => x.admin1).filter(Boolean)
+      )].sort();
+
+      const cities = [...new Set(
+        catalog
+          .filter(x => (!prev.c || x.country === prev.c) && (!prev.a || x.admin1 === prev.a))
+          .map(x => x.city)
+          .filter(Boolean)
+      )].sort();
+
+      cSel.innerHTML = `<option value="">全部国家</option>` + countries.map(x => `<option value="${esc(x.code)}">${esc(x.name)} (${esc(x.code)})</option>`).join("");
+      aSel.innerHTML = `<option value="">全部大区 / 州</option>` + admins.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
+      ciSel.innerHTML = `<option value="">全部城市</option>` + cities.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+      cSel.value = countries.some(x => x.code === prev.c) ? prev.c : "";
+      aSel.value = admins.includes(prev.a) ? prev.a : "";
+      ciSel.value = cities.includes(prev.ci) ? prev.ci : "";
+
+      const opts = [...new Set(catalog.flatMap(x => [x.city, x.admin1, x.country_name]))].filter(Boolean);
+      document.getElementById("placeList").innerHTML = opts.map(o => `<option value="${esc(o)}"></option>`).join("");
+    }
+
+    function renderTopicPills() {
+      const box = document.getElementById("topicPills");
+      const items = Object.entries(TOPIC_LABELS).map(([k, label]) =>
+        `<button class="pill ${activeTopic === k && !onlyFavs ? "active" : ""}" data-topic="${k}">${label}</button>`
+      );
+      items.push(`<button class="pill ${onlyFavs ? "active" : ""}" data-fav="1">★ 收藏</button>`);
+      box.innerHTML = items.join("");
+      box.querySelectorAll(".pill").forEach(btn => {
         btn.addEventListener("click", () => {
-          const set = getFavs();
-          const id = btn.dataset.id;
-          if (set.has(id)) set.delete(id); else set.add(id);
-          saveFavs(set);
+          if (btn.dataset.fav) { onlyFavs = !onlyFavs; }
+          else { onlyFavs = false; activeTopic = btn.dataset.topic; }
+          renderTopicPills();
           render();
         });
       });
     }
 
+    function render() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const country = document.getElementById("countryFilter").value;
+      const admin = document.getElementById("adminFilter").value;
+      const city = document.getElementById("cityFilter").value;
+      const favs = getFavs();
+
+      const rows = (dataset.articles || []).filter(a => {
+        if (onlyFavs && !favs.has(a.id)) return false;
+        if (country && a.country !== country) return false;
+        if (admin && (a.admin1 || "") !== admin) return false;
+        if (city && (a.city || "") !== city) return false;
+        if (activeTopic && a.topic !== activeTopic) return false;
+        if (q) {
+          const hay = `${a.title || ""} ${a.summary || ""} ${a.source || ""} ${a.city || ""} ${a.admin1 || ""} ${a.country || ""} ${a.topic || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const list = document.getElementById("list");
+      if (!rows.length) {
+        list.innerHTML = `<div class="empty">当前缓存没有匹配新闻。<br/>点击右上角 <b>↻ 更新</b> 可按当前城市/大区立即拉取。</div>`;
+        return;
+      }
+
+      list.innerHTML = rows.map(a => `
+        <article class="card">
+          <div class="card-head">
+            <h3><a href="${esc(a.url || "#")}" target="_blank" rel="noopener">${esc(a.title)}</a></h3>
+            <button class="star" data-id="${esc(a.id)}">${favs.has(a.id) ? "★" : "☆"}</button>
+          </div>
+          <p>${esc(a.summary || "")}</p>
+          <div class="meta-row">
+            <span>${esc(a.source || "")}</span>
+            <div class="tags">
+              ${a.topic ? `<span class="tag">${esc(TOPIC_LABELS[a.topic] || a.topic)}</span>` : ""}
+              ${a.country ? `<span class="tag">${esc(a.country)}</span>` : ""}
+              ${a.admin1 ? `<span class="tag">${esc(a.admin1)}</span>` : ""}
+              ${a.city ? `<span class="tag">${esc(a.city)}</span>` : ""}
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      list.querySelectorAll(".star").forEach(btn => btn.addEventListener("click", () => {
+        const set = getFavs();
+        const id = btn.dataset.id;
+        if (set.has(id)) set.delete(id); else set.add(id);
+        saveFavs(set);
+        render();
+      }));
+    }
+
     async function loadData() {
       const res = await fetch(`./data/latest.json?t=${Date.now()}`);
       dataset = await res.json();
+      catalog = (dataset.facets && dataset.facets.admin_catalog) || [];
       document.getElementById("statusLine").textContent =
-        `${dataset.count ?? dataset.articles.length} articles · Updated ${dataset.updated_at || ""}`;
-      populateFilters();
+        `${dataset.count ?? (dataset.articles || []).length} 条 · 更新于 ${String(dataset.updated_at || "").replace("T", " ").replace("Z", " UTC")}`;
+      populateDropdowns();
+      renderTopicPills();
       render();
       return dataset.updated_at;
     }
 
     async function triggerUpdate() {
-      const prevUpdated = dataset.updated_at;
+      const prev = dataset.updated_at;
       const btn = document.getElementById("updateBtn");
       btn.disabled = true;
-      document.getElementById("statusLine").textContent = "Workflow triggered. Polling for new data...";
+      const country = document.getElementById("countryFilter").value;
+      const admin = document.getElementById("adminFilter").value;
+      const city = document.getElementById("cityFilter").value;
+      const payload = (mode === "focus" && (city || admin))
+        ? { manual: true, city, region: admin, country }
+        : { manual: false, ...geo };
+
+      document.getElementById("statusLine").textContent = "已触发后台更新，轮询中...";
       try {
         const res = await fetch(TRIGGER_WEBHOOK_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(geo),
+          body: JSON.stringify(payload),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const payload = await res.json().catch(() => ({}));
-        if (payload.geo && (payload.geo.city || payload.geo.country)) {
-          geo = { ...geo, ...payload.geo };
-          setGeoDisplay("worker");
-          populateFilters();
-        }
         for (let i = 0; i < 24; i++) {
           await new Promise(r => setTimeout(r, 5000));
-          const nextUpdated = await loadData();
-          if (nextUpdated && nextUpdated !== prevUpdated) break;
+          const next = await loadData();
+          if (next && next !== prev) break;
         }
-      } catch (err) {
-        document.getElementById("statusLine").textContent = `Trigger failed: ${err.message}`;
+      } catch (e) {
+        document.getElementById("statusLine").textContent = `触发失败：${e.message}`;
       } finally {
         btn.disabled = false;
       }
     }
 
+    document.getElementById("gpsBtn").addEventListener("click", requestGps);
     document.getElementById("updateBtn").addEventListener("click", triggerUpdate);
-    document.getElementById("localBtn").addEventListener("click", () => {
-      localMode = !localMode;
-      document.getElementById("searchInput").value = localMode ? (geo.city || "") : "";
-      render();
-    });
-    document.getElementById("favBtn").addEventListener("click", () => {
-      onlyFavs = !onlyFavs;
-      document.getElementById("favBtn").textContent = onlyFavs ? "★ Favorites" : "☆ Favorites";
-      render();
-    });
     document.getElementById("darkBtn").addEventListener("click", () => {
       localStorage.setItem(STORAGE_DARK, localStorage.getItem(STORAGE_DARK) === "1" ? "0" : "1");
       applyTheme();
     });
+    document.getElementById("mode1Btn").addEventListener("click", () => {
+      mode = "default";
+      ["countryFilter", "adminFilter", "cityFilter", "searchInput"].forEach(id => document.getElementById(id).value = "");
+      syncModeButtons();
+      populateDropdowns();
+      render();
+    });
+    document.getElementById("mode2Btn").addEventListener("click", () => {
+      mode = "focus";
+      syncModeButtons();
+      if (!document.getElementById("cityFilter").value && geo.city) applyGeoToFilters();
+    });
 
-    ["searchInput", "regionFilter", "cityFilter", "topicFilter", "langFilter"].forEach(id => {
-      const handler = () => {
-        if (id === "regionFilter") populateFilters();
+    ["countryFilter", "adminFilter", "cityFilter", "searchInput"].forEach(id => {
+      const fn = () => {
+        if (id === "countryFilter" || id === "adminFilter") populateDropdowns();
+        if (id === "cityFilter" || id === "adminFilter") {
+          mode = (document.getElementById("cityFilter").value || document.getElementById("adminFilter").value) ? "focus" : "default";
+          syncModeButtons();
+        }
         render();
       };
-      document.getElementById(id).addEventListener("input", handler);
-      document.getElementById(id).addEventListener("change", handler);
+      document.getElementById(id).addEventListener("change", fn);
+      if (id === "searchInput") document.getElementById(id).addEventListener("input", fn);
     });
 
     applyTheme();
